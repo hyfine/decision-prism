@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Prism · Frontier Decision Models Observatory</title>
+  <meta name="description" content="One state in. Calibrated typed probabilities out. Zero generated text. An interactive bilingual observatory of frontier System One decision models, architectures, RLCD/CORA training, Decision Index 0.4.1 leaderboards, and 2026–2027 trends.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="assets/prism-mark.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content / 跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/prism-mark.svg" alt="Decision Prism logo" width="34" height="34">
+        <span class="brand-text">
+          <strong>Decision Prism</strong>
+          <small data-i18n="brand_sub">Frontier Decision Models · 2026.12</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <a href="#lab" data-i18n="nav_lab">Prism Lab</a>
+        <a href="#architectures" data-i18n="nav_arch">Architectures</a>
+        <a href="#flow" data-i18n="nav_flow">Flow &amp; RLCD</a>
+        <a href="#maps" data-i18n="nav_maps">Maps &amp; Tree</a>
+        <a href="#leaderboards" data-i18n="nav_lb">Leaderboards</a>
+        <a href="#papers" data-i18n="nav_papers">Papers &amp; Trends</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="pill-btn" type="button" aria-label="Switch language">中文</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Light/Dark">☾</button>
+        <a class="gh-btn" href="https://github.com/hyfine/decision-prism" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            <span data-i18n="hero_kicker">FRONTIER DECISION MODELS OBSERVATORY · SNAPSHOT 2026-12-04</span>
+          </div>
+          <h1 data-i18n="hero_title">One state in.<br><em>Calibrated probabilities</em> out.<br>Zero generated text.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            A decision model (System One model) refracts a context—text, JSON, image, audio, or video—through a single forward pass into typed probability distributions (<strong>Choice</strong>, <strong>Noul</strong>, <strong>Score</strong>, <strong>Null</strong>). No autoregressive decoding, no broken JSON, and input-only billing.
+          </p>
+          <div class="cta-row">
+            <a href="#lab" class="btn btn-primary" data-i18n="cta_lab">Try the Live Prism Lab ↓</a>
+            <a href="#leaderboards" class="btn btn-ghost" data-i18n="cta_lb">Explore 363-Model Index</a>
+            <a id="excelDownloadBtn" href="data/Decision_Prism_Landscape_EN.xlsx" class="btn btn-outline" download data-i18n="cta_excel">Download Excel Workbook (.xlsx)</a>
+          </div>
+          <div class="kpi-strip" id="heroKpis">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="plate-card dark-plate">
+            <figcaption class="plate-cap">
+              <span>FIG 01</span>
+              <span data-i18n="fig01_cap">Single-Pass Refraction: State + Typed Schema → Calibrated Simplex</span>
+            </figcaption>
+            <img id="heroPrismImg" src="assets/hero-prism.en.svg" alt="Decision Prism single-pass refraction diagram" width="1120" height="400">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: LIVE INTERACTIVE PRISM LAB -->
+    <section id="lab" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">01 · INTERACTIVE SIMULATOR</div>
+          <h2 data-i18n="lab_title">Live Decision Prism Lab: Readout, Temperature &amp; Selective Risk</h2>
+          <p class="sec-desc" data-i18n="lab_desc">
+            See why probabilities matter more than argmax labels. Adjust Temperature <code>T</code> and Confidence Gate <code>τ</code> or toggle Open-Set <code>allow_null</code> (Jeva-style coverage) to watch routing decisions, entropy, and Brier score react in real time.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-controls">
+            <div class="scenario-tabs" id="scenarioTabs" role="tablist"></div>
+
+            <div class="state-box">
+              <div class="state-label" data-i18n="lab_state_lbl">INPUT STATE (x) &amp; SCHEMA</div>
+              <pre id="labStateText" class="code-preview"></pre>
+              <div class="state-meta" id="labStateMeta"></div>
+            </div>
+
+            <div class="sliders-grid">
+              <label class="slider-card">
+                <div class="slider-top">
+                  <span data-i18n="lab_temp_lbl">Temperature Scaling (T)</span>
+                  <strong id="tempVal">1.00</strong>
+                </div>
+                <input id="tempSlider" type="range" min="0.30" max="2.80" step="0.05" value="1.00">
+                <small data-i18n="lab_temp_hint">Low T sharpens (overconfident risk); optimal T aligns confidence with empirical accuracy.</small>
+              </label>
+
+              <label class="slider-card">
+                <div class="slider-top">
+                  <span data-i18n="lab_tau_lbl">Action Gate Threshold (τ)</span>
+                  <strong id="tauVal">0.75</strong>
+                </div>
+                <input id="tauSlider" type="range" min="0.45" max="0.95" step="0.01" value="0.75">
+                <small data-i18n="lab_tau_hint">Auto-execute if max(p) ≥ τ; otherwise escalate to System-2 reasoning or human review.</small>
+              </label>
+
+              <label class="toggle-card">
+                <input id="nullToggle" type="checkbox">
+                <div>
+                  <strong data-i18n="lab_null_lbl">Enable Open-Set Null Gate (Jeva ρ)</strong>
+                  <small data-i18n="lab_null_hint">Separates option availability (p_⊥ = 1−ρ) from forced closed-set normalization.</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="lab-output">
+            <div class="gate-banner" id="labGateBanner"></div>
+            <div class="metrics-row" id="labMetrics"></div>
+            <div class="spectrum-bars" id="labBars"></div>
+            <div class="lab-note" id="labInsight"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: ARCHITECTURES -->
+    <section id="architectures" class="section alt-bg">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">02 · ARCHITECTURAL ANATOMY</div>
+          <h2 data-i18n="arch_title">One Interface, Six Distinct Neural Architectures</h2>
+          <p class="sec-desc" data-i18n="arch_desc">
+            A decision model is not a single Transformer architecture. Click any plate below to inspect its exact attention mask, readout head, Δ changes vs. the base LLM, caching surface, and verified evidence grade (E1–E3).
+          </p>
+        </div>
+
+        <div class="arch-tabs" id="archTabs" role="tablist"></div>
+        <div class="arch-detail-card" id="archDetail"></div>
+
+        <figure class="plate-card mt-24">
+          <figcaption class="plate-cap">
+            <span>FIG 02</span>
+            <span data-i18n="fig02_cap">Six Canonical Decision Model Architectures Compared Side-by-Side</span>
+            <a href="assets/architecture-plates.svg" target="_blank" rel="noopener">Open SVG ↗</a>
+          </figcaption>
+          <img src="assets/architecture-plates.svg" alt="Six Canonical Decision Model Architectures">
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: FLOWCHART & RLCD / CORA / RLCDR -->
+    <section id="flow" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">03 · WORKFLOW &amp; LEARNING OBJECTIVES</div>
+          <h2 data-i18n="flow_title">Inference Control Plane &amp; Training Math (RLCD, CORA, RLCDR)</h2>
+          <p class="sec-desc" data-i18n="flow_desc">
+            Separating online inference optimization from offline learning signals: why “Brier loss” is not full RLCD, why OpenJev-RLCD uses two KL-anchored stages, and how Nov 2026 papers turned decision models into reference-free RL rewards.
+          </p>
+        </div>
+
+        <figure class="plate-card">
+          <figcaption class="plate-cap">
+            <span>FIG 03</span>
+            <span data-i18n="fig03_cap">End-to-End Inference Control Plane &amp; Three Post-Training Routes</span>
+            <a href="assets/workflow-flowchart.svg" target="_blank" rel="noopener">Open SVG ↗</a>
+          </figcaption>
+          <img src="assets/workflow-flowchart.svg" alt="Inference and Training Flowchart">
+        </figure>
+
+        <div class="math-grid mt-24">
+          <article class="concept-card">
+            <span class="badge badge-indigo">F1 / F3 · Readout &amp; Open-Set Null</span>
+            <h3 data-i18n="math1_h">Closed Simplex vs. Open-Set Coverage</h3>
+            <div class="formula-box">
+              p_k = softmax_k(z / T) &nbsp;&nbsp;|&nbsp;&nbsp; p_⊥ = 1 − ρ, &nbsp; p_k = ρ · q_k
+            </div>
+            <p data-i18n="math1_p">
+              Standard option-token and 255-code heads force ∑p_k = 1 even when every option is invalid. Jeva factorizes open-set probability into coverage ρ = σ((max s_i − b)/τ_cov) and conditional preference q_k, proving exact permutation symmetry and reusable option K/V memory.
+            </p>
+          </article>
+
+          <article class="concept-card">
+            <span class="badge badge-emerald">F5 · Brier Properness &amp; OpenJev-RLCD</span>
+            <h3 data-i18n="math2_h">Calibrate First, Then Reinforce Reasoning</h3>
+            <div class="formula-box">
+              L_Brier = ∑(p_k − y_k)² &nbsp;&nbsp;|&nbsp;&nbsp; R = 1 − L_Brier &nbsp;(KL β=0.04)
+            </div>
+            <p data-i18n="math2_p">
+              Brier score is strictly proper—truthful conditional probabilities minimize expected loss. OpenJev-RLCD (arXiv:2609.38850) separates Stage 1 (pathwise calibration on on-policy rationales) from Stage 2 (LOO REINFORCE anchored to Stage 1), lifting GSM8K-Verify Cov@5% from 19% (GRPO) to 81%.
+            </p>
+          </article>
+
+          <article class="concept-card">
+            <span class="badge badge-amber">F5 · Nov 2026 Breakthroughs</span>
+            <h3 data-i18n="math3_h">CORA, RLCDR &amp; DM-PRM: Beyond Naïve RL</h3>
+            <div class="formula-box">
+              UniJev (CORA) &nbsp;·&nbsp; RLCDR (2611.25135) &nbsp;·&nbsp; DM-PRM (+20 pts GRPO)
+            </div>
+            <p data-i18n="math3_p">
+              UniJev (2610.25784) proved 4 of 5 RLCD variants worsen visual ECE, proposing RL-free CORA bin alignment instead. Meanwhile RLCDR and DM-PRM flipped the arrow: calibrated one-pass decision judges now serve as reference-free RL rewards and process reward models (+20 pts on ALFWorld).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: INTERACTIVE MAPS (FAMILY TREE, SWIMLANES, TRAJECTORY/PARETO) -->
+    <section id="maps" class="section alt-bg">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">04 · STRUCTURAL MAPS &amp; EVOLUTION</div>
+          <h2 data-i18n="maps_title">Family Tree, Five-Track Swimlanes &amp; Trajectory Atlas</h2>
+          <p class="sec-desc" data-i18n="maps_desc">
+            Switch between the orthogonal F1–F8 Family Tree, the 5-Lane Parallel Evolution Swimlanes, and the 80-Day SOTA Trajectory + Score-Latency Pareto Frontier.
+          </p>
+        </div>
+
+        <div class="map-switcher" role="tablist">
+          <button class="map-tab active" data-map="tree" type="button" data-i18n="tab_tree">01 · Family Tree (F1–F8)</button>
+          <button class="map-tab" data-map="swimlanes" type="button" data-i18n="tab_swim">02 · Evolution Swimlanes</button>
+          <button class="map-tab" data-map="trajectory" type="button" data-i18n="tab_traj">03 · Timeline &amp; Pareto Frontier</button>
+        </div>
+
+        <div id="mapPanelTree" class="map-panel active">
+          <figure class="plate-card">
+            <figcaption class="plate-cap">
+              <span>FIG 04</span>
+              <span data-i18n="fig04_cap">Orthogonal Method Family Tree (Readout × Learning × Execution)</span>
+              <a href="assets/family-tree.svg" target="_blank" rel="noopener">Open SVG ↗</a>
+            </figcaption>
+            <img src="assets/family-tree.svg" alt="Method Family Tree F1 to F8">
+          </figure>
+          <div class="family-cards" id="familyCards"></div>
+        </div>
+
+        <div id="mapPanelSwimlanes" class="map-panel">
+          <figure class="plate-card dark-plate">
+            <figcaption class="plate-cap">
+              <span>FIG 05</span>
+              <span data-i18n="fig05_cap">Five Parallel Evolution Swimlanes (1950 → 2026-12-04)</span>
+              <a href="assets/evolution-swimlanes.svg" target="_blank" rel="noopener">Open SVG ↗</a>
+            </figcaption>
+            <img src="assets/evolution-swimlanes.svg" alt="Five-Track Evolution Swimlanes">
+          </figure>
+        </div>
+
+        <div id="mapPanelTrajectory" class="map-panel">
+          <figure class="plate-card dark-plate">
+            <figcaption class="plate-cap">
+              <span>FIG 06</span>
+              <span data-i18n="fig06_cap">80-Day SOTA Climb (+14.54 pts) &amp; Score vs. Median Latency Pareto Frontier</span>
+              <a href="assets/trajectory-pareto.svg" target="_blank" rel="noopener">Open SVG ↗</a>
+            </figcaption>
+            <img src="assets/trajectory-pareto.svg" alt="SOTA Trajectory and Pareto Frontier">
+          </figure>
+          <div class="timeline-track" id="timelineTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: LEADERBOARDS & HOSTED API ECONOMICS -->
+    <section id="leaderboards" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">05 · VERIFIED BENCHMARKS &amp; API MATRIX (2026-12-04)</div>
+          <h2 data-i18n="lb_title">Decision Index 0.4.1, Vision 0.4, AA v2.1 &amp; Hosted APIs</h2>
+          <p class="sec-desc" data-i18n="lb_desc">
+            Decision Index 0.4.1 upgraded to a 100% private Full score (60% private same-skills + 40% private new-domains) across 363 text models and 101 vision models. Filter, search, and always inspect ECE &amp; p95 latency alongside headline scores.
+          </p>
+        </div>
+
+        <div class="lb-switcher" role="tablist">
+          <button class="lb-tab active" data-lb="text" type="button" data-i18n="lb_tab_text">Text Index 0.4.1 (363 Pool)</button>
+          <button class="lb-tab" data-lb="vision" type="button" data-i18n="lb_tab_vision">Vision Index 0.4 (101 Models)</button>
+          <button class="lb-tab" data-lb="apis" type="button" data-i18n="lb_tab_apis">Hosted APIs &amp; Pricing (14)</button>
+          <button class="lb-tab" data-lb="open" type="button" data-i18n="lb_tab_open">Deep Open Models (30)</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="lbSearch" class="search-input" type="search" placeholder="Search model, org, base backbone, family..." aria-label="Filter table">
+          <select id="lbFilter" class="select-input" aria-label="Filter category">
+            <option value="all">All entries / 全部条目</option>
+          </select>
+          <span class="count-pill" id="lbCount"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="lbTable">
+            <thead id="lbThead"></thead>
+            <tbody id="lbTbody"></tbody>
+          </table>
+        </div>
+
+        <!-- AA Decision Index v2.1 Callout -->
+        <div class="callout-card mt-24">
+          <div class="callout-head">
+            <strong data-i18n="aa_title">Cross-Check · Artificial Analysis Decision Index v2.1 (2026-12-02)</strong>
+            <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <div class="aa-grid" id="aaGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: PAPERS, ECOSYSTEM, TRENDS & REALITY CHECKS -->
+    <section id="papers" class="section alt-bg">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-kicker">06 · LITERATURE, ECOSYSTEM &amp; 2027 FORECASTS</div>
+          <h2 data-i18n="papers_title">Curated Papers (36), Ecosystem (313) &amp; 12 Falsifiable Trends</h2>
+          <p class="sec-desc" data-i18n="papers_desc">
+            Every paper, repository, and trend carries a verified primary URL and evidence boundary. Special focus on the Nov–Dec 2026 mechanistic, security, and calibration audits.
+          </p>
+        </div>
+
+        <div class="sub-switcher">
+          <button class="sub-tab active" data-sub="trends" type="button" data-i18n="sub_trends">12 Falsifiable Trends</button>
+          <button class="sub-tab" data-sub="papers" type="button" data-i18n="sub_papers">36 Landmark &amp; Frontier Papers</button>
+          <button class="sub-tab" data-sub="ecosystem" type="button" data-i18n="sub_eco">313-Item Ecosystem Directory</button>
+          <button class="sub-tab" data-sub="reality" type="button" data-i18n="sub_real">Evidence Discipline &amp; Myth-Busting</button>
+        </div>
+
+        <div id="subPanelTrends" class="sub-panel active">
+          <div class="trends-grid" id="trendsGrid"></div>
+        </div>
+
+        <div id="subPanelPapers" class="sub-panel">
+          <div class="toolbar">
+            <input id="paperSearch" class="search-input" type="search" placeholder="Filter papers by arXiv ID, topic, keyword...">
+            <span class="count-pill" id="paperCount"></span>
+          </div>
+          <div class="papers-list" id="papersList"></div>
+        </div>
+
+        <div id="subPanelEcosystem" class="sub-panel">
+          <div class="toolbar">
+            <input id="ecoSearch" class="search-input" type="search" placeholder="Search 313 runtimes, SDKs, agent tools, benchmarks, apps...">
+            <select id="ecoCat" class="select-input"></select>
+            <span class="count-pill" id="ecoCount"></span>
+          </div>
+          <div class="eco-grid" id="ecoGrid"></div>
+        </div>
+
+        <div id="subPanelReality" class="sub-panel">
+          <div class="reality-grid">
+            <div class="reality-card">
+              <span class="badge badge-rose">MYTH 01</span>
+              <h3 data-i18n="myth1_h">“0% Hallucination / Type-Safe Means Error-Free”</h3>
+              <p data-i18n="myth1_p">False. Finite output schemas prevent out-of-schema strings, NOT wrong semantic choices or overconfident mistakes. <em>Type-Safe Is Not Error-Free</em> (2609.26758) showed yes/no naming flips up to 70.4 pp at 0% schema error.</p>
+            </div>
+            <div class="reality-card">
+              <span class="badge badge-rose">MYTH 02</span>
+              <h3 data-i18n="myth2_h">“Adding Brier Loss Reproduces Closed RLCD”</h3>
+              <p data-i18n="myth2_p">False. OpenJev-RLCD (2609.38850) requires rationale sampling + Stage-1 pathwise calibration + Stage-2 KL-anchored REINFORCE. UniJev (2610.25784) further showed 4 of 5 RLCD variants worsen visual ECE.</p>
+            </div>
+            <div class="reality-card">
+              <span class="badge badge-rose">MYTH 03</span>
+              <h3 data-i18n="myth3_h">“Decision Models Can Replace Permission Boundaries”</h3>
+              <p data-i18n="myth3_p">Dangerous. <em>Too Fast to Doubt?</em> (2611.27679) hit 81.2% 2-shot prompt injection success; <em>Fast Decisions, Hidden Risks</em> (2611.38709) found 1,359 vulnerabilities across 523 apps; <em>Nudging</em> (2611.09264) showed 97.5–99.9% default steering. Enforce authorization in deterministic code.</p>
+            </div>
+            <div class="reality-card">
+              <span class="badge badge-rose">MYTH 04</span>
+              <h3 data-i18n="myth4_h">“Headline Full Score Predicts Production Risk”</h3>
+              <p data-i18n="myth4_p">Incomplete. AnyJev L0 scores >60 Full with 24.03% ECE; <em>One Offset, Many Models</em> (2611.39674) found a single constant offset explains much open fine-tune gain; <em>DecisionReplay</em> (2611.34627) found 72% of models fail on the exact same wrong option. Always measure subgroup ECE, Brier, risk–coverage, and p95 latency.</p>
+            </div>
+          </div>
+
+          <div class="evidence-legend mt-24">
+            <h3 data-i18n="ev_title">Evidence Grading Discipline (E1 – U)</h3>
+            <div class="ev-pills">
+              <div><strong>E1</strong> — <span data-i18n="ev_e1">Verified local source code, configs, safetensors manifests, or CPU execution checks</span></div>
+              <div><strong>E2</strong> — <span data-i18n="ev_e2">Official papers, model cards, release blogs, and pinned upstream docs</span></div>
+              <div><strong>E3</strong> — <span data-i18n="ev_e3">Independent benchmarks (Decision Index 0.4.1, AA DI v2.1, third-party audits)</span></div>
+              <div><strong>H</strong> — <span data-i18n="ev_h">Black-box probing hypothesis (never upgraded to confirmed internal architecture)</span></div>
+              <div><strong>U</strong> — <span data-i18n="ev_u">Undisclosed or unverifiable — explicitly left blank rather than guessed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Decision Prism · Frontier Decision Models Observatory</strong>
+        <p data-i18n="footer_sub">Bilingual open-source research atlas · Snapshot 2026-12-04 · MIT / CC-BY-4.0</p>
+      </div>
+      <div class="footer-links">
+        <a href="data/Decision_Prism_Landscape_EN.xlsx" download>Excel (EN)</a>
+        <a href="data/Decision_Prism_Landscape_ZH.xlsx" download>Excel (中文)</a>
+        <a href="https://github.com/hyfine/decision-prism/blob/main/docs/guide.en.md">Guide (EN)</a>
+        <a href="https://github.com/hyfine/decision-prism/blob/main/docs/guide.zh-CN.md">指南 (中文)</a>
+        <a href="https://github.com/hyfine/decision-prism/blob/main/EVIDENCE.md">EVIDENCE.md</a>
+        <a href="https://github.com/hyfine/decision-prism">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

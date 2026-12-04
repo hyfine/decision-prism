@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Decision Prism: Frontier Decision Models Observatory & Bilingual Field Guide"
+message: "If you use Decision Prism, its taxonomy, diagrams, or Excel workbooks in your research or engineering, please cite this repository."
+type: software
+authors:
+  - alias: hyfine
+repository-code: "https://github.com/hyfine/decision-prism"
+url: "https://hyfine.github.io/decision-prism/"
+date-released: "2026-12-04"
+version: "2026.12.04"
+license: MIT
+keywords:
+  - decision-models
+  - system-one-models
+  - rlcd
+  - calibration
+  - brier-score
+  - non-autoregressive
+  - llm-routing
+  - bilingual-survey

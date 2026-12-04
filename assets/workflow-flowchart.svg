@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 510" width="1160" height="510" role="img" aria-label="End-to-End Decision Model Inference and Training Flowchart" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,PingFang SC,Noto Sans SC,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="510" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="36" fill="#0F172A" font-size="18" font-weight="800">End-to-End Inference &amp; Training Flowchart · 推理与训练端到端流程图</text>
+  <text x="32" y="56" fill="#475569" font-size="12">Top lane: Online Single-Pass Decision &amp; Selective Risk Control. Bottom lane: Offline Post-Training (SFT / CORA / Two-Stage RLCD / RLCDR).</text>
+
+  <!-- TOP LANE: ONLINE INFERENCE -->
+  <rect x="24" y="74" width="1112" height="202" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="40" y="96" fill="#4338CA" font-size="11.5" font-weight="800" letter-spacing="1">ONLINE INFERENCE &amp; CONTROL PLANE · 在线推理与风险控制流水线</text>
+
+  <!-- Box 1 -->
+  <rect x="40" y="114" width="168" height="106" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="52" y="136" fill="#312E81" font-size="12" font-weight="800">1. Typed Request</text>
+  <text x="52" y="155" fill="#334155" font-size="10.5">• State x (Text/Img/Vid)</text>
+  <text x="52" y="172" fill="#334155" font-size="10.5">• M typed questions q</text>
+  <text x="52" y="189" fill="#334155" font-size="10.5">• Legal options C_1..K</text>
+  <text x="52" y="206" fill="#4338CA" font-size="10">Code filters permissions!</text>
+
+  <line x1="208" y1="167" x2="236" y2="167" stroke="#4338CA" stroke-width="2" marker-end="url(#arrI)"/>
+
+  <!-- Box 2 -->
+  <rect x="240" y="114" width="192" height="106" rx="10" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <text x="252" y="136" fill="#155E75" font-size="12" font-weight="800">2. Encoding &amp; Mask</text>
+  <text x="252" y="155" fill="#334155" font-size="10.5">• Shared-Prefix Tree (Kev)</text>
+  <text x="252" y="172" fill="#334155" font-size="10.5">• Partial Non-Causal (D3)</text>
+  <text x="252" y="189" fill="#334155" font-size="10.5">• Indep. Option Cache (Jeva)</text>
+  <text x="252" y="206" fill="#0E7490" font-size="10">• Shared-KV aLoRA (Granite)</text>
+
+  <line x1="432" y1="167" x2="460" y2="167" stroke="#4338CA" stroke-width="2" marker-end="url(#arrI)"/>
+
+  <!-- Box 3 -->
+  <rect x="464" y="114" width="188" height="106" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <text x="476" y="136" fill="#065F46" font-size="12" font-weight="800">3. Probability Readout</text>
+  <text x="476" y="155" fill="#334155" font-size="10.5">• Option-token logits (F1)</text>
+  <text x="476" y="172" fill="#334155" font-size="10.5">• Pointer / 255-code (F3)</text>
+  <text x="476" y="189" fill="#334155" font-size="10.5">• Coverage Null gate ρ</text>
+  <text x="476" y="206" fill="#047857" font-size="10">0 generated text tokens</text>
+
+  <line x1="652" y1="167" x2="680" y2="167" stroke="#4338CA" stroke-width="2" marker-end="url(#arrI)"/>
+
+  <!-- Box 4 -->
+  <rect x="684" y="114" width="186" height="106" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="696" y="136" fill="#92400E" font-size="12" font-weight="800">4. Calibration &amp; Debias</text>
+  <text x="696" y="155" fill="#334155" font-size="10.5">• Per-K Temp T(K)</text>
+  <text x="696" y="172" fill="#334155" font-size="10.5">• Optional 2-pass reverse</text>
+  <text x="696" y="189" fill="#334155" font-size="10.5">• Prior / Clone invariance</text>
+  <text x="696" y="206" fill="#B45309" font-size="10">Check subgroup ECE!</text>
+
+  <line x1="870" y1="167" x2="898" y2="167" stroke="#4338CA" stroke-width="2" marker-end="url(#arrI)"/>
+
+  <!-- Box 5: Decision Gate -->
+  <rect x="902" y="106" width="218" height="154" rx="10" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+  <text x="914" y="128" fill="#9F1239" font-size="12" font-weight="800">5. Conformal Action Gate</text>
+  <rect x="914" y="138" width="194" height="32" rx="6" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="922" y="158" fill="#166534" font-size="10.5" font-weight="700">max(p) ≥ τ → Auto-Execute</text>
+  <rect x="914" y="177" width="194" height="32" rx="6" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="922" y="197" fill="#92400E" font-size="10.5" font-weight="700">τ_lo ≤ p &lt; τ → Sys-2 / CoT</text>
+  <rect x="914" y="216" width="194" height="32" rx="6" fill="#FFE4E6" stroke="#F43F5E"/>
+  <text x="922" y="236" fill="#9F1239" font-size="10.5" font-weight="700">p_⊥ &gt; τ_null → Abstain/Human</text>
+
+  <text x="40" y="254" fill="#64748B" font-size="10.5">Observability: Log calibrated distributions, escalation rate, p95 tail latency &amp; drift via OpenInference decision.* spans.</text>
+
+  <!-- BOTTOM LANE: OFFLINE TRAINING ROUTES -->
+  <rect x="24" y="294" width="1112" height="196" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="40" y="316" fill="#059669" font-size="11.5" font-weight="800" letter-spacing="1">OFFLINE POST-TRAINING &amp; CALIBRATION ROUTES · 离线后训练与校准路线</text>
+
+  <!-- Route A -->
+  <rect x="40" y="332" width="340" height="140" rx="10" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="54" y="354" fill="#0F172A" font-size="12" font-weight="800">Route A · Supervised Proper-Score + CORA</text>
+  <text x="54" y="374" fill="#334155" font-size="10.5">1. Curate counterfactual pairs (Nimble) &amp; tasksource</text>
+  <text x="54" y="392" fill="#334155" font-size="10.5">2. Train CE / Factorized Null+Choice CE (Jeva) / Brier</text>
+  <text x="54" y="410" fill="#334155" font-size="10.5">3. Separate calibration via CORA bins (UniJev) or T(K)</text>
+  <text x="54" y="432" fill="#059669" font-size="10.5" font-weight="700">✓ Stable across Text / Image / Video; zero RL collapse</text>
+  <text x="54" y="452" fill="#64748B" font-size="10">Used by: Jeva-4B, UniJev, Kev 1.0, Nimble, Strands</text>
+
+  <!-- Route B -->
+  <rect x="404" y="332" width="352" height="140" rx="10" fill="#F8FAFC" stroke="#4338CA"/>
+  <text x="418" y="354" fill="#312E81" font-size="12" font-weight="800">Route B · Two-Stage RLCD (OpenJev-RLCD)</text>
+  <text x="418" y="374" fill="#334155" font-size="10.5">1. Sample M rationales r_1..M from current policy</text>
+  <text x="418" y="392" fill="#334155" font-size="10.5">2. Stage 1: Pathwise Brier grad calibrates readout u(r)</text>
+  <text x="418" y="410" fill="#334155" font-size="10.5">3. Stage 2: REINFORCE (sf=0.3, LOO, KL β=0.04 @ S1)</text>
+  <text x="418" y="432" fill="#4338CA" font-size="10.5" font-weight="700">✓ GSM8K-Verify 81% Cov@5% vs GRPO 19%</text>
+  <text x="418" y="452" fill="#64748B" font-size="10">Caveat: Generates rationales at test time; KL prevents collapse</text>
+
+  <!-- Route C -->
+  <rect x="780" y="332" width="340" height="140" rx="10" fill="#F8FAFC" stroke="#D97706"/>
+  <text x="794" y="354" fill="#92400E" font-size="12" font-weight="800">Route C · Decision Models AS RL Rewards</text>
+  <text x="794" y="374" fill="#334155" font-size="10.5">1. Calibrate 1-pass order-debiased judge (~100 labels)</text>
+  <text x="794" y="392" fill="#334155" font-size="10.5">2. RLCDR: Reference-free RL reward on MATH (no key!)</text>
+  <text x="794" y="410" fill="#334155" font-size="10.5">3. DM-PRM: Zero-shot step credit assignment for GRPO</text>
+  <text x="794" y="432" fill="#B45309" font-size="10.5" font-weight="700">✓ +20 pts ALFWorld GRPO (1.5B policy); no reward hack</text>
+  <text x="794" y="452" fill="#64748B" font-size="10">Papers: arXiv:2611.25135 (RLCDR) &amp; 2611.27068 (DM-PRM)</text>
+</svg>
