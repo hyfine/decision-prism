@@ -9,21 +9,22 @@ Generate crisp, publication-grade standalone SVG visual plates for Decision Pris
   6. assets/family-tree.svg            - Orthogonal F1-F8 Method Family Tree
   7. assets/trajectory-pareto.svg      - SOTA Climb (Sep-Dec 2026) + Score vs Latency Pareto Frontier
 """
-import json
-import os
 import html
+import json
+import math
+from pathlib import Path
 
-ROOT = "/Users/hyfine/code/infra/decision_model/decision-prism"
-ASSETS = os.path.join(ROOT, "assets")
-DATA_PATH = os.path.join(ROOT, "data", "prism_data.json")
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+DATA_PATH = ROOT / "data" / "prism_data.json"
 
 FONT = "system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,PingFang SC,Noto Sans SC,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace"
 
-def write_svg(name, content):
-    p = os.path.join(ASSETS, name)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(content.strip() + "\n")
+
+def write_svg(name: str, content: str):
+    p = ASSETS / name
+    p.write_text(content.strip() + "\n", encoding="utf-8")
     print(f"Wrote {p} ({len(content):,} bytes)")
 
 def build_mark():
@@ -58,8 +59,9 @@ def build_mark():
 </svg>"""
     write_svg("prism-mark.svg", svg)
 
-def build_hero(lang="en"):
+def build_hero(data, lang="en"):
     zh = (lang == "zh")
+    snap = data["meta"]["snapshot_date"]
     t_kicker = "DECISION PRISM · 单次前向折射模型" if zh else "DECISION PRISM · SINGLE-PASS REFRACTION MODEL"
     t_in_h = "输入状态 State (x)" if zh else "Input State (x)"
     t_in_1 = "文本 / JSON / 图像 / 音频 / 视频" if zh else "Text · JSON · Image · Audio · Video"
@@ -74,7 +76,7 @@ def build_hero(lang="en"):
     t_s_v = "E[urgency] = 1.76 / 2.0  (p=[.02,.20,.78])"
     t_u = "NULL 显式拒答" if zh else "NULL · Open-Set Abstention"
     t_u_v = "p_⊥ = 1 − ρ = 0.06  → 低于阈值转人工" if zh else "p_⊥ = 1 − ρ = 0.06 → Route to human if > τ"
-    t_foot = "输出 token = 0 · 主流 API 仅按输入计费 ($0.02–$0.10/M) · 2026-12-04 观测快照" if zh else "Output tokens = 0 · Input-only billing ($0.02–$0.10/M) · 2026-12-04 Observatory Snapshot"
+    t_foot = f"输出 token = 0 · 主流 API 仅按输入计费 ($0.01–$0.24/M) · {snap} 观测快照" if zh else f"Output tokens = 0 · Input-only billing ($0.01–$0.24/M) · {snap} Observatory Snapshot"
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="Decision Prism refraction diagram" font-family="{FONT}">
   <defs>
@@ -328,48 +330,51 @@ def build_workflow_flowchart():
 </svg>"""
     write_svg("workflow-flowchart.svg", svg)
 
-def build_swimlanes():
+def build_swimlanes(data):
+    st = data["meta"]["stats"]
+    days = data["meta"]["days_elapsed"]
+    snap = data["meta"]["snapshot_date"]
     lanes = [
         ("LANE 1 · HOSTED APIS", "商用托管 API", "#4338CA", [
-            (0.18, "Sep 15", "Jev 1.13 ($0.042/M)"),
-            (0.38, "Oct 1–9", "Clef · Pplx · Luna · MS-1"),
-            (0.55, "Oct 14", "Jev 1.14 (Vision+bbox)"),
-            (0.75, "Nov 11–17", "Gemini Dec-1 · MS-1.1 GA"),
-            (0.92, "Dec", "Liquid d1.3-ultra #1 AA")
+            (0.17, "Sep 15", "Jev 1.13 ($0.042/M)"),
+            (0.36, "Oct 1–9", "Clef · Pplx · Luna · MS-1"),
+            (0.55, "Nov 11–17", "Gemini Dec-1 · MS-1.1 GA"),
+            (0.75, "Dec 2–11", "Liquid d1.3 · Clef 2"),
+            (0.94, "Dec 15", "Gemini Dec-2 (#1 AA 79)")
         ]),
         ("LANE 2 · OPEN MODELS", "开源模型架构", "#0891B2", [
-            (0.22, "Sep 18", "Laya · vLLM-SR D1/D2"),
-            (0.43, "Oct 10", "vLLM-SR D3 · Kev 1.0"),
-            (0.58, "Oct 18–28", "Jeva-4B · Granite Switch"),
-            (0.78, "Nov 12–25", "karpo · Jeveration · inkling-2"),
-            (0.93, "Nov 29–Dec", "REAX 1.4 · Qwen-Audio")
+            (0.20, "Sep 18", "Laya · vLLM-SR D1/D2"),
+            (0.40, "Oct 10–18", "D3 · Kev 1.0 · Jeva-4B"),
+            (0.58, "Nov 12–25", "karpo · Granite · inkling-2"),
+            (0.78, "Nov 29–Dec 10", "REAX 1.4 · GS1 · VLX"),
+            (0.94, "Dec 11–15", "Clef 2 · Nemotron-3.5-8B")
         ]),
         ("LANE 3 · ALGORITHMS & RL", "训练校准算法", "#059669", [
             (0.06, "1950–2024", "Brier · TempScale · GRPO"),
-            (0.32, "Sep 30", "OpenJev-RLCD (2-stage)"),
-            (0.60, "Oct 20", "UniJev (CORA) · P(Yes)"),
-            (0.80, "Nov 18–24", "RLCDR · DM-PRM · TreeAttn"),
-            (0.95, "Dec 3", "Optio-Audio-Jev")
+            (0.30, "Sep 30", "OpenJev-RLCD (2-stage)"),
+            (0.54, "Oct 20–26", "UniJev (CORA) · LTT"),
+            (0.76, "Nov 18–24", "RLCDR · DM-PRM · TreeAttn"),
+            (0.94, "Dec 9–10", "JevPTS · Decision Sink")
         ]),
         ("LANE 4 · RUNTIMES & SDKS", "推理引擎生态", "#D97706", [
-            (0.26, "Sep", "vLLM-SR · Vercel GW"),
-            (0.48, "Oct", "Ollama · llama.cpp · MLX"),
-            (0.72, "Nov 9–10", "HF pipeline · Spring AI"),
-            (0.86, "Nov 25", "SGLang · MediaPipe"),
-            (0.96, "Dec 3", "Switchyard · OpenInference")
+            (0.24, "Sep", "vLLM-SR · Vercel GW"),
+            (0.44, "Oct", "Ollama · llama.cpp · MLX"),
+            (0.66, "Nov 9–25", "HF pipeline · SGLang"),
+            (0.82, "Dec 3–7", "Switchyard · DeciderGraph"),
+            (0.95, "Dec 14–17", "decision-cascade · Gyra")
         ]),
         ("LANE 5 · BENCHMARKS & AUDITS", "基准与安全审计", "#E11D48", [
-            (0.30, "Sep 24–29", "JevAdv · Axiom · 346K Eval"),
-            (0.49, "Oct 15", "DI 0.3.2 (166 models)"),
-            (0.74, "Nov 9–22", "Nudging 99% · Injection 81%"),
-            (0.88, "Nov 28–29", "1,359 Flaws · One Offset"),
-            (0.97, "Dec 4", "DI 0.4.1 (363 Text / 101 Vis)")
+            (0.28, "Sep 24–29", "JevAdv · Axiom · 346K Eval"),
+            (0.48, "Oct 15", "DI 0.3.2 (166 models)"),
+            (0.68, "Nov 9–29", "81% Inject · One Offset"),
+            (0.83, "Dec 7", "37% Lenient · Surrogate Atk"),
+            (0.95, "Dec 15", f"DI 0.4.1 ({st['di_text_models']}T / {st['di_vision_models']}V)")
         ])
     ]
     parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" role="img" aria-label="Five-Track Evolution Swimlanes" font-family="{FONT}">
   <rect width="1160" height="560" rx="16" fill="#0B1120"/>
-  <text x="32" y="38" fill="#F8FAFC" font-size="18" font-weight="800">Five-Track Parallel Evolution Swimlanes · 五泳道并行演进图（1950 → 2026.12）</text>
-  <text x="32" y="58" fill="#94A3B8" font-size="12">How Hosted APIs, Open Weights, Calibration/RL Math, Production Runtimes, and Scientific Audits co-evolved across 80 explosive days.</text>"""]
+  <text x="32" y="38" fill="#F8FAFC" font-size="18" font-weight="800">Five-Track Parallel Evolution Swimlanes · 五泳道并行演进图（1950 → {snap[:7]}）</text>
+  <text x="32" y="58" fill="#94A3B8" font-size="12">How Hosted APIs, Open Weights, Calibration/RL Math, Production Runtimes, and Scientific Audits co-evolved across {days} explosive days.</text>"""]
 
     # Time axis markers
     x0, x1 = 215, 1110
@@ -401,14 +406,14 @@ def build_swimlanes():
 
 def build_family_tree():
     branches = [
-        ("F1 · Option-Token Readout", "选项 Token 似然读出", "#4338CA", ["SemIf / LitJev", "Decider-31B", "karpo-31B", "SGLang /v1/decisions"]),
-        ("F2 · Bidirectional Encoder", "双向编码动态标签", "#7C3AED", ["Laya 421M/322M", "GLiNER2.5-Decide", "Phocinae-150M", "MediaPipe Edge"]),
-        ("F3 · Pointer / Fixed / Option-Mem", "Pointer 与独立候选记忆", "#0891B2", ["Jeva-4B (Null+Cache)", "vLLM-SR D3 (255-slot)", "Kev 1.0 / Strands", "Cloudflare Clef"]),
-        ("F4 · Attention Mask Surgery", "树前缀与局部非因果", "#059669", ["D3 / Pplx Non-Causal", "Linne Oak / Sieve v4", "Tree-Attn (2611.31174)", "Intern-Decision"]),
-        ("F5 · Proper-Score / RLCD / CORA", "适当评分与校准训练", "#D97706", ["OpenJev-RLCD", "UniJev (CORA)", "RLCDR & DM-PRM", "Nimble Counterfactual"]),
-        ("F6 · Calibration & Ensembles", "后置校准与集成去偏", "#EA580C", ["REAX 1.4 (#1 DI 0.4.1)", "AnyJev L0 / TetraJev", "Per-K Temp T(K)", "Clone-Invariant Heads"]),
-        ("F7 · Adaptive / System 1.5", "自适应深度与分级升级", "#E11D48", ["inkling-2 (Looped+CRC)", "Jeeves (CISPO)", "Wald-4B / AutoThink", "P(Yes) Search"]),
-        ("F8 · Omni-Modal & Control Plane", "全模态与控制面路由", "#0F766E", ["Gemini Decision 1 (5-Mod)", "MS-Decision-1.1 / Jev 1.14", "Granite Switch aLoRA", "Qwen-Audio / Jeveration"])
+        ("F1 · Option-Token Readout", "选项 Token 似然读出", "#4338CA", ["SemIf / LitJev", "karpo-31B / Kestrel", "Decider-31B", "SGLang /v1/decisions"]),
+        ("F2 · Bidirectional Encoder", "双向编码动态标签", "#7C3AED", ["Nemotron-3.5-8B", "Laya / Gyra 421M", "TinyDecide 10M", "GLiNER2.5 / Phocinae"]),
+        ("F3 · Pointer / Fixed / Option-Mem", "Pointer 与独立候选记忆", "#0891B2", ["Jeva-4B (Null+Cache)", "vLLM-SR D3 (255-slot)", "Cloudflare Clef 2", "Kev 1.0 / Strands"]),
+        ("F4 · Attention Mask Surgery", "树前缀与局部非因果", "#059669", ["D3 / Pplx Non-Causal", "LightDecision-1 (MIT)", "Tree-Attn (2611.31174)", "Sieve v4 / Linne Oak"]),
+        ("F5 · Proper-Score / RLCD / CORA", "适当评分与校准训练", "#D97706", ["OpenJev-RLCD / GS1", "UniJev (CORA)", "RLCDR & DM-PRM", "Nimble Counterfactual"]),
+        ("F6 · Calibration & Ensembles", "后置校准与集成去偏", "#EA580C", ["REAX 1.4 (#1 DI 0.4.1)", "Decision Sink (2612.16699)", "Learn-then-Test (LTT)", "Clone-Invariant Heads"]),
+        ("F7 · Adaptive / System 1.5", "预填充扩展与分级升级", "#E11D48", ["JevPTS (2612.15110)", "inkling-2 (Looped+CRC)", "Jeeves / Wald-4B", "P(Yes) Search"]),
+        ("F8 · Omni-Modal & Control Plane", "全模态与流程控制面", "#0F766E", ["Gemini Decision 2 (79)", "VLX-Decide / Decibel", "DeciderGraph (9–170×)", "Granite Switch aLoRA"])
     ]
     parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 620" width="1160" height="620" role="img" aria-label="Decision Model Method Family Tree" font-family="{FONT}">
   <rect width="1160" height="620" rx="16" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -443,13 +448,19 @@ def build_family_tree():
 
 def build_trajectory_pareto(data):
     sota = data["sota_trajectory"]
+    meta = data["meta"]
+    days = meta["days_elapsed"]
+    delta = meta["sota_delta_pts"]
+    snap = meta["snapshot_date"]
+    top_model = meta["stats"]["top_text_model"]
     # Select representative models across the full Score vs Latency spectrum from DI 0.4.1
     all_rows = data["decision_index_text"]["rows"]
     picks = []
     want = [
         "REAX 1.4", "karpo-decision-31B", "GLiDE 27B", "Strands Decider v2 31B",
-        "Copernicus-31B", "vLLM-SR d3-ultra (Decision 3.0, 27B)", "vLLM-SR d3 (27B)",
-        "Decider 31B (NVFP4)", "Bobcat 1.3 (31B)", "Kev 27B",
+        "Kestrel 27B v1", "PKU-KCL-Meteor-27B v1.5",
+        "vLLM-SR d3-ultra (Decision 3.0, 27B)", "Decider 31B (NVFP4)", "Bobcat 1.3 (31B)",
+        "Kev 27B", "Nemotron-3.5-Decision-8B",
         "vLLM-SR d3-flash (9B)", "H2O Lightning E4B v1.0.1", "vLLM-SR d3-edge (0.6B)", "Laya"
     ]
     by_name = {r["name"]: r for r in all_rows}
@@ -462,11 +473,11 @@ def build_trajectory_pareto(data):
     parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" width="1160" height="490" role="img" aria-label="SOTA Trajectory and Score vs Latency Pareto Frontier" font-family="{FONT}">
   <rect width="1160" height="490" rx="16" fill="#0B1120"/>
   <text x="32" y="36" fill="#F8FAFC" font-size="18" font-weight="800">Frontier Trajectory &amp; Score–Latency Pareto · 前沿演进轨迹与精度-延迟帕累托前沿</text>
-  <text x="32" y="56" fill="#94A3B8" font-size="12">Left: 80-day SOTA climb (+14.54 pts from Jev 1.14 to REAX 1.4). Right: Decision Index 0.4.1 Full Score vs Median Latency (ms, log scale), colored by ECE.</text>
+  <text x="32" y="56" fill="#94A3B8" font-size="12">Left: {days}-day SOTA climb (+{delta:.2f} pts from Jev 1.14 to {html.escape(top_model)}). Right: DI 0.4.1 ({meta['stats']['di_text_models']}-model pool) Full Score vs Median Latency (ms, log scale).</text>
 
   <!-- LEFT CHART: SOTA CLIMB -->
   <rect x="28" y="76" width="528" height="390" rx="13" fill="#111C35" stroke="#1E293B"/>
-  <text x="48" y="102" fill="#E2E8F0" font-size="13" font-weight="800">A. SOTA Climb (Sep 15 → Dec 4, 2026)</text>"""]
+  <text x="48" y="102" fill="#E2E8F0" font-size="13" font-weight="800">A. SOTA Climb (Sep 15 → {snap})</text>"""]
 
     # Grid Y: 58 to 78
     lx0, lx1, ly0, ly1 = 82, 524, 412, 128
@@ -502,7 +513,6 @@ def build_trajectory_pareto(data):
   <circle cx="980" cy="98" r="4.5" fill="#FBBF24"/><text x="990" y="102" fill="#94A3B8" font-size="9.5">3–7%</text>
   <circle cx="1040" cy="98" r="4.5" fill="#FB7185"/><text x="1050" y="102" fill="#94A3B8" font-size="9.5">&gt;7% / Ref</text>""")
 
-    import math
     rx0, rx1, ry0, ry1 = 626, 1102, 412, 128
     for val in [10, 25, 40, 55, 70]:
         py = ry0 - (val - 5) / (78 - 5) * (ry0 - ry1)
@@ -513,8 +523,8 @@ def build_trajectory_pareto(data):
         parts.append(f'<line x1="{px:.1f}" y1="{ry1}" x2="{px:.1f}" y2="{ry0}" stroke="#1E293B" stroke-dasharray="3 3"/>')
         parts.append(f'<text x="{px:.1f}" y="{ry0+18}" text-anchor="middle" fill="#64748B" font-size="9.5">{ms}ms</text>')
 
-    # Pareto frontier line connecting Laya -> d3-edge -> H2O E4B -> d3-flash -> Bobcat -> karpo -> REAX 1.4
-    pareto_names = ["Laya", "vLLM-SR d3-edge (0.6B)", "H2O Lightning E4B v1.0.1", "vLLM-SR d3-flash (9B)", "Bobcat 1.3 (31B)", "karpo-decision-31B", "REAX 1.4"]
+    # Pareto frontier line connecting Laya -> d3-edge -> Nemotron-3.5-8B -> Bobcat -> karpo -> REAX 1.4
+    pareto_names = ["Laya", "vLLM-SR d3-edge (0.6B)", "Nemotron-3.5-Decision-8B", "Bobcat 1.3 (31B)", "PKU-KCL-Meteor-27B v1.5", "karpo-decision-31B", "REAX 1.4"]
     p_coords = []
     for pn in pareto_names:
         m = by_name.get(pn)
@@ -531,14 +541,15 @@ def build_trajectory_pareto(data):
         "karpo-decision-31B": (-8, -10),
         "GLiDE 27B": (12, 13),
         "Strands Decider v2 31B": (-10, 14),
-        "Copernicus-31B": (8, 13),
-        "vLLM-SR d3-ultra (Decision 3.0, 27B)": (-8, 13),
-        "vLLM-SR d3 (27B)": (-18, 13),
+        "Kestrel 27B v1": (10, 13),
+        "PKU-KCL-Meteor-27B v1.5": (-20, -10),
+        "vLLM-SR d3-ultra (Decision 3.0, 27B)": (-8, 14),
         "Decider 31B (NVFP4)": (-12, -10),
         "Bobcat 1.3 (31B)": (-14, -10),
         "Kev 27B": (0, 14),
-        "vLLM-SR d3-flash (9B)": (0, -10),
-        "H2O Lightning E4B v1.0.1": (0, -10),
+        "Nemotron-3.5-Decision-8B": (4, -11),
+        "vLLM-SR d3-flash (9B)": (0, 14),
+        "H2O Lightning E4B v1.0.1": (12, 14),
         "vLLM-SR d3-edge (0.6B)": (8, -10),
         "Laya": (18, -8),
         "Jev 1.14": (-12, 14)
@@ -563,8 +574,20 @@ def build_trajectory_pareto(data):
             r = 5
         parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{col}" stroke="#0B1120" stroke-width="1.6"/>')
         dx, dy = offsets.get(m["name"], (0, -9))
-        short = m["name"].replace("vLLM-SR ", "").replace(" (Decision 3.0, 27B)", "").replace(" (NVFP4)", "").replace(" v1.0.1", "").replace(" (31B)", "").replace(" (27B)", "").replace(" (9B)", "").replace(" (0.6B)", "")
-        if m["name"] in ("REAX 1.4", "karpo-decision-31B", "Bobcat 1.3 (31B)", "Decider 31B (NVFP4)", "Kev 27B", "H2O Lightning E4B v1.0.1", "vLLM-SR d3-flash (9B)", "vLLM-SR d3-edge (0.6B)", "Laya", "Jev 1.14", "vLLM-SR d3-ultra (Decision 3.0, 27B)"):
+        short = (
+            m["name"]
+            .replace("vLLM-SR ", "")
+            .replace(" (Decision 3.0, 27B)", "")
+            .replace(" (NVFP4)", "")
+            .replace(" v1.0.1", "")
+            .replace(" (31B)", "")
+            .replace(" (27B)", "")
+            .replace(" (9B)", "")
+            .replace(" (0.6B)", "")
+            .replace("Nemotron-3.5-Decision-8B", "Nemotron-3.5-8B")
+            .replace("PKU-KCL-Meteor-27B v1.5", "Meteor-27B")
+        )
+        if m["name"] in ("REAX 1.4", "karpo-decision-31B", "PKU-KCL-Meteor-27B v1.5", "Bobcat 1.3 (31B)", "Nemotron-3.5-Decision-8B", "Kev 27B", "H2O Lightning E4B v1.0.1", "vLLM-SR d3-edge (0.6B)", "Laya", "Jev 1.14", "vLLM-SR d3-ultra (Decision 3.0, 27B)"):
             parts.append(f'<text x="{px+dx:.1f}" y="{py+dy:.1f}" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">{html.escape(short)}</text>')
 
     parts.append("</svg>")
@@ -574,11 +597,11 @@ def main():
     with open(DATA_PATH, encoding="utf-8") as f:
         data = json.load(f)
     build_mark()
-    build_hero("en")
-    build_hero("zh")
+    build_hero(data, "en")
+    build_hero(data, "zh")
     build_architecture_atlas()
     build_workflow_flowchart()
-    build_swimlanes()
+    build_swimlanes(data)
     build_family_tree()
     build_trajectory_pareto(data)
 

@@ -21,10 +21,10 @@
   <text x="688" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">SemIf / LitJev</text>
 
   <rect x="756" y="86" width="120" height="36" rx="8" fill="#4338CA" fill-opacity="0.09" stroke="#4338CA" stroke-opacity="0.35"/>
-  <text x="816" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Decider-31B</text>
+  <text x="816" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">karpo-31B / Kestrel</text>
 
   <rect x="884" y="86" width="120" height="36" rx="8" fill="#4338CA" fill-opacity="0.09" stroke="#4338CA" stroke-opacity="0.35"/>
-  <text x="944" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">karpo-31B</text>
+  <text x="944" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Decider-31B</text>
 
   <rect x="1012" y="86" width="120" height="36" rx="8" fill="#4338CA" fill-opacity="0.09" stroke="#4338CA" stroke-opacity="0.35"/>
   <text x="1072" y="108" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">SGLang /v1/decisions</text>
@@ -37,16 +37,16 @@
   <line x1="596" y1="169" x2="628" y2="169" stroke="#7C3AED" stroke-width="1.6"/>
 
   <rect x="628" y="151" width="120" height="36" rx="8" fill="#7C3AED" fill-opacity="0.09" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <text x="688" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Laya 421M/322M</text>
+  <text x="688" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Nemotron-3.5-8B</text>
 
   <rect x="756" y="151" width="120" height="36" rx="8" fill="#7C3AED" fill-opacity="0.09" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <text x="816" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">GLiNER2.5-Decide</text>
+  <text x="816" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Laya / Gyra 421M</text>
 
   <rect x="884" y="151" width="120" height="36" rx="8" fill="#7C3AED" fill-opacity="0.09" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <text x="944" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Phocinae-150M</text>
+  <text x="944" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">TinyDecide 10M</text>
 
   <rect x="1012" y="151" width="120" height="36" rx="8" fill="#7C3AED" fill-opacity="0.09" stroke="#7C3AED" stroke-opacity="0.35"/>
-  <text x="1072" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">MediaPipe Edge</text>
+  <text x="1072" y="173" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">GLiNER2.5 / Phocinae</text>
 
   <path d="M238,309 C282,309 282,234 326,234" fill="none" stroke="#0891B2" stroke-width="2" stroke-opacity="0.75"/>
   <rect x="326" y="208" width="270" height="52" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
@@ -62,10 +62,10 @@
   <text x="816" y="238" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">vLLM-SR D3 (255-slot)</text>
 
   <rect x="884" y="216" width="120" height="36" rx="8" fill="#0891B2" fill-opacity="0.09" stroke="#0891B2" stroke-opacity="0.35"/>
-  <text x="944" y="238" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Kev 1.0 / Strands</text>
+  <text x="944" y="238" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Cloudflare Clef 2</text>
 
   <rect x="1012" y="216" width="120" height="36" rx="8" fill="#0891B2" fill-opacity="0.09" stroke="#0891B2" stroke-opacity="0.35"/>
-  <text x="1072" y="238" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Cloudflare Clef</text>
+  <text x="1072" y="238" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Kev 1.0 / Strands</text>
 
   <path d="M238,309 C282,309 282,299 326,299" fill="none" stroke="#059669" stroke-width="2" stroke-opacity="0.75"/>
   <rect x="326" y="273" width="270" height="52" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
@@ -78,13 +78,13 @@
   <text x="688" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">D3 / Pplx Non-Causal</text>
 
   <rect x="756" y="281" width="120" height="36" rx="8" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-opacity="0.35"/>
-  <text x="816" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Linne Oak / Sieve v4</text>
+  <text x="816" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">LightDecision-1 (MIT)</text>
 
   <rect x="884" y="281" width="120" height="36" rx="8" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-opacity="0.35"/>
   <text x="944" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Tree-Attn (2611.31174)</text>
 
   <rect x="1012" y="281" width="120" height="36" rx="8" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-opacity="0.35"/>
-  <text x="1072" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Intern-Decision</text>
+  <text x="1072" y="303" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Sieve v4 / Linne Oak</text>
 
   <path d="M238,309 C282,309 282,364 326,364" fill="none" stroke="#D97706" stroke-width="2" stroke-opacity="0.75"/>
   <rect x="326" y="338" width="270" height="52" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
@@ -94,7 +94,7 @@
   <line x1="596" y1="364" x2="628" y2="364" stroke="#D97706" stroke-width="1.6"/>
 
   <rect x="628" y="346" width="120" height="36" rx="8" fill="#D97706" fill-opacity="0.09" stroke="#D97706" stroke-opacity="0.35"/>
-  <text x="688" y="368" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">OpenJev-RLCD</text>
+  <text x="688" y="368" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">OpenJev-RLCD / GS1</text>
 
   <rect x="756" y="346" width="120" height="36" rx="8" fill="#D97706" fill-opacity="0.09" stroke="#D97706" stroke-opacity="0.35"/>
   <text x="816" y="368" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">UniJev (CORA)</text>
@@ -116,10 +116,10 @@
   <text x="688" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">REAX 1.4 (#1 DI 0.4.1)</text>
 
   <rect x="756" y="411" width="120" height="36" rx="8" fill="#EA580C" fill-opacity="0.09" stroke="#EA580C" stroke-opacity="0.35"/>
-  <text x="816" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">AnyJev L0 / TetraJev</text>
+  <text x="816" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Decision Sink (2612.16699)</text>
 
   <rect x="884" y="411" width="120" height="36" rx="8" fill="#EA580C" fill-opacity="0.09" stroke="#EA580C" stroke-opacity="0.35"/>
-  <text x="944" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Per-K Temp T(K)</text>
+  <text x="944" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Learn-then-Test (LTT)</text>
 
   <rect x="1012" y="411" width="120" height="36" rx="8" fill="#EA580C" fill-opacity="0.09" stroke="#EA580C" stroke-opacity="0.35"/>
   <text x="1072" y="433" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Clone-Invariant Heads</text>
@@ -128,17 +128,17 @@
   <rect x="326" y="468" width="270" height="52" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.6"/>
   <rect x="326" y="468" width="8" height="52" rx="4" fill="#E11D48"/>
   <text x="344" y="490" fill="#0F172A" font-size="11.5" font-weight="800">F7 · Adaptive / System 1.5</text>
-  <text x="344" y="508" fill="#475569" font-size="10.8">自适应深度与分级升级</text>
+  <text x="344" y="508" fill="#475569" font-size="10.8">预填充扩展与分级升级</text>
   <line x1="596" y1="494" x2="628" y2="494" stroke="#E11D48" stroke-width="1.6"/>
 
   <rect x="628" y="476" width="120" height="36" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-opacity="0.35"/>
-  <text x="688" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">inkling-2 (Looped+CRC)</text>
+  <text x="688" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">JevPTS (2612.15110)</text>
 
   <rect x="756" y="476" width="120" height="36" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-opacity="0.35"/>
-  <text x="816" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Jeeves (CISPO)</text>
+  <text x="816" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">inkling-2 (Looped+CRC)</text>
 
   <rect x="884" y="476" width="120" height="36" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-opacity="0.35"/>
-  <text x="944" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Wald-4B / AutoThink</text>
+  <text x="944" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Jeeves / Wald-4B</text>
 
   <rect x="1012" y="476" width="120" height="36" rx="8" fill="#E11D48" fill-opacity="0.09" stroke="#E11D48" stroke-opacity="0.35"/>
   <text x="1072" y="498" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">P(Yes) Search</text>
@@ -147,18 +147,18 @@
   <rect x="326" y="533" width="270" height="52" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
   <rect x="326" y="533" width="8" height="52" rx="4" fill="#0F766E"/>
   <text x="344" y="555" fill="#0F172A" font-size="11.5" font-weight="800">F8 · Omni-Modal &amp; Control Plane</text>
-  <text x="344" y="573" fill="#475569" font-size="10.8">全模态与控制面路由</text>
+  <text x="344" y="573" fill="#475569" font-size="10.8">全模态与流程控制面</text>
   <line x1="596" y1="559" x2="628" y2="559" stroke="#0F766E" stroke-width="1.6"/>
 
   <rect x="628" y="541" width="120" height="36" rx="8" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-opacity="0.35"/>
-  <text x="688" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Gemini Decision 1 (5-Mod)</text>
+  <text x="688" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Gemini Decision 2 (79)</text>
 
   <rect x="756" y="541" width="120" height="36" rx="8" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-opacity="0.35"/>
-  <text x="816" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">MS-Decision-1.1 / Jev 1.14</text>
+  <text x="816" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">VLX-Decide / Decibel</text>
 
   <rect x="884" y="541" width="120" height="36" rx="8" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-opacity="0.35"/>
-  <text x="944" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Granite Switch aLoRA</text>
+  <text x="944" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">DeciderGraph (9–170×)</text>
 
   <rect x="1012" y="541" width="120" height="36" rx="8" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-opacity="0.35"/>
-  <text x="1072" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Qwen-Audio / Jeveration</text>
+  <text x="1072" y="563" text-anchor="middle" fill="#1E293B" font-size="9.6" font-weight="600">Granite Switch aLoRA</text>
 </svg>

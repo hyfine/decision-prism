@@ -1,6 +1,6 @@
 # Frontier Decision Models · Deep Technical Guide (English)
 
-> **Snapshot:** 2026-12-04 · [中文版技术指南](guide.zh-CN.md) · [Interactive Observatory ↗](https://hyfine.github.io/decision-prism/)
+> **Snapshot:** 2026-12-17 · [中文版技术指南](guide.zh-CN.md) · [Interactive Observatory ↗](https://hyfine.github.io/decision-prism/)
 
 ## 1. Formal Mathematical Interface
 
@@ -57,6 +57,8 @@ For true conditional distribution $q$, $\mathbb{E}_{y \sim q}[L_{\mathrm{Brier}}
 ### Late-2026 Paradigm Shifts
 - **UniJev & CORA ([arXiv:2610.25784](https://arxiv.org/abs/2610.25784))**: Tested 5 RLCD variants across text, image, and video — 4 of 5 worsened visual ECE. Separating SFT accuracy from bin-aligned supervised **CORA** calibration improved image & video calibration without RL instability.
 - **RLCDR ([arXiv:2611.25135](https://arxiv.org/abs/2611.25135)) & DM-PRM ([arXiv:2611.27068](https://arxiv.org/abs/2611.27068))**: Inverted the loop — calibrated single-pass decision models now serve as reference-free RL rewards (matching answer-key training on MATH) and zero-shot process reward models (**+20 pts** on ALFWorld GRPO for a 1.5B policy).
+- **Prefill-Time Scaling (`JevPTS`, [arXiv:2612.15110](https://arxiv.org/abs/2612.15110)) & Decision Sink ([arXiv:2612.16699](https://arxiv.org/abs/2612.16699))**: Repeating the complete `(state, question, options)` tuple inside a single forward pass lifts 29/32 scores with **zero generated tokens**; appending a single evidence-independent Decision Sink option cuts insufficient-evidence confident errors from **33–39% down to 2–4%**.
+- **Finite-Sample Risk Guarantees (`Learn-then-Test`, [arXiv:2610.36311](https://arxiv.org/abs/2610.36311)) & Shared-Backbone Security ([arXiv:2612.11370](https://arxiv.org/abs/2612.11370))**: Point-estimate confidence thresholds violated promised accuracy in 147/190 evaluations (whereas Learn-then-Test held in 190/190), and decision models sharing a backbone with a vendor's flagship LLM act as cheap surrogates for jailbreaking and distilling that LLM.
 
 ---
 
@@ -64,11 +66,11 @@ For true conditional distribution $q$, $\mathbb{E}_{y \sim q}[L_{\mathrm{Brier}}
 
 | Workload | Recommended Route | Mandatory Pre-Prod Validation |
 |---|---|---|
-| **CPU / Edge / Apple Silicon (<35 ms)** | Laya (`CoreML/ONNX/MLX`), MediaPipe Decision Maker, `d3-edge` (0.6B), `Kev-0.8B` | Domain fine-tuning, order-permutation stability (avoid Laya zero-shot drift), local recalibration |
-| **High-Accuracy Self-Hosted Text (GPU)** | `karpo-decision-31B` (94 ms), `Strands Decider v2 31B`, `Copernicus-31B` (1.8% ECE), `vLLM-SR d3-ultra`, `Kev-27B` | Matched-backbone baseline check, subgroup ECE, NVFP4/FP8 probability parity, p95 tail latency |
-| **Multimodal (Image / Video / Audio / PDF)** | `Gemini Decision 1` (5 modalities, 1,000 Qs/call), `Microsoft-Decision-1.1` (≤8 img), `vLLM-SR d3`, `Piccolo 27B VL`, `Qwen-Audio-3.1-Jev` | Image prefix vs. suffix flip check ([2611.28535](https://arxiv.org/abs/2611.28535)), additivity check ([2611.30096](https://arxiv.org/abs/2611.30096)), frame sampling budget |
-| **Large Reusable Option Catalogs + Open-Set** | `Jeva-4B` (independent option K/V cache + null gate), `Optio-Audio-Jev` (50+ options) | Separate cold vs. warm cache latency, null AUROC operating point, clone-option stress test |
-| **High-Consequence Agent Security / Tool Gates** | **System 1.5**: Fast System-1 + Conformal Gate $\tau$ + Short-CoT Escalation (`Granite Switch aLoRA`, `inkling-2`) + **Deterministic Sandbox** | 2-shot prompt injection audit ([2611.27679](https://arxiv.org/abs/2611.27679)), digital-default nudging test ([2611.09264](https://arxiv.org/abs/2611.09264)), Provenance Gate |
-| **Enterprise Hosted API** | `Perplexity` ($0.02/M), `Jev 1.14` / `MS-Decision-1.1` / `Liquid d1.3-ultra` ($0.042/M), `OpenAI Luna` / `Gemini Decision 1` ($0.10/M) | Pin exact model version, map `noul` vs. `predicate`, audit regional data residency & correlated-error fallback |
+| **CPU / Edge / MCU (<35 ms)** | Laya / Gyra (`421M`), MediaPipe Decision Maker, `d3-edge` (`0.6B`), `Kev-0.8B`, `TinyDecide` (`10M`, 8 MB ESP32-S3) | Domain fine-tuning, order-permutation stability (avoid Laya zero-shot drift), local recalibration |
+| **High-Accuracy Self-Hosted Text (GPU)** | `karpo-decision-31B` (94 ms), `Kestrel 27B v1` (`1.77%` ECE), `Strands Decider v2 31B`, `vLLM-SR d3-ultra`, `Nemotron-3.5-Decision-8B` (**18.3 ms** NVFP4) | Matched-backbone baseline check, subgroup ECE (**mandatory recalibration for Nemotron-3.5**), NVFP4/FP8 parity, p95 tail latency |
+| **Multimodal (Image / Video / Audio / PDF)** | `Gemini Decision 2` (AA #1 @ **79**, 120–170 ms, 5 modalities), `Cloudflare Clef 2` (≤32 img), `Microsoft-Decision-1.1` (≤8 img), `Piccolo 27B VL`, `Decibel-30B` & `Dialog-DCN-1` (live audio) | Image prefix vs. suffix flip check ([2611.28535](https://arxiv.org/abs/2611.28535)), additivity check ([2611.30096](https://arxiv.org/abs/2611.30096)), public-vs-private gap audit |
+| **Large Reusable Option Catalogs + Open-Set** | `Jeva-4B` (independent option K/V cache + null gate), `LightDecision-1` (MIT), `Decibel-30B` (128 options), `Decision Sink` ([2612.16699](https://arxiv.org/abs/2612.16699)) | Separate cold vs. warm cache latency, null AUROC operating point, clone-option & multi-label pile-up stress test ([2610.29217](https://arxiv.org/abs/2610.29217)) |
+| **High-Consequence Agent Security / Tool Gates** | **System 1.5**: Fast System-1 + `Learn-then-Test` Gate $\tau$ + Short-CoT Escalation (`Granite Switch aLoRA`, `inkling-2`, `DeciderGraph`) + **Deterministic Sandbox** | 2-shot prompt injection audit ([2611.27679](https://arxiv.org/abs/2611.27679)), shared-backbone surrogate risk ([2612.11370](https://arxiv.org/abs/2612.11370)), Provenance Gate |
+| **Enterprise Hosted API** | `Perplexity` ($0.01–$0.02/M), `Jev 1.14` / `MS-Decision-1.1` / `Liquid d1.3-ultra` ($0.042/M), `Gemini Decision 2` / `OpenAI Luna` ($0.10/M) | Pin exact model version, map `noul` vs. `predicate`, supply reference answers for judging ([2612.12159](https://arxiv.org/abs/2612.12159)), audit correlated-error fallback |
 
 Minimum acceptance suite: **Accuracy × Brier/NLL × Subgroup ECE × Risk–Coverage Curve × Order/Clone Invariance × Adversarial Injection × p95/p99 Tail Latency × True TCO**.

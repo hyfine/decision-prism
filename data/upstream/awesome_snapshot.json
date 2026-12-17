@@ -1,0 +1,1958 @@
+{
+  "Hosted APIs": [
+    {
+      "name": "Jev",
+      "url": "https://docs.typesafe.ai/models",
+      "desc": "TypeSafe AI's first System One model. The stable `jev-1.14.0` takes text, JSON, or images at `/v1/systemone` for Noul, Choice, and Score, and adds Box questions for image localization. Get a key from the [console](https://console.typesafe.ai/settings/keys). Jev is also available through Vercel AI Gateway, Cloudflare Workers AI, and OpenRouter.",
+      "subsection": ""
+    },
+    {
+      "name": "Model jaggedness",
+      "url": "https://docs.typesafe.ai/model-jaggedness",
+      "desc": "Known failure modes",
+      "subsection": ""
+    },
+    {
+      "name": "meraGPT Decider 1.1",
+      "url": "https://meragpt.com/docs/decider",
+      "desc": "TypeSafe SDK-compatible hosted decision model (`decider-1.1`, alias `decider-1`) for Noul, Choice, and Score over text, JSON, or images at `/v1/systemone`, with up to 255 Choice labels",
+      "subsection": ""
+    },
+    {
+      "name": "Trio-Spark",
+      "url": "https://github.com/machinefi/trio-spark",
+      "desc": "MachineFi's hosted [v1.4 model](https://machinefi.com/blog/trio-spark-v14-decisions) scores choices over text, one image, or sampled video frames. Its `/v1/systemone` compatibility endpoint handles Noul, Choice, and Score over text or a single image.",
+      "subsection": ""
+    },
+    {
+      "name": "Solar Decide",
+      "url": "https://console.upstage.ai/docs/models/solar-decide",
+      "desc": "Upstage's Solar Mini 4 decision model in beta, with a 512K context and the same request format as Jev. [Solar Decide Flash](https://openrouter.ai/upstage/solar-decide-flash) is the lower-latency variant.",
+      "subsection": ""
+    },
+    {
+      "name": "Liquid d1",
+      "url": "https://docs.liquid.ai/lfm/models/decision-models",
+      "desc": "Liquid AI's hosted d1.2 and d1.2-ultra take text, images, and audio at `/v1/systemone` for typed decisions, extraction, and grounding. [OpenRouter](https://openrouter.ai/liquid/d1.3-ultra) also serves d1.3-ultra for text and image input.",
+      "subsection": ""
+    },
+    {
+      "name": "OpenAI Decisions API",
+      "url": "https://developers.openai.com/api/docs/guides/decisions",
+      "desc": "Generally available with GPT-6 Luna at `/v1/decisions`, returning typed Noul, Choice, and Score answers over text, JSON, or images. Also available on [OpenRouter](https://openrouter.ai/openai/gpt-6-luna-decisions).",
+      "subsection": ""
+    },
+    {
+      "name": "Mercury Decide",
+      "url": "https://openrouter.ai/inception/mercury-decide",
+      "desc": "Inception's decision model, with a free route on OpenRouter; Inception cites up to 14 decisions per second.",
+      "subsection": ""
+    },
+    {
+      "name": "Tazo",
+      "url": "https://tazolabs.com/",
+      "desc": "Tazo Labs' audio-native decision model for live voice agents: it reads the call audio with no transcript step and returns a probability for each option you define, such as respond, wait, yield, backchannel, or escalate. API access by request. Write-up: [Tazo vs Jev](https://tazolabs.com/blog/tazo-vs-jev-audio-decision-model).",
+      "subsection": ""
+    },
+    {
+      "name": "Microsoft-Decision-1.1",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision",
+      "desc": "Generally available in Microsoft Foundry for Noul, Choice, and Score over text, JSON, or images through `/providers/microsoft/v1/systemone`, authenticated with Microsoft Entra ID or an API key",
+      "subsection": ""
+    },
+    {
+      "name": "djev",
+      "url": "https://djev.dev",
+      "desc": "Maisa's hosted decision API for text and images (yes/no, choice, and score) with a live playground; the API is at `api.djev.dev`. Access is by invite or recovery key. Open-source implementation: [Davipar/djev-dev](https://github.com/Davipar/djev-dev).",
+      "subsection": ""
+    },
+    {
+      "name": "Parallel Decisions",
+      "url": "https://docs.parallel.ai/decisions/decisions-quickstart",
+      "desc": "Hosted decision API that gathers live web evidence and returns typed answers with probabilities and citations. Also available as [Decisions Fast on OpenRouter](https://openrouter.ai/parallel/decisions-fast).",
+      "subsection": ""
+    },
+    {
+      "name": "Gemini Decision 1",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "desc": "Google's hosted model for yes/no, choice, and rubric scoring over text, images, audio, video, or PDFs, with up to 1,000 questions on one input through the Gemini Decisions API",
+      "subsection": ""
+    },
+    {
+      "name": "Drex Max v1.2",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "desc": "Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API",
+      "subsection": ""
+    },
+    {
+      "name": "Decision Models",
+      "url": "https://decisionmodels.io",
+      "desc": "Hosted Jev-compatible `/v1/systemone` API for open-weight decision models, including `s1-fast`, `s1-pro`, and its own REAX 1.4: Noul, Choice, and Score questions over text (`s1-vision` adds one image), with an EU tier and a Global tier. Model list and prices: [`/v1/models`](https://api.decisionmodels.io/v1/models)",
+      "subsection": ""
+    },
+    {
+      "name": "Inola Decider",
+      "url": "https://inola.ai/docs/models/decider/",
+      "desc": "Decision model that returns answer probabilities in a single forward pass, without text generation, and detects when the answer is absent from the input text. Free plan.",
+      "subsection": ""
+    }
+  ],
+  "Open Models": [
+    {
+      "name": "Clef",
+      "url": "https://huggingface.co/Cloudflare/clef",
+      "desc": "Cloudflare's Apache-2.0 decision model family scores caller-supplied options over text, JSON, images, or video. Clef-flash is a smaller variant, and [Clef-Omni](https://huggingface.co/Cloudflare/clef-omni) adds audio. All three are available on [Workers AI](https://developers.cloudflare.com/changelog/post/2026-10-09-clef-omni-workers-ai/).",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Perplexity Decider v1.3",
+      "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3",
+      "desc": "Apache-2.0 models for typed decisions over text and images, with Locate for verbatim text spans, offsets, and confidence. The full model is based on Qwen3.8-27B, and [Flash](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3) uses Qwen3.5-4B. Hosted by [Perplexity](https://docs.perplexity.ai/docs/decisions/quickstart) and [OpenRouter](https://openrouter.ai/perplexity/pplx-decider-v1.3:free).",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Liquid d1 open models",
+      "url": "https://huggingface.co/LiquidAI/d1-2B",
+      "desc": "Liquid AI's local decision models under the LFM Open License: d1-2B handles text, images, and video, while [d1-Omni-2B](https://huggingface.co/LiquidAI/d1-Omni-2B) adds audio. The smaller [d1-omni-600M](https://huggingface.co/LiquidAI/d1-omni-600M) also accepts images and short audio.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Span-02",
+      "url": "https://huggingface.co/respanai/span-02",
+      "desc": "Respan's Apache-2.0 Gemma 4 26B-A4B fine-tune answers typed questions over text, JSON, and images, with a self-hosted `/v1/systemone` engine and a [hosted API](https://www.respan.ai/docs/ai-gateway/modalities/decisions)",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Strands Decider",
+      "url": "https://github.com/strands-labs/strands-decider",
+      "desc": "AWS Strands Labs' Apache-2.0 decision models. [v2](https://strandsagents.com/blog/introducing-strands-decider-v2/) offers five Gemma 4 sizes from E2B to 31B and reads option probabilities from token scores in one forward pass, with weights and a self-hosted `/v1/systemone` server.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Nimble",
+      "url": "https://github.com/bespokelabsai/nimble",
+      "desc": "Bespoke Labs' decision model family includes the open [Nimble v4.1 Max](https://huggingface.co/bespokelabs/Nimble-v4-max/tree/v4.1) 27B checkpoint and the original 9B text model on Ollama as `nimble`",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Tev1",
+      "url": "https://huggingface.co/togethercomputer/Tev1-4B-experimental",
+      "desc": "Together AI's experimental 4B and 0.8B supervised fine-tunes of Qwen3.5, released with a walkthrough on [training your own decision model for $17](https://www.together.ai/blog/how-to-train-your-own-jev). In Ollama as `tev1`.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Laya",
+      "url": "https://github.com/NandhaKishorM/laya",
+      "desc": "Convai Innovations' open multilingual decision models. The Python package's Vega engine takes text, images, audio, or video and returns typed probabilities with conformal prediction sets and an abstention flag. The original text encoder remains available.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "GLiNER2.5-Decide",
+      "url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
+      "desc": "Fastino's Apache-2.0 DeBERTa-v3-large decision classifier: caller-defined tasks and labels get probabilities in one forward pass through `gliner2` on CPU or GPU, for operational classification, routing, and ordinal scoring",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Standard One",
+      "url": "https://huggingface.co/StandardThinking/StandardOne-8B",
+      "desc": "Standard Thinking's Apache-2.0 3B and 8B decision models on Ministral 3, with a retained Pixtral vision tower: text or images in, option probabilities out through `/v1/systemone`, with merged weights, adapters, GGUF builds, and server code",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "OpenJev",
+      "url": "https://huggingface.co/openjev/openjev",
+      "desc": "Independent open-weight decision model that scores caller-defined options in one forward pass, with calibration and serving code; weights are CC BY-NC 4.0 for noncommercial use and helper/server code is Apache-2.0. Separate from SemIf, formerly named OpenJev.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "StartLux-Decision",
+      "url": "https://github.com/StartLuxLabs/StartLux-Decision",
+      "desc": "StartLux's typed decision models in five dense sizes (0.8B to 27B) and a 35B-A3B mixture of experts, reading text, JSON, or images up to 256K tokens behind `/v1/systemone`; the authors report 63.88 against 57.91 for Jev on Decision Index 0.2.1. Code is Apache-2.0; weights are CC BY-NC 4.0.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Decision 2.0",
+      "url": "https://huggingface.co/collections/vllm-sr/decision-20",
+      "desc": "vLLM Semantic Router's Apache-2.0 decision models from 0.6B to 27B: up to 64 Choice, Noul, and Score questions about one input in a single forward pass, loadable with Transformers",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Intern-Decision",
+      "url": "https://github.com/InternLM/Intern-Decision",
+      "desc": "InternLM's multimodal decision models (0.8B, 2B, 4B) fine-tuned from Qwen3.5 with the vision tower frozen: a state, optional images, and Choice, Score, and Noul questions in, probabilities out. Ships training code, two inference backends, temperature calibration, and a 96-case distribution calibration benchmark; weights on [Hugging Face](https://huggingface.co/collections/internlm/intern-decision).",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Security-One 27B",
+      "url": "https://huggingface.co/superagent-ai/security-one-27b",
+      "desc": "Superagent's Apache-2.0 decision model for security triage, fine-tuned from AutoJev-27B on Qwen3.8-27B: scores supplied options for prompt injection, tool calls, code changes, and alert severity in one forward pass. Launch post: [blog](https://www.superagent.sh/blog/introducing-security-one).",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Jeeves",
+      "url": "https://github.com/PostHog/jeeves",
+      "desc": "PostHog's 9B Jev-like model (Qwen3.5-9B with a LoRA and a pointer head) trained with CISPO to reason before it decides, with a diffusion drafter for speed; it reports 0.935 against 0.866 for Jev on JevBench's 231 public items. Training code and data are public.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Phocinae-Largha-150M-v1",
+      "url": "https://github.com/Phocinae/Phocinae-Largha-150M-v1",
+      "desc": "Phocinae's bilingual (English/Chinese) typed decision model built on mmBERT-small (144.3M params, Apache-2.0): one forward pass yields calibrated probabilities for Choice, Score and Noul, trained for option-order invariance, with a confidence gate that keeps low-risk decisions local. typed-decisions 0.906 (en, specialist: fitted on this dataset's train split) / 0.848 (zh, machine-translated cases); p50 21.0 ms on an RTX 5090 (fp16) and about 1.64 s per case on CPU; at τ=0.6, 55.0% of decisions resolve locally with 0 output tokens.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "VideoJev",
+      "url": "https://github.com/MCG-NJU/VideoJev",
+      "desc": "Open 4B and 35B-A3B System One models that score temporal candidates and answer options for video grounding and multiple-choice QA, answering multiple queries over one shared video prefix without text generation",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "OpenThai-SystemOne",
+      "url": "https://huggingface.co/iapp/OpenThai-SystemOne",
+      "desc": "iApp / OpenThai's Apache-2.0 Thai and English System One 0.8B model: Choice, Score, and Noul in one pass, mirroring `POST /v1/systemone`, with a pip package and an Ollama build `iapp/openthai-systemone`. Independent open re-implementation; not affiliated with TypeSafe.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Inola Decider Open",
+      "url": "https://huggingface.co/inola-ai/Inola-Decider-Open",
+      "desc": "Open-weight 3.8B decision model that returns calibrated answer probabilities in a single forward pass, without text generation. Apache-2.0.",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Saina Helm 2 and Omni",
+      "url": "https://github.com/run-saina/saina",
+      "desc": "Open-weight 0.8B decision models that score caller-defined answers in one shared forward pass: Helm 2 reads text, Omni adds images and short audio, and the server supports Jev-compatible `/v1/systemone` requests",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "General System One",
+      "url": "https://github.com/bigai-nlco/GS1",
+      "desc": "GS1 is a family of fast, uncertainty-aware, open-source decision models developed by BIGAI (Beijing Institute for General Artificial Intelligence). It computes native probability distributions over variable candidate sets for agent routing, verification, extraction, and control. Weights on [Hugging Face](https://huggingface.co/collections/bigai/gs1).",
+      "subsection": "From companies and labs"
+    },
+    {
+      "name": "Kev",
+      "url": "https://github.com/jaredpalmer/kev",
+      "desc": "Apache-2.0 decision models for Choice, Score, and Noul in one forward pass. [Kev 1.0](https://github.com/jaredpalmer/kev/releases/tag/kev-1.0) offers Qwen3.5 checkpoints at 0.8B, 4B, and 9B and a Qwen3.8-27B checkpoint, with frozen eval suites and a local `/v1/systemone` server.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Lev",
+      "url": "https://github.com/InterfazeAI/lev",
+      "desc": "Interfaze's open System One model: Qwen3.5-4B with a LoRA, zero output tokens, and a `/v1/systemone`-compatible server. The authors report 74.3 macro on 13 S1Bench subsets against 76.1 for Jev in their harness. Weights: interfaze-ai/lev. Independent; not affiliated with TypeSafe.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "NanoJev",
+      "url": "https://github.com/TianyuCodings/NanoJev",
+      "desc": "0.6B parallel decision model: state and questions in, a full distribution out, no decoded text. Published weights and one checkpoint for ViZDoom, Maze, and Snake; on the author's ViZDoom Basic split, 128/128 against 56/128 for Jev.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "jevlike",
+      "url": "https://github.com/vinnylarouge/jevlike",
+      "desc": "Train a small one-pass scorer that maps context + N text options to a probability per option. Includes Doom / chess vision demos and a Wikispeedia next-click example. Explicitly *not* a reproduction of TypeSafe's architecture or RLCD.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "decider",
+      "url": "https://github.com/Mapika/decider",
+      "desc": "Qwen3.5-2B fine-tune that emits typed decisions with calibrated probabilities in one pass",
+      "subsection": "Community models"
+    },
+    {
+      "name": "RSI-Jev",
+      "url": "https://github.com/Shanghua-Gao/RSI-Jev",
+      "desc": "Jev-like models trained by a recursively self-improving (RSI) AI research system that publishes every experiment, failures included. 4B and 27B (v6.1-VL), with a probability for every Choice, Score, and Noul option in one forward pass over text or images, an effort setting (low, medium, high, or auto, which picks its depth per question), open weights, and a `/v1/systemone`-compatible server.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "jev-style",
+      "url": "https://github.com/lawrence3699/jev-style",
+      "desc": "0.8B Qwen3.5 decision model you install with `pip install \"jev-style[torch]\"` (or `[mlx]` on Apple silicon) and run locally (PyTorch, MLX, or llama.cpp with a separately built scorer) behind a `/v1/systemone`-compatible server: Choice, Score, and Noul in one pass, plus an MCP server and a Claude Code guard hook",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Gyra",
+      "url": "https://github.com/Gowtham-R-2002/gyra",
+      "desc": "Apache-2.0 421M decision model fine-tuned from Laya for coding-agent harnesses: checks shell commands for destructive behavior, alignment with the request, and execution success, and screens web pages, files, and tool output for prompt injection in one forward pass per decision. Includes a small rule layer and a hook for Claude Code and Codex. Weights: [RomanRG008/gyra](https://huggingface.co/RomanRG008/gyra)",
+      "subsection": "Community models"
+    },
+    {
+      "name": "PlayJev",
+      "url": "https://github.com/OmniJev/PlayJev",
+      "desc": "Qwen3.5-0.8B-Base fine-tuned to play ten browser games from 448 px frames: one forward pass per move, a probability over the game's option list read off the option letters, no generated text. Open weights and a demo of all ten in the browser.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "OneJev",
+      "url": "https://github.com/OmniJev/OneJev",
+      "desc": "Open multimodal System One model from the OmniJev team, in four sizes (0.8B to 27B): Choice, Score, and Noul questions about a screenshot, photo, video, or text get a calibrated probability for every option in one forward pass. Weights on Hugging Face.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "jevos",
+      "url": "https://github.com/feder-cr/jev",
+      "desc": "1B decision model for CPU-only laptops: MiniCPM5 cut to 17 layers with a one-logit head, GGUF q4_k_m at 619 MB, running on llama.cpp with no GPU, about 54 ms per short request. Speaks Jev's `/v1/systemone` wire format for Noul (yes/no) questions only; Choice and Score return 422.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "WebJev",
+      "url": "https://github.com/lexmount/WebJev",
+      "desc": "Jev-compatible decision model for browser agents: a Qwen3.5-35B-A3B fine-tune that picks the next operation and target element in the Jev Ultrafast loop, behind a `/v1/systemone`-compatible server. On 125 real-website tasks graded by deterministic verifiers, it completes 38.5% vs 16.7% for Jev 1.13 in the same agent. Apache-2.0 weights, training data and recipe, and a demo app.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Vev",
+      "url": "https://github.com/Xiaooolong/vev",
+      "desc": "Open-source Jev implementation with vision input, fine-tuned from Qwen3.5 4B / 9B. Screenshots and photos go straight into the state, and Choice, Score, and Noul answers draw on both text and image, read from label-token probabilities with no generated text. Serves `/v1/systemone`; open code and weights, weights for non-commercial use only.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "AutoTrust Decider Pro 27B",
+      "url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-27B",
+      "desc": "Apache-2.0 model distilled from Jev 1.13 onto Qwen3.8-27B. One vLLM engine serves both typed decisions and ordinary generation from the untouched Qwen backbone. Smaller sibling: [AutoTrust Decider Mini 9B](https://huggingface.co/autotrust/AutoTrust-Decider-Mini-9B).",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Winnow",
+      "url": "https://huggingface.co/EldanRing/Winnow-12B",
+      "desc": "Apache-2.0 Gemma 4 fine-tunes (12B and E4B) for typed decisions, served from a llama.cpp-based server that answers both `/v1/systemone` and `/v1/chat/completions`.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "JevK5",
+      "url": "https://github.com/allebee/jevk5",
+      "desc": "Apache-2.0 decision models on Qwen3.5 (2B, 4B, 9B) behind a `/v1/systemone` server, with GGUF builds for llama.cpp on CPUs and GPUs",
+      "subsection": "Community models"
+    },
+    {
+      "name": "JevAlt",
+      "url": "https://mertkayacs.github.io/jevalt/",
+      "desc": "Mert Kaya's open 4B decision models (Deem-4B English, Karar-4B Turkish, and Wähler-4B German) with GGUF builds; `jevalt serve` exposes `/v1/systemone`. Q4_K_M uses about 3 GB of RAM on a laptop CPU. Independent.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "TurinTech compressed decision models",
+      "url": "https://huggingface.co/collections/turintech/compressed-decision-models",
+      "desc": "GGUF conversions of Clef, Perplexity Decider, Kev, and d3 for local llama.cpp inference, with model cards describing quality trade-offs",
+      "subsection": "Community models"
+    },
+    {
+      "name": "reflex",
+      "url": "https://github.com/kshetrajna12/reflex",
+      "desc": "Small decision model on a frozen Qwen3.5-4B: one `/v1/systemone` endpoint answered by a single forward pass in about 200 ms, compared against Jev on JevBench's public items",
+      "subsection": "Community models"
+    },
+    {
+      "name": "imajev",
+      "url": "https://huggingface.co/mohit67890/imajev-4b",
+      "desc": "Apache-2.0 4B LoRA on Qwen3.5-4B for decisions about photos: checks a photo against your record or compares two photos, with a trained `unknown` probability so the app can stop instead of guessing. Jev's request shape plus `images`; runs with MLX or PyTorch.",
+      "subsection": "Community models"
+    },
+    {
+      "name": "NeoHorse-Jev-4B",
+      "url": "https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B",
+      "desc": "TokenRhythm's Apache-2.0 4B decision model on NeoHorse-1-4B: text or a single image with text, prefill-only inference, served at `/v1/systemone`",
+      "subsection": "Community models"
+    },
+    {
+      "name": "WaterSheep",
+      "url": "https://github.com/SamratDuttaOfficial/WaterSheep",
+      "desc": "Apache-2.0 open-weight decision model for text: Noul, Choice, Score, and multi-label questions get a calibrated probability for every option, served by a local `/v1/systemone` server that TypeSafe's Python SDK works with unchanged",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Wald-4B",
+      "url": "https://huggingface.co/org2ai/Wald-4B",
+      "desc": "Apache-2.0 4B decoder trained in full from Qwen3.5-4B-Base, with optional thinking, calibrated option probabilities, and a self-hosted `/v1/systemone` server for CUDA GPUs ([GitHub](https://github.com/org2AI/wald-4b))",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Valen",
+      "url": "https://github.com/Valen-Team/Valen",
+      "desc": "Apache-2.0 multimodal System One models, now at Valen-Decision-1.5 in five sizes (0.8B to 27B): text, images, and video in, probabilities over supplied candidates out, plus `bbox` questions that return a box in the same forward pass. Ships native, ONNX, and GGUF weights, training code, and a [free demo and API](https://valen-team.github.io/). Release post with Jev Decision Index results: [blog](https://valen-team.github.io/news/valen-decision-1.5/)",
+      "subsection": "Community models"
+    },
+    {
+      "name": "Dwight 4B",
+      "url": "https://huggingface.co/zime-ai/dwight-4b",
+      "desc": "Zime AI's Apache-2.0 decision model for sales call transcripts, fine-tuned from Qwen3-4B-Instruct-2507: a yes/no, choice, or 0-10 score question gets a single option token with a probability for every option, plus a separate mode that writes JSON insights with verbatim quotes. Self-hosted with vLLM, with community GGUF builds; English B2B calls only",
+      "subsection": "Community models"
+    },
+    {
+      "name": "DecisionGator",
+      "url": "https://github.com/CarlFreeAiEngineer/DecisionGator",
+      "desc": "Offline yes/no and pick-one decision model shipped as a single native library (.so, .dll, .dylib) or WebAssembly, with bindings for Python, Java, JavaScript, C#, C, Rust, and Go; 435M-parameter DeBERTa-v3-large with 8-bit and 4-bit weights, returns a probability, no server or network",
+      "subsection": "Community models"
+    }
+  ],
+  "Inference Techniques": [
+    {
+      "name": "SemIf",
+      "url": "https://github.com/TheoLeeCJ/SemIf-OpenJev",
+      "desc": "Formerly OpenJev. Typed decisions from open models on a home RTX 3090 and in the browser: reads option logits instead of generating text.",
+      "subsection": ""
+    },
+    {
+      "name": "LitJev",
+      "url": "https://github.com/zhengxuyu/litjev",
+      "desc": "A reproduction of Jev that turns any Qwen model into a fast decision model, serving the same `/v1/systemone` schema (Choice, Score, Noul) with no training and no generated answer text.",
+      "subsection": ""
+    },
+    {
+      "name": "TetraJev",
+      "url": "https://github.com/FeiLiuEM/tetrajev",
+      "desc": "Locally-deployed decision layer for complex decision problems across domains: two frozen open-weight readers give four readings per item — letter and per-candidate yes/no — fused fit-free and routed by agreement with calibrated release gates; evaluated on eight decision suites and the RAG reranking pass, including DecisionBench's 35 real-world task categories. No training of any kind.",
+      "subsection": ""
+    },
+    {
+      "name": "jevmlx",
+      "url": "https://github.com/bnsd55/jevmlx",
+      "desc": "Jev-style parallel constrained decisions for any MLX model on Apple Silicon: schema-valid JSON in one forward pass",
+      "subsection": ""
+    },
+    {
+      "name": "JEVfire",
+      "url": "https://github.com/kikoncuo/jevfire",
+      "desc": "Jev-inspired parallel decisions for CUDA LLMs via vLLM, with a browser Mario demo (~71 ms/action locally)",
+      "subsection": ""
+    },
+    {
+      "name": "PocketJev",
+      "url": "https://github.com/NullPo-jp/PocketJev",
+      "desc": "On-device iPhone visual decisions with MLX + Qwen3-VL option logits. Camera + 3-choice, no text generation, ~1s, no photo saved.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-visual",
+      "url": "https://github.com/hr98w/jev-visual",
+      "desc": "Educational Jev-like visual inference on Apple Silicon: shared multimodal context, candidate scoring, sorting-factory / Breakout / gesture demos",
+      "subsection": ""
+    },
+    {
+      "name": "DiffusionGemma decision endpoint",
+      "url": "https://huggingface.co/spaces/victor/DiffusionGemma-free-endpoint",
+      "desc": "Free Hugging Face Space that reads a probability for every answer from DiffusionGemma, without fine-tuning, behind the `/v1/systemone` wire format",
+      "subsection": ""
+    },
+    {
+      "name": "AnyJev",
+      "url": "https://github.com/nokia-applied-research/AnyJev",
+      "desc": "Nokia's training-free method for turning any LLM into a Jev-style decision model whose answers hold when option order changes, plus self-distilled Tacit models (1.7B to 9B) that can send a capped share of low-confidence decisions to the model's own reasoning. `pip install anyjev`.",
+      "subsection": ""
+    },
+    {
+      "name": "simple-jev",
+      "url": "https://github.com/featherless-ai/simple-jev",
+      "desc": "Featherless AI's server that turns compatible open Hugging Face models into a `/v1/systemone` classification endpoint without training a classifier head, with a Laya backend and a reproducible prompt-format search",
+      "subsection": ""
+    }
+  ],
+  "Runtimes & Platforms": [
+    {
+      "name": "Ollama",
+      "url": "https://ollama.com/blog/ollama-now-supports-jev-style-decision-models",
+      "desc": "Serves `/v1/systemone` locally with models such as `nimble`, `tev1`, `laya`, and `d1-omni` from its [decision model library](https://ollama.com/search?c=decision)",
+      "subsection": ""
+    },
+    {
+      "name": "llama.cpp",
+      "url": "https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp",
+      "desc": "`llama-server` serves decision models such as Laya, Kev-4B, OpenJev, and Clef at `/v1/systemone`, with image state and a router mode that loads several models on demand",
+      "subsection": ""
+    },
+    {
+      "name": "SGLang",
+      "url": "https://docs.sglang.io/docs/supported-models/decision_models",
+      "desc": "Reads option probabilities from chat models' next-token scores at `/v1/decisions` and serves native decision checkpoints such as Clef, Kev, and Perplexity Decider at `/v1/systemone`",
+      "subsection": ""
+    },
+    {
+      "name": "vLLM Jev",
+      "url": "https://github.com/mode-io/vllm-jev",
+      "desc": "Native vLLM serving for decision models on Linux and Apple Silicon, including image and video questions for Valen",
+      "subsection": ""
+    },
+    {
+      "name": "Flide",
+      "url": "https://github.com/OmniJev/Flide",
+      "desc": "Open inference engine for decision models from the OmniJev team. It forks one state into all of its questions in one forward pass, so every answer matches the question asked alone, and serves OneJev, Qwen3.5, and Gemma 4 through `/v1/systemone`. `pip install flide`.",
+      "subsection": ""
+    },
+    {
+      "name": "openjev",
+      "url": "https://github.com/razorback16/openjev",
+      "desc": "Open Jev-compatible System One server on DiffusionGemma 26B-A4B and other backends: `/v1/systemone` plus the OpenAI Decisions API shape, with Docker/vLLM or MLX, and a free hosted route via Codiv. Separate from the Hugging Face weight project also named OpenJev. Independent; not affiliated with TypeSafe.",
+      "subsection": ""
+    },
+    {
+      "name": "Unsloth",
+      "url": "https://unsloth.ai/docs/models/decision-laya",
+      "desc": "The Unsloth desktop app serves Laya and Clef locally through a TypeSafe-compatible `/v1/systemone` API on macOS, Windows, and Linux",
+      "subsection": ""
+    },
+    {
+      "name": "Ollaya",
+      "url": "https://github.com/ollaya-dev/ollaya",
+      "desc": "Ollama-style runtime for decision models: pulls and serves open encoders and decoders (Laya, Kev, Decider, Nimble, Winnow, and more) with each author's calibration, behind `/v1/systemone`; the official TypeSafe Python SDK works against it unchanged. Site: [ollaya.dev](https://ollaya.dev).",
+      "subsection": ""
+    },
+    {
+      "name": "Laya-MLX",
+      "url": "https://github.com/mizorewww/laya-mlx",
+      "desc": "Independent native MLX port of Laya for Apple Silicon: Choice, Score, and Noul without text generation or a cloud API, retaining upstream question formatting and calibration, with published port-fidelity checks and performance measurements",
+      "subsection": ""
+    },
+    {
+      "name": "Laya-CoreML",
+      "url": "https://github.com/mizorewww/laya-coreml",
+      "desc": "Core ML and Neural Engine port of Laya from the Laya-MLX author, with validated ports and reproducible speed and energy benchmarks; about 5 ms per short decision on an M3 Max",
+      "subsection": ""
+    },
+    {
+      "name": "laya.cpp",
+      "url": "https://github.com/lkarlslund/laya.cpp",
+      "desc": "Native C++ inference for Laya on ggml with CUDA, Vulkan, and Core ML backends, plus a Jev-compatible HTTP server with automatic request batching and prebuilt binaries",
+      "subsection": ""
+    },
+    {
+      "name": "sys1",
+      "url": "https://github.com/alvarobartt/sys1",
+      "desc": "Rust server on candle for self-hosted open decision models such as Laya, with a System One-compatible API, dynamic token-based batching, and CPU, Metal, and CUDA builds",
+      "subsection": ""
+    },
+    {
+      "name": "OpenRouter decision models",
+      "url": "https://openrouter.ai/models?output_modalities=decisions",
+      "desc": "Decision models from several publishers behind OpenRouter's alpha Decisions API, which chat-completions SDKs cannot call. Usage guide as an agent skill: [openrouter-decisions](https://openrouter.ai/skills/openrouter-decisions).",
+      "subsection": ""
+    },
+    {
+      "name": "Vercel AI Gateway",
+      "url": "https://vercel.com/ai-gateway/models/typesafe-ai/jev",
+      "desc": "Hosts Jev as `typesafe-ai/jev`",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Agent",
+      "url": "https://jev-agent.com/api-access",
+      "desc": "Unofficial hosted gateway for the Jev model API and 12 other decision models: `/api/v1/systemone` mirrors TypeSafe's request shape, `/api/v1/decisions` takes OpenAI's Decisions API request, and `/api/v1/classify` runs eight published Jev rulesets; also an MCP server and a no-key playground, with 5 free credits a month. Independent site, not affiliated with TypeSafe AI.",
+      "subsection": ""
+    },
+    {
+      "name": "Umpirix",
+      "url": "https://rithub.dev/caelum0x/umpirix",
+      "desc": "Self-hosted Apache-2.0 decision server with a CPU-based ONNX classifier, a Jev-compatible `/v1/systemone` API, an MCP server, and a standalone classification CLI",
+      "subsection": ""
+    },
+    {
+      "name": "stuntd",
+      "url": "https://github.com/bladedevoff/stuntd",
+      "desc": "Local proxy on the open Laya model that speaks the Jev System One API, records the app's Choice, Score and Noul answers from a Jev upstream, trains a per-question head, and serves it with a calibrated confidence threshold and fallback to the upstream",
+      "subsection": ""
+    },
+    {
+      "name": "Bud Decision Studio",
+      "url": "https://github.com/BudEcosystem/Bud-Decision-Studio",
+      "desc": "Open-source, cross-platform desktop runtime and playground from Bud Ecosystem for running, evaluating, managing, and training Jev-like decision models locally, with a `/v1/systemone` API. Supports 10+ decision models.",
+      "subsection": ""
+    },
+    {
+      "name": "decision-cascade",
+      "url": "https://github.com/slavabars/decision-cascade",
+      "desc": "Apache-2.0 Python server for self-hosted typed decisions: Noul, Choice, and Score over text, JSON, images, and video behind `/v1/systemone`, with a cheap→strong cascade, temperature calibration, and ECE/Brier tooling.",
+      "subsection": ""
+    }
+  ],
+  "SDKs & Clients": [
+    {
+      "name": "Python SDK",
+      "url": "https://github.com/typesafe-ai/typesafe-sdk-python",
+      "desc": "Official client. `pip install typesafe-sdk`. Docs: [Python SDK](https://docs.typesafe.ai/sdk/python). The community [typesafe-ai](https://pypi.org/project/typesafe-ai/) package is a defensive redirect shim; install `typesafe-sdk` directly.",
+      "subsection": ""
+    },
+    {
+      "name": "JavaScript / TypeScript SDK",
+      "url": "https://github.com/typesafe-ai/typesafe-sdk-js",
+      "desc": "Official client. `npm install @typesafe-ai/sdk`. Docs: [JavaScript SDK](https://docs.typesafe.ai/sdk/javascript).",
+      "subsection": ""
+    },
+    {
+      "name": "System One adapter (Python)",
+      "url": "https://github.com/typesafe-ai/system-one-adapter-python",
+      "desc": "Official drop-in `TypeSafeClient` replacement backed by LLM APIs, for comparing Jev against chat models on the same questions. `pip install system-one-adapter`.",
+      "subsection": ""
+    },
+    {
+      "name": "Vercel AI SDK provider",
+      "url": "https://ai-sdk.dev/providers/ai-sdk-providers/typesafe-ai",
+      "desc": "`@ai-sdk/typesafe-ai` with `experimental_decide` and `typeSafeAi.decisionModel('jev-latest')`. The Gateway model ID is `typesafe-ai/jev`.",
+      "subsection": ""
+    },
+    {
+      "name": "Pydantic AI",
+      "url": "https://pydantic.dev/docs/ai/api/models/system_one",
+      "desc": "`pydantic_ai.models.system_one` sends typed questions to any `/v1/systemone` endpoint, with provider docs for TypeSafe Jev and other decision models",
+      "subsection": ""
+    },
+    {
+      "name": "Milvus Model",
+      "url": "https://github.com/milvus-io/milvus-model",
+      "desc": "Python reranker adapter that sends candidate documents as Jev Noul questions in one request, then sorts the returned scores and preserves original document indices",
+      "subsection": ""
+    },
+    {
+      "name": "Elixir SDK",
+      "url": "https://github.com/nshkrdotcom/typesafe_sdk",
+      "desc": "Community Hex package [`typesafe_sdk`](https://hex.pm/packages/typesafe_sdk) for `system_one` and model listing. Docs: [HexDocs](https://typesafe-sdk.hexdocs.pm/).",
+      "subsection": ""
+    },
+    {
+      "name": "Jev (Elixir OTP)",
+      "url": "https://github.com/dannote/jev",
+      "desc": "Hex package [`jev`](https://hex.pm/packages/jev): Jev as a peer GenServer; answers arrive as messages you pattern-match, with network-free tests",
+      "subsection": ""
+    },
+    {
+      "name": "Ruby SDK",
+      "url": "https://github.com/joshmn/typesafe-sdk",
+      "desc": "Community Ruby 3.1+ client: Noul / Choice / Score, retries, model listing, thread-safe pooled HTTP. No async client.",
+      "subsection": ""
+    },
+    {
+      "name": "RubyLLM TypeSafe",
+      "url": "https://github.com/kieranklaassen/ruby_llm-typesafe",
+      "desc": "TypeSafe provider for RubyLLM 2 with offline model metadata and typed responses.",
+      "subsection": ""
+    },
+    {
+      "name": "typesafe-ai-rails",
+      "url": "https://github.com/GenieRobot/typesafe-ai-rails",
+      "desc": "Unofficial Rails integration on the community `typesafe-sdk` Ruby gem: configuration, usage/cost telemetry, and opt-in confidence policies",
+      "subsection": ""
+    },
+    {
+      "name": "Rust SDK (typesafe-ai-rs)",
+      "url": "https://github.com/gilljon/typesafe-ai-rs",
+      "desc": "Independent async and blocking client for System One.",
+      "subsection": ""
+    },
+    {
+      "name": "TypeSafe AI for Rust",
+      "url": "https://github.com/Twister915/typesafe-ai",
+      "desc": "Another Rust client: async + blocking transports, typed responses, observable retries.",
+      "subsection": ""
+    },
+    {
+      "name": "typesafe-rs",
+      "url": "https://github.com/AbdelStark/typesafe-rs",
+      "desc": "Latency-focused Rust transport SDK aiming for behavioral parity with the official clients.",
+      "subsection": ""
+    },
+    {
+      "name": "s1-rs",
+      "url": "https://github.com/AbdelStark/s1-rs",
+      "desc": "Rust derive layer for Choice / Score / Noul, typed question sets, confidence gates, and network-free tests.",
+      "subsection": ""
+    },
+    {
+      "name": "Advocaat",
+      "url": "https://github.com/pithings/advocaat",
+      "desc": "Small TypeScript client with tagged helpers for chances, choices, and scores.",
+      "subsection": ""
+    },
+    {
+      "name": "Scala / ZIO SDK",
+      "url": "https://github.com/jamesward/zio-typesafe-ai",
+      "desc": "Community ZIO client with a small DSL for noul / choice / score.",
+      "subsection": ""
+    },
+    {
+      "name": ".NET SDK",
+      "url": "https://github.com/saibimajdi/typesafeai-dotnet-sdk",
+      "desc": "Community client for typed questions and confidence-scored answers.",
+      "subsection": ""
+    },
+    {
+      "name": "PHP SDK",
+      "url": "https://github.com/Butochnikov/typesafe-sdk-php",
+      "desc": "Unofficial PHP client: typed DTOs, promises, and exceptions. Used by the Laravel package below.",
+      "subsection": ""
+    },
+    {
+      "name": "Laravel TypeSafe Jev",
+      "url": "https://github.com/Butochnikov/laravel-typesafe-jev",
+      "desc": "Unofficial Laravel 12/13 integration: config, facade, scoped DI, and a recording fake on the PHP SDK.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-go",
+      "url": "https://github.com/Gaurav-Gosain/jev-go",
+      "desc": "Unofficial Go client for typed judgments and calibrated probabilities. `go get github.com/Gaurav-Gosain/jev-go`.",
+      "subsection": ""
+    },
+    {
+      "name": "Stumble/jev-go",
+      "url": "https://github.com/Stumble/jev-go",
+      "desc": "Unofficial dependency-free Go SDK for TypeSafe direct and Vercel AI Gateway, with typed questions, retries, an interactive CLI, and an installable agent skill",
+      "subsection": ""
+    },
+    {
+      "name": "jevclient",
+      "url": "https://github.com/AboveColin/jevclient",
+      "desc": "Unofficial async Python client (`pip install jevclient`). Typed Noul / Choice / Score helpers, separate from the official `typesafe-sdk`.",
+      "subsection": ""
+    },
+    {
+      "name": "LlamaIndex Jev",
+      "url": "https://github.com/WiktorB2004/llama-index-jev",
+      "desc": "Unofficial LlamaIndex reranker (`JevRerank`) and router (`JevSingleSelector` / `JevMultiSelector`) on the official Python SDK",
+      "subsection": ""
+    },
+    {
+      "name": "Swift SDK",
+      "url": "https://github.com/ainame/swift-typesafe",
+      "desc": "Unofficial Swift client that tracks the Python SDK API and supports Linux and custom typed responses",
+      "subsection": ""
+    },
+    {
+      "name": "TypeSafe AI Swift SDK",
+      "url": "https://github.com/alterhq/typesafe-sdk-swift",
+      "desc": "Unofficial dependency-free Swift 6 client for Choice / Score / Noul, with strict concurrency, configurable authentication and retries, and network-free tests",
+      "subsection": ""
+    },
+    {
+      "name": "System One Foundation Models",
+      "url": "https://github.com/peterfriese/system-one-foundation-models",
+      "desc": "Unofficial Swift 6 bridge mapping Apple's `@Generable` types to Noul, Choice, and Score, with hosted Jev, HTTP Laya, and on-device Core ML Laya backends plus confidence routing",
+      "subsection": ""
+    },
+    {
+      "name": "discern",
+      "url": "https://github.com/doeixd/discern",
+      "desc": "Unofficial Effect library: Choice / Noul / Score answers become typed patterns with an explicit `Uncertain` branch you must handle, plus routable procedures, with recording, replay, caching and call budgets as `DecisionModel` middleware. Provider-neutral; reaches Jev through `@effect/ai-typesafe`",
+      "subsection": ""
+    },
+    {
+      "name": "kojev (Kotlin Multiplatform)",
+      "url": "https://github.com/ItisNoMatter/kojev",
+      "desc": "Community client for JVM, Android, and iOS. Choice and Score answers come back as your own enums; one typed way to read them, no default thresholds. Maven Central: `io.github.itisnomatter:kojev:0.1.0`.",
+      "subsection": ""
+    },
+    {
+      "name": "jev4k",
+      "url": "https://github.com/pambrose/jev4k",
+      "desc": "Unofficial JVM Kotlin client: Choice, Score, and Noul as a DSL, with answers read back as typed values including enums. Maven Central: `com.pambrose:jev4k`",
+      "subsection": ""
+    },
+    {
+      "name": "hunch",
+      "url": "https://github.com/steven-shoemaker/hunch",
+      "desc": "Unofficial Python library, with a TypeScript port, that turns Choice / Score / Noul into functions over lists and DataFrames (classify, score, check, where, extract, pick, rank, verify), with deduplication, caching, and optional escalation of unsure rows to an LLM that must pick from the same labels",
+      "subsection": ""
+    },
+    {
+      "name": "pydecide",
+      "url": "https://github.com/gopaljigaur/decide",
+      "desc": "Unofficial Python client (`pip install pydecide`) that sends one set of Choice / Score / Noul questions to hosted Jev, OpenRouter, OpenAI's Decisions API, Laya, Laya MLX, or a sentence-transformers reranker, falling through an ordered chain when a backend errors or a Choice or Noul answer falls below its confidence threshold, and recording which backend answered on every response; also ships a `/v1/systemone` server and a client class matching the official Python SDK's constructor and `system_one` call",
+      "subsection": ""
+    },
+    {
+      "name": "JevT++",
+      "url": "https://github.com/wiatrM/jevtpp",
+      "desc": "Unofficial C++20 library with compile-time enum schemas, typed decisions and abstention, local Laya backends, and an optional TypeSafe System One HTTP client; remote tests use mocks and loopback HTTP, not live-provider validation",
+      "subsection": ""
+    },
+    {
+      "name": "solvi",
+      "url": "https://github.com/solvi-ai/solvi",
+      "desc": "Unofficial Python runtime with a System One API adapter: Jev or another decision model (or an LLM, or a local checkpoint) proposes typed answers, and hard checks, rules and calibrated thresholds decide, abstain or escalate to a person, with hash-chained replayable traces",
+      "subsection": ""
+    }
+  ],
+  "Applications": [
+    {
+      "name": "MemSearch",
+      "url": "https://github.com/zilliztech/memsearch",
+      "desc": "Markdown memory for coding agents with an optional Jev Noul reranker and a published English/Chinese retrieval evaluation; community integration, not an official TypeSafe SDK",
+      "subsection": ""
+    },
+    {
+      "name": "Jev-Mem",
+      "url": "https://github.com/libingzheren/Jev-Mem",
+      "desc": "Unofficial agent memory system where Jev or local Laya controls memory organization, query routing, retrieval budgets, candidate scoring, and stopping while an LLM writes answers; its [paper](https://arxiv.org/abs/2609.23986) reports LoCoMo results",
+      "subsection": ""
+    },
+    {
+      "name": "Jev RAG",
+      "url": "https://github.com/aifabrice/jev-rag",
+      "desc": "Unofficial local-first knowledge search app using SQLite BM25 or agent-planned lexical retrieval, Jev `Noul` judgments for evidence reranking, and a published reproducible NFCorpus evaluation; no vector database is required by default",
+      "subsection": ""
+    },
+    {
+      "name": "JevGPT",
+      "url": "https://github.com/sunyasheng/JevGPT",
+      "desc": "Unofficial research agent from the paper [JevGPT: Thinking Fast and Slow in Autonomous Research](https://arxiv.org/abs/2610.18272): GPT-5.5 plans the research while, in BrowseComp-Plus question answering, Jev uses Choice to locate answer lines and Noul to check whether each document region addresses the request, in parallel across many documents, and code returns the original passages to GPT. Includes reproduction code for BrowseComp-Plus and NeuCLIRBench; successor of Jev Deep Research.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Ultrafast",
+      "url": "https://github.com/browser-use/jev-ultrafast",
+      "desc": "Browser agent from [Browser Use](https://github.com/browser-use). Jev picks an operation and a DOM element in one request; a small LLM writes text only for `TYPE_TEXT`. Zürich → London on Google Flights in ~7s. Library, local inspector, and measurements included.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Social",
+      "url": "https://github.com/socai-io/jev-social",
+      "desc": "Browser-grounded social research: Jev selects bounded Instagram, TikTok, and LinkedIn search/read operations, socai executes them in the user's Chrome, and reports cite the captured posts, comments, and video evidence; unofficial community project",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Web Analyzer",
+      "url": "https://github.com/replynodes/jev-web-analyzer",
+      "desc": "Community project that analyzes a public SaaS landing page as clean Markdown and asks Jev ten bounded `Choice` questions about first-visit understanding, including the first change to make.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Account Filter",
+      "url": "https://github.com/caiweihan/jev-account-filter",
+      "desc": "Unofficial video-platform account screening with OpenRouter Jev 1.14: ranks first-page titles with `Noul`, then combines Top-N thumbnails and account metadata in an independent category `Choice` for dataset curation and research",
+      "subsection": ""
+    },
+    {
+      "name": "jev-align (Sutro)",
+      "url": "https://github.com/sutro-sh/jev-align",
+      "desc": "Unofficial active-learning CLI that evaluates CSV, Parquet, and JSONL rows with Jev, asks people to label uncertain and audit samples, and uses GEPA to propose improved definitions",
+      "subsection": ""
+    },
+    {
+      "name": "JevSpan",
+      "url": "https://github.com/lzq-0529/jev-span",
+      "desc": "Unofficial zero-shot named entity recognition for Chinese and English: code enumerates candidate spans at punctuation, Jev `Choice` questions nominate, verify, and fix the boundary of each entity, and every entity keeps its probability and a decision trace",
+      "subsection": ""
+    },
+    {
+      "name": "Jev for Chrome",
+      "url": "https://github.com/chy4pro/jev-for-chrome",
+      "desc": "Unofficial Chrome extension (Manifest V3) port of Jev Ultrafast: Jev picks the operation and DOM element in one request, a small text model writes typed values, and it runs in the user's own tabs through OpenRouter, TypeSafe or Cloudflare; includes a 17-task headless-Chromium suite with recorded traces.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-ego",
+      "url": "https://github.com/romaluev/jev-ego",
+      "desc": "Browser agent on [ego lite](https://lite.ego.app/): one TypeSafe request picks operation + indexed element; agent-facing observe/act/suggest/step CLI",
+      "subsection": ""
+    },
+    {
+      "name": "jev-browser",
+      "url": "https://github.com/Ying-Kai-Liao/jev-browser",
+      "desc": "Unofficial browser automation: an LLM plans the outcome, Jev decides each click/type on a Playwright snapshot (~300 ms/call). Ships as a library, CLI, and MCP server (`npx -y -p jev-browser jev-browser-mcp`).",
+      "subsection": ""
+    },
+    {
+      "name": "Sedum",
+      "url": "https://github.com/sedum-dev/sedum",
+      "desc": "Unofficial open-source end-to-end AI testing tool for Playwright: in goal mode Jev picks each next action and its target, plain-English steps use a Jev Choice to find their element, and verify claims are two Nouls (holds, contradicted), while clicks, waits, verdicts and exit codes stay deterministic",
+      "subsection": ""
+    },
+    {
+      "name": "typesafe-computer-use",
+      "url": "https://github.com/awlevin/typesafe-computer-use",
+      "desc": "macOS computer-use loop: OCR the screen, Jev classifies the next action, then click. About $0.0002/step.",
+      "subsection": ""
+    },
+    {
+      "name": "Yappy",
+      "url": "https://yappy.biz/jev/",
+      "desc": "macOS voice agent (closed source, public write-up with measurements). On its hosted plan Jev picks the operation and target control from the window's accessibility table each step; a chat model writes text only for typing, and the full agent takes over when confidence drops. Author-reported: 275–690 ms per decision, $0.003 for five.",
+      "subsection": ""
+    },
+    {
+      "name": "Mobile Jev",
+      "url": "https://github.com/droidrun/mobile-jev",
+      "desc": "Android agent on [Mobilerun](https://mobilerun.ai): Jev decides each tap. Opens Uber, SFO → Golden Gate, payment screen in ~21s / 9 actions. Live studio, CLI, and traces. No ADB.",
+      "subsection": ""
+    },
+    {
+      "name": "Unclutter",
+      "url": "https://github.com/kitze/unclutter",
+      "desc": "Chrome / Firefox extension: Jev classifies nonessential page elements; local template rules hide them on later visits.",
+      "subsection": ""
+    },
+    {
+      "name": "jevMail",
+      "url": "https://github.com/ilyamk/jev-gmail-ai-spam-filter-and-labeling",
+      "desc": "Unofficial open-source Gmail AI spam filter, auto-labeler, and inbox organizer: Jev understands each email's intent to apply custom labels and optionally archive high-confidence unwanted mail",
+      "subsection": ""
+    },
+    {
+      "name": "HA-Jev",
+      "url": "https://github.com/AboveColin/HA-Jev",
+      "desc": "Unofficial Home Assistant integration: typed questions about entity state become sensors and automation actions, with a target picker that builds the state from the user's own entities and usage, cost, and daily-budget entities alongside the answers",
+      "subsection": ""
+    },
+    {
+      "name": "Every",
+      "url": "https://github.com/sufianetaouil/every",
+      "desc": "Semantic code-search CLI: a yes/no question against every function, ranked by Noul probability.",
+      "subsection": ""
+    },
+    {
+      "name": "JevPDF",
+      "url": "https://github.com/kylemclaren/jevpdf",
+      "desc": "Unofficial Ctrl+F by meaning for PDFs: pdf.js extracts lines in the browser, Jev answers one Noul per line on whether it answers the query, and matching lines light up ranked by probability",
+      "subsection": ""
+    },
+    {
+      "name": "DocJev",
+      "url": "https://github.com/jerryjliu/docjev",
+      "desc": "Document classification and splitting: LiteParse extracts page text locally and Jev predicts each document's category or the boundaries between documents in a packet, with a visual report over 40 real government documents",
+      "subsection": ""
+    },
+    {
+      "name": "tax-doc-classifier",
+      "url": "https://github.com/kyotofin/tax-doc-classifier",
+      "desc": "Tax-page classifier open-sourced from a production pipeline: one Jev request per page picks among 261 IRS forms and 7 page kinds from a JSON file of form descriptions, at about $0.001 per page",
+      "subsection": ""
+    },
+    {
+      "name": "blink",
+      "url": "https://github.com/ellipsis-dev/blink",
+      "desc": "Codebase search: an ensemble of walkers asks Jev which file answers a natural-language query",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Search",
+      "url": "https://github.com/superagents-lab/jev-search",
+      "desc": "Unofficial web search app using Jev's Choice and Noul judgments to select sources, time ranges, and query candidates, then rank results retrieved through Search1API",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Reranker (Rust CLI)",
+      "url": "https://github.com/shinpr/jev-reranker",
+      "desc": "Unofficial JSON-in/JSON-out CLI that uses Jev `Noul` judgments to rerank search results, filter documents without usable evidence, or extract query-specific passages",
+      "subsection": ""
+    },
+    {
+      "name": "jevsearch",
+      "url": "https://github.com/kylemclaren/jevsearch",
+      "desc": "Unofficial shadcn/ui site-search block: keyword hits appear on the first keystroke, then one Jev request re-ranks the top 20 with a Noul per page, a Choice for the best answer, and a Noul for whether any page answers",
+      "subsection": ""
+    },
+    {
+      "name": "jev-research-pipeline",
+      "url": "https://github.com/shimo4228/jev-research-pipeline",
+      "desc": "Unofficial experimental research monitor: Jev screens papers and other sources against each open research question (Noul gates, Score dimensions), code applies thresholds, and Qwen writes question-centric notes into an Obsidian vault",
+      "subsection": ""
+    },
+    {
+      "name": "neo4jev",
+      "url": "https://github.com/jexp/neo4jev",
+      "desc": "Neo4j graph navigation: at each node Jev chooses which relationship to follow, with beam search over log-probabilities",
+      "subsection": ""
+    },
+    {
+      "name": "hono-jev-router",
+      "url": "https://github.com/yusukebe/hono-jev-router",
+      "desc": "Experimental Hono router: Jev matches an incoming request to a plain-language route description",
+      "subsection": ""
+    },
+    {
+      "name": "sqlite3-jev",
+      "url": "https://github.com/mattn/sqlite3-jev",
+      "desc": "SQLite C extension: `jev_noul` / `jev_choice` / `jev_score` as SQL functions via libcurl",
+      "subsection": ""
+    },
+    {
+      "name": "jevql",
+      "url": "https://github.com/kylemclaren/jevql",
+      "desc": "Unofficial psql-shaped CLI and Go/TypeScript/Python SDKs for vanilla Postgres: `jev()` / `jev_prob` / `jev_choice` / `jev_score` in plain SQL with no extension, the SQL runs on the server and Jev judges the surviving rows in batches",
+      "subsection": ""
+    },
+    {
+      "name": "pg-jev",
+      "url": "https://github.com/realZachi/pg-jev",
+      "desc": "PostgreSQL extension: `jev()`, `jev_prob`, `jev_choice`, and `jev_score` filter, rank, and classify rows with plain-language conditions judged by Jev, with no embeddings or vector column",
+      "subsection": ""
+    },
+    {
+      "name": "jev-resilience",
+      "url": "https://github.com/Vicente-MD/jev-resilience",
+      "desc": "Unofficial Spring WebFlux starter: a semantic circuit breaker that uses Jev to catch silent HTTP 200 failures",
+      "subsection": ""
+    },
+    {
+      "name": "tripwire",
+      "url": "https://github.com/noelzappy/tripwire",
+      "desc": "Unofficial AI SDK middleware and OpenAI-compatible proxy: seven Jev checks on every LLM response in ~100 ms, confidence-gated",
+      "subsection": ""
+    },
+    {
+      "name": "ProgressGate",
+      "url": "https://github.com/AshutoshVJTI/progressgate",
+      "desc": "Detects semantic stagnation in agent loops: Jev judges the trajectory; code returns CONTINUE / WARN / REPLAN / HALT",
+      "subsection": ""
+    },
+    {
+      "name": "jev-harness",
+      "url": "https://github.com/AntonioCoppe/jev-harness",
+      "desc": "Unofficial production layer around Jev: policy, confidence gate, shadow mode, recipes, and an eval CLI",
+      "subsection": ""
+    },
+    {
+      "name": "jev-tree",
+      "url": "https://github.com/reachjalil/jev-tree",
+      "desc": "Recursive Choice over a taxonomy so catalogs larger than Jev's 255-option cap still fit",
+      "subsection": ""
+    },
+    {
+      "name": "jev-shell-history",
+      "url": "https://github.com/mrnugget/jev-shell-history",
+      "desc": "Fish-style zsh autosuggestions: Jev ranks recent history as you type",
+      "subsection": ""
+    },
+    {
+      "name": "Supercov",
+      "url": "https://github.com/supercorp-ai/supercov",
+      "desc": "Code quality and test coverage for coding agents: Jev scores each source file so the agent knows what to fix first",
+      "subsection": ""
+    },
+    {
+      "name": "jev-lint",
+      "url": "https://github.com/ckorhonen/jev-lint",
+      "desc": "Unofficial fuzzy linter for Claude Code and Codex that uses Jev to flag team-rule violations at edit time, with configurable rule packs and repository-specific rules so agents can fix issues before code review",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Review",
+      "url": "https://github.com/devagrawal09/jev-review",
+      "desc": "Staged code-review workflow and local dashboard driven by focused Jev calls.",
+      "subsection": ""
+    },
+    {
+      "name": "Foreman",
+      "url": "https://github.com/thruwire/foreman",
+      "desc": "Software-factory loop: Codex implements; Jev independently judges completeness, tests, and whether a human is needed.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Drone",
+      "url": "https://github.com/RomanSlack/jev-drone",
+      "desc": "MuJoCo quadrotor: control and safety stay in code; Jev handles slower tactical judgments.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Plays StarCraft",
+      "url": "https://github.com/phyous/tsai-sc",
+      "desc": "Structured-state harness for the original StarCraft shareware campaign, with verified run and probability traces.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev × Civilization II",
+      "url": "https://github.com/phyous/tsai-civ2",
+      "desc": "Original Civ II in a browser; Jev chooses empire, city, research, and unit actions. Experimental; no verified win yet",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Trade",
+      "url": "https://github.com/aowang-ai/jev-trade",
+      "desc": "Live Hyperliquid desk: each tick Jev answers Choice questions for long/short, open/close/hold, and leverage; code places or pulls the quote. Dry-run by default; a live key sends real orders. Demo: [jev-trade.com](https://www.jev-trade.com/).",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Trader",
+      "url": "https://github.com/jarrodwatts/jev-trader",
+      "desc": "One buy/sell decision per Monad block on Kuru's MON-USDC book. Live demo: [jev-trader.vercel.app](https://jev-trader.vercel.app/).",
+      "subsection": ""
+    },
+    {
+      "name": "Human Compiler",
+      "url": "https://github.com/asfarsadewa/human-compiler",
+      "desc": "Paste corporate prose; Jev scores passive-aggression, urgency, and information density, then code emits rustc-style diagnostics. Live: [human-compiler.asfarlab.fun](https://human-compiler.asfarlab.fun).",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Wrapped",
+      "url": "https://github.com/gaborishka/jev-wrapped",
+      "desc": "Telegram channel X-ray: Jev judges up to 1,500 public posts from a channel's last year with one `Choice` over ten kinds of post and three `Noul` checks for paid ad, clickbait and emotional pressure; code draws the monthly mix on a shareable card and links the highest-scoring posts. Live: [wrapped.ivanhabor.com](https://wrapped.ivanhabor.com).",
+      "subsection": ""
+    },
+    {
+      "name": "JEVMETER",
+      "url": "https://github.com/ChetasLua/jevmeter",
+      "desc": "Live Jev meter on any video: every sentence scored, rendered as a 16:9 edit. Demo: [Chetaslua](https://x.com/chetaslua/status/2100473581251748216).",
+      "subsection": ""
+    },
+    {
+      "name": "jev-audio-beeper",
+      "url": "https://github.com/santos-sanz/jev-audio-beeper",
+      "desc": "Low-latency audio insult detector: Jev decides, ffmpeg beeps in ~466 ms without rewriting the rest of the track.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-askable-arm",
+      "url": "https://github.com/TarunTomar122/jev-askable-arm",
+      "desc": "Zero-shot English goals on a simulated Franka. Jev chains hardcoded primitives.",
+      "subsection": ""
+    },
+    {
+      "name": "Codex Jev Router",
+      "url": "https://github.com/suenot/codex-jev-router",
+      "desc": "Codex subagent routing: Jev chooses a model and reasoning effort from typed Choice and Noul answers; code applies confidence gates and falls back to Sol.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Auto Router",
+      "url": "https://github.com/miniLV/Jev-Auto-Router",
+      "desc": "Unofficial model-routing prototype that uses Jev to choose a model and reasoning effort for each call, with a local Responses proxy and independent task verification",
+      "subsection": ""
+    },
+    {
+      "name": "jev-router",
+      "url": "https://github.com/gargpratyush/jev-router",
+      "desc": "Per-turn routing for Claude Code and Codex: Jev sends simple work to the fast tier and hard work to the strong tier. `npm i -g jev-router`.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-secret-detection",
+      "url": "https://github.com/teyhouse/jev-secret-detection",
+      "desc": "Secret-in-diff detector with repeatable Jev verdicts.",
+      "subsection": ""
+    },
+    {
+      "name": "commit-miner",
+      "url": "https://github.com/devanshbatham/commit-miner",
+      "desc": "Rust CLI that classifies commit diffs with Jev: bug fixes, security/CWEs, and change types. HTML/CSV reports.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-eval-agent",
+      "url": "https://github.com/vinilana/jev-eval-agent",
+      "desc": "Public eval harness for early Jev tests.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Logs",
+      "url": "https://github.com/reachjalil/jevlogs",
+      "desc": "OpenTelemetry log triage: Jev scores diagnostic value and priority before an expensive LLM looks at the archive.",
+      "subsection": ""
+    },
+    {
+      "name": "Smart home assistant demo",
+      "url": "https://docs.typesafe.ai/demos/smart-home",
+      "desc": "Official interactive demo of [speculative fan-out](https://docs.typesafe.ai/patterns/fan-out)",
+      "subsection": ""
+    },
+    {
+      "name": "jev.nvim",
+      "url": "https://github.com/valentynkit/jev.nvim",
+      "desc": "Neovim plugin that splits the buffer into functions with Treesitter, scores each against a plain-language question with Jev, and ranks answers by probability in the quickfix window.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-skip",
+      "url": "https://github.com/valentynkit/jev-skip",
+      "desc": "Browser extension that reads the YouTube caption track and paints a per-segment sponsor probability on the seek bar before the intro ends, with no crowd database, reporting catching 77% of SponsorBlock's sponsor seconds across 23 videos at $0.0008 a video.",
+      "subsection": ""
+    },
+    {
+      "name": "JevBystander",
+      "url": "https://github.com/Nisaka520/JevBystander",
+      "desc": "Android accessibility app that reads the visible WeChat chat screen and sends one batched Jev request (10-way intent `Choice`, 9-way emotion distribution, 0-3 urgency `Score`, 11-way reply-posture `Choice`) to show exactly three toasts - no generated reply text, no input injection, no screenshot or OCR; a local contact table supplies relation aliases as state context.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Chat Assistant",
+      "url": "https://github.com/jev-chat/jev-chat-jarvis",
+      "desc": "Unofficial Android chat copilot: an accessibility service reads the visible QQ, X, or Feishu/Lark chat (Feishu text via on-device OCR), one batched Jev request asks intent, needs, and next-action `Choice` questions, a danger `Score`, and three `Noul` checks, a separate chat model drafts three replies that one more `Choice` ranks, and code fills the picked reply into the input box without sending",
+      "subsection": ""
+    },
+    {
+      "name": "Paper Radar",
+      "url": "https://github.com/Eliot5566/JEV-Paper-Radar",
+      "desc": "Unofficial daily arXiv and bioRxiv radar. Jev answers one Noul per plain-English interest for every new paper; code applies the thresholds and publishes a page and RSS feed from GitHub Actions. [Live demo](https://eliot5566.github.io/JEV-Paper-Radar/public/) needs no key.",
+      "subsection": ""
+    }
+  ],
+  "Demos & Games": [
+    {
+      "name": "Yes / No",
+      "url": "https://yesno.coderai.dev",
+      "desc": "Free no-signup Noul demo. Ask a question, get yes / no / maybe, with web search when needed.",
+      "subsection": ""
+    },
+    {
+      "name": "TypeSafe AdBlock",
+      "url": "https://github.com/realZachi/typesafe-adblock",
+      "desc": "Chrome extension demo: Jev judges candidate DOM elements and removes likely ads, with BYOK and no backend; each page consumes API tokens and the author documents missed ads and mistaken removals",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Tetris",
+      "url": "https://jev-omega.vercel.app",
+      "desc": "Jev picks rotation and column from holes, stack height, and bumpiness.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Pac-Man",
+      "url": "https://jev-pacman.ephraimduncan.com",
+      "desc": "Maze as JSON; Jev picks the turn at each junction in realtime.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Chess",
+      "url": "https://jevchess.com",
+      "desc": "One shared board, the internet vs Jev; every legal move is one Choice question, probabilities shade the pieces, live calibration panel scores every move.",
+      "subsection": ""
+    },
+    {
+      "name": "Chess with Jev",
+      "url": "https://chriswijnia.com/lab/chess",
+      "desc": "Chess and Chess960 in the browser: code works out each legal move's facts and Jev picks one per turn as a single Choice, with its candidates drawn as arrows ([source](https://github.com/cwdx/chess-with-jev))",
+      "subsection": ""
+    },
+    {
+      "name": "typesafe-mario",
+      "url": "https://github.com/fhshaik/typesafe-mario",
+      "desc": "Super Mario Bros. from structured emulator state.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-doom-agent",
+      "url": "https://github.com/lukaske/jev-doom-agent",
+      "desc": "Browser-native Doom with Chocolate Doom WASM, spatial state, and live decision telemetry.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-gomoku",
+      "url": "https://github.com/mizchi/jev-gomoku",
+      "desc": "MoonBit client plus Jev-vs-Jev gomoku; write-up: [jev 同士に五目並べで対戦させた](https://zenn.dev/mizchi/articles/jev-plays-gomoku).",
+      "subsection": ""
+    },
+    {
+      "name": "jev-t-rex-runner",
+      "url": "https://github.com/joshlarsen/jev-t-rex-runner",
+      "desc": "Chrome dinosaur game played by Jev.",
+      "subsection": ""
+    },
+    {
+      "name": "snake-jev",
+      "url": "https://github.com/siroccomask/snake-jev",
+      "desc": "Snake: hundreds of typed direction decisions per run.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Guard",
+      "url": "https://guard-jev.vercel.app",
+      "desc": "Comment-moderation playground.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-fit",
+      "url": "https://jev-fit.com",
+      "desc": "Paste a software idea; Jev answers a fixed typed rubric in one call and the page says plain code, Jev, or a reasoning LLM, with probabilities. Unofficial, closed source, free page and API.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev mood demo",
+      "url": "https://jev-demo.vercel.app",
+      "desc": "Talk nicely or nastily over time; structured state tracks mood.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Room",
+      "url": "https://jev-room.moe136231.chatgpt.site",
+      "desc": "One sentence → six room settings. Jev chooses, the app renders.",
+      "subsection": ""
+    },
+    {
+      "name": "1 Million Emojis",
+      "url": "https://chriswijnia.com/lab/emoji",
+      "desc": "A shared 1000 × 1000 emoji canvas, live for everyone; after each stroke Jev picks a square next to it and its emoji as one Choice ([source](https://github.com/cwdx/1-million-emojis))",
+      "subsection": ""
+    },
+    {
+      "name": "Jevvie",
+      "url": "https://chriswijnia.com/lab/jevvie",
+      "desc": "Page companion: the page offers its actions as WebMCP tools, and one Jev `Choice` picks the action a visitor's request means (with a `Choice` per argument asked alongside), asking back when the top two are close; a voxel character then hops to the button and does it ([source](https://github.com/cwdx/jevvie)).",
+      "subsection": ""
+    },
+    {
+      "name": "TypeSafe Typewriter",
+      "url": "https://typesafe-demo.val.run/",
+      "desc": "Live Val Town demo: 16 typed judgments update as you type. Launch post: [Steve Krouse](https://x.com/stevekrouse/status/2100287368221659289).",
+      "subsection": ""
+    },
+    {
+      "name": "jev-got",
+      "url": "https://github.com/phureewat29/jev-got",
+      "desc": "Game of Thrones roleplay as Jon Snow. A story model writes the scene; Jev answers where he is, how much danger, and what should play under it.",
+      "subsection": ""
+    },
+    {
+      "name": "Little Airways",
+      "url": "https://github.com/lbotinelly/jev-little-airways",
+      "desc": "Toy archipelago ATC: Jev judges divert / emergency / who lands first from each plane's local state, ~150 ms.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-plays-pokemon-red",
+      "url": "https://github.com/valentynkit/jev-plays-pokemon-red",
+      "desc": "Pokemon Red on PyBoy where deterministic code owns the route and arithmetic and Jev picks only at branches, with every battle turn's faint prediction scored by Brier against the emulator's RAM state.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Plays Pokémon Red",
+      "url": "https://github.com/christianmat/jev-pokemon",
+      "desc": "A harness reads Game Boy RAM and lists the legal options; Jev picked every move and beat the game in 37h 40m over 16,150 decisions, for about $1.65",
+      "subsection": ""
+    },
+    {
+      "name": "jev-canvas",
+      "url": "https://github.com/gaborishka/jev-canvas",
+      "desc": "Draw on a tldraw canvas with your voice and a webcam-tracked finger; Jev decides action, target and place on every partial transcript. English and Ukrainian commands.",
+      "subsection": ""
+    },
+    {
+      "name": "Jevtown",
+      "url": "https://github.com/gaborishka/jevtown",
+      "desc": "A town of 10,000 computed personas reads your post, listing, product or headline. Jev scores who the text is for to pick the first 600 readers and answers one `Choice` per persona for its reaction; code sends the text to the next wave only while glad readers outnumber annoyed ones by at least a tenth of the wave. Live: [jevtown.ivanhabor.com](https://jevtown.ivanhabor.com).",
+      "subsection": ""
+    },
+    {
+      "name": "sudoku-vs-jev",
+      "url": "https://github.com/zebedelu/sudoku-vs-jev",
+      "desc": "Terminal Sudoku where Python owns the rules and Jev picks one move per turn, steady while forced moves exist and shaky once it has to guess.",
+      "subsection": ""
+    },
+    {
+      "name": "chess-vs-jev",
+      "url": "https://github.com/zebedelu/chess-vs-jev",
+      "desc": "Pygame chess where python-chess owns the rules and Jev picks one legal move per turn, playable Human vs Human, Human vs Jev, or Jev vs Jev.",
+      "subsection": ""
+    },
+    {
+      "name": "JevsBistro",
+      "url": "https://github.com/andrewsilber/JevsBistro",
+      "desc": "Deterministic 3D restaurant sim that replays the same dinner service to compare rule-based, camera-assisted, and Jev-planned waiters, logging each decision's state, options, confidence, and latency.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-asks-until-sure",
+      "url": "https://github.com/mintannn/jev-asks-until-sure",
+      "desc": "Twenty questions where confidence sets the stopping rule: Jev commits, hedges, or refuses to guess, and the UI narrates every judgment. Live: [jev.mintan.org](https://jev.mintan.org).",
+      "subsection": ""
+    },
+    {
+      "name": "Jev × 2048",
+      "url": "https://jev-2048-ultra.vercel.app",
+      "desc": "A web lab where Jev is the 2048 decision engine, showing each move's probability distribution, confidence, latency, and token cost so you can watch how context design shapes the decision model.",
+      "subsection": ""
+    },
+    {
+      "name": "Book Aurora",
+      "url": "https://github.com/dani1005/book-aurora",
+      "desc": "Jev reads a whole novel in seconds: each passage gets nine emotion scores plus intensity in one call, and every passage becomes a feathered row of colour. Frankenstein is 601 passages, 6,010 typed decisions, about 25 s and 3 cents; exports a poster.",
+      "subsection": ""
+    },
+    {
+      "name": "FlightBench",
+      "url": "https://github.com/AlperKartkaya/FlightBench",
+      "desc": "A fixed-wing landing simulator and benchmark where you can compete with Jev in landing a plane, mapping four Jev `Choice` decisions to aircraft controls and benchmarking landings against human-pilot, baseline, and LLM controllers.",
+      "subsection": ""
+    }
+  ],
+  "Agent Tools": [
+    {
+      "name": "TypeSafe agent skill",
+      "url": "https://github.com/typesafe-ai/skills",
+      "desc": "Official skill: primitives, patterns, and how to structure evaluations. Claude Code: `claude plugin marketplace add typesafe-ai/skills` then `claude plugin install typesafe@typesafe-ai`. Other agents: `npx skills add typesafe-ai/skills --skill typesafe-ai`.",
+      "subsection": ""
+    },
+    {
+      "name": "fast-jev-compaction",
+      "url": "https://github.com/tamaratran/fast-jev-compaction",
+      "desc": "Claude Code plugin and npm library: Jev scores tool calls and drops stale ones instead of summarizing context",
+      "subsection": ""
+    },
+    {
+      "name": "SkillRanker",
+      "url": "https://github.com/Dicklesworthstone/skillranker",
+      "desc": "Rust CLI: Jev ranks which agent skill fits the next step from live session context, with Claude Code hooks",
+      "subsection": ""
+    },
+    {
+      "name": "langchain-skill-router",
+      "url": "https://github.com/deyna256/langchain-skill-router",
+      "desc": "LangChain deepagents middleware for per-turn skill routing: Jev ranks and verifies which SKILL.md skills each turn needs from a catalog of hundreds, splitting the ranking to fit Jev's limits and falling back to the full catalog on failure. The judge is pluggable. `pip install \"langchain-skill-router[jev]\"`.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-skill-router",
+      "url": "https://github.com/shimo4228/jev-skill-router",
+      "desc": "Unofficial Claude Code hook that asks Jev which installed skill fits each prompt and logs the answer (shadow mode) or also adds a one-line hint (inject mode); the repo includes the author's one-week shadow log and why the router was removed",
+      "subsection": ""
+    },
+    {
+      "name": "JevRouter",
+      "url": "https://github.com/BillionsBobby/JevRouter",
+      "desc": "Unofficial router that puts models, subagents, skills, MCP tools, and CLIs in one candidate set: Jev answers one Choice, and code enforces availability, permissions, risk, and confirmation. On 10 Toolathlon tasks, position-wise hits were 38–44% for Jev against 24% for DeepSeek V4.1 Flash",
+      "subsection": ""
+    },
+    {
+      "name": "JevLoop",
+      "url": "https://github.com/zjunlp/JevLoop",
+      "desc": "Unofficial agent loop that sends each fork (tool, risk, done) to Jev 1.13.0 and keeps the LLM for writing; with no key it falls back to local Laya, then rules. `npm run demo` runs offline",
+      "subsection": ""
+    },
+    {
+      "name": "Jevbridge",
+      "url": "https://github.com/tacticocc/Jevbridge",
+      "desc": "Unofficial ACP/MCP adapter: typed Jev decisions and computer use beside Codex, Claude, Grok, and OpenCode",
+      "subsection": ""
+    },
+    {
+      "name": "eve",
+      "url": "https://github.com/vercel/eve",
+      "desc": "Vercel's agent framework. Experimental `autoModel` defaults to Gateway `typesafe-ai/jev` to pick a language model from an allowlist.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-mcp",
+      "url": "https://github.com/jkudish/jev-mcp",
+      "desc": "Node MCP wrapping three cookbook patterns: `jev_verify` (citation check), `jev_screen` (prompt-injection / guardrails), `jev_find` (semantic ranking without embeddings). `npx -y github:jkudish/jev-mcp`.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev MCP (Python)",
+      "url": "https://github.com/blakestone-x/jev-mcp",
+      "desc": "Python MCP server: classify, score, check, match, and screen tools.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Review MCP",
+      "url": "https://github.com/NiazMorshed2007/jev-review",
+      "desc": "Local-first MCP: Claude Code, Codex, Cursor, and OpenCode get structured quality review from Jev while they write. Not the same project as [Jev Review](#applications) above.",
+      "subsection": ""
+    },
+    {
+      "name": "System One Connector",
+      "url": "https://github.com/itsmostafa/system-one-connector",
+      "desc": "Go CLI and single-binary MCP server, formerly typesafe-mcp, that gives Claude Code, Claude Desktop, Codex, Hermes, and pi typed decisions from Jev, d1, CLM, or Laya.",
+      "subsection": ""
+    },
+    {
+      "name": "pi-typesafe",
+      "url": "https://github.com/DevMortimer/pi-typesafe",
+      "desc": "Pi extension: one consented, key-managed TypeSafe client, batched `typesafe_evaluate`, offline-testable transport.",
+      "subsection": ""
+    },
+    {
+      "name": "pi-jev",
+      "url": "https://github.com/y0usaf/pi-jev",
+      "desc": "Pi extension with a shadow-mode tool-call gate, output judge, and typed `jev_ask`.",
+      "subsection": ""
+    },
+    {
+      "name": "pi-warden",
+      "url": "https://github.com/DevMortimer/pi-warden",
+      "desc": "Pi guardrails on pi-typesafe: held tool results instead of a dialog; write checks against a project rules file.",
+      "subsection": ""
+    },
+    {
+      "name": "pi-jev-auto-mode",
+      "url": "https://github.com/jomatsu/pi-jev-auto-mode",
+      "desc": "Pi auto mode: Jev semantically approves `bash` / `write` / `edit`, and fails closed when it cannot decide.",
+      "subsection": ""
+    },
+    {
+      "name": "Bicameral",
+      "url": "https://github.com/AbdelStark/bicameral",
+      "desc": "Pi coding harness: LLM writes, Jev supplies typed reflexes for policy, loop detection, and review. Explicitly not a sandbox.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-pref",
+      "url": "https://github.com/doeixd/jev-pref",
+      "desc": "Turn AGENTS.md preferences into a Jev-powered AI linter: project-specific semantic review rules in `jev-pref.json`, checked against hunks, staged files, or PRs, with findings fed back to your coding agent. `npx jev-pref setup`.",
+      "subsection": ""
+    },
+    {
+      "name": "hermes-jev-skills",
+      "url": "https://github.com/kerpopule/hermes-jev-skills",
+      "desc": "Hermes pack, also for Claude Code and Codex: Jev handles model routing, skill choice, search, memory, and compaction. About 0.4 s per routing turn, and about 2.8 s to pick among 377 skills. A measured handoff digest recalled less than the plain transcript, so handoffs keep the dialogue",
+      "subsection": ""
+    },
+    {
+      "name": "jev-system-architect",
+      "url": "https://github.com/samtay32/jev-system-architect",
+      "desc": "Skill that hunts for brittle semantic logic and turns it into Choice / Score / Noul boundaries.",
+      "subsection": ""
+    },
+    {
+      "name": "augustus",
+      "url": "https://github.com/24601/Augustus",
+      "desc": "Unofficial augustus and augustus-train agent skills for application-specific decision models: primitive/base-model/method selection, data assembly, fitting, export/reload, bounded improvement and independent evaluation; TypeSafe Jev is the default hosted exemplar",
+      "subsection": ""
+    },
+    {
+      "name": "jev-axi",
+      "url": "https://github.com/shiftynick/jev-axi",
+      "desc": "CLI plus Claude Code and Codex hooks: Jev scores each shell command for hazards before it runs and screens fetched text for prompt injection, with routine commands decided locally so nothing is sent",
+      "subsection": ""
+    },
+    {
+      "name": "jev-engineering",
+      "url": "https://github.com/eugeniughelbur/jev-engineering",
+      "desc": "Decision layer for coding agents: deterministic rules before any model call, then one Jev request, as a Claude Code hook, an MCP server, a loopback service and a shared team policy. Ships the 300-call injection test behind its own numbers.",
+      "subsection": ""
+    },
+    {
+      "name": "toolgate",
+      "url": "https://github.com/RiskAverseTech/toolgate",
+      "desc": "Unofficial tool-call firewall for Claude Code hooks and MCP servers: Jev answers seven risk questions per call and deterministic code maps them to allow/ask/deny, fails closed, and tracks write-then-execute across a session",
+      "subsection": ""
+    },
+    {
+      "name": "OnlyRead",
+      "url": "https://github.com/onlyreadai/onlyread",
+      "desc": "Unofficial Chrome extension that keeps AI agents read-only on the sites you pick, asking Jev whether each request would change data and blocking the ones that would, with uncertain cases sent to a second model",
+      "subsection": ""
+    },
+    {
+      "name": "Jevonian",
+      "url": "https://github.com/xinyao27/jevonian",
+      "desc": "Local OpenAI / Anthropic / Responses-compatible proxy where one Jev call answers both the model route and the thinking level for `jevonian/auto`, from session state (recent messages and tool results, consecutive errors, context headroom, quota, candidate capabilities, cache-switch penalties); deterministic code filters candidates and owns every threshold first, a pinned model or explicit `jevonian/<route>` skips Jev entirely, and each decision is recorded with the serving model, reason, token usage, and estimated cost.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-opus",
+      "url": "https://github.com/WXK-AI/jev-opus",
+      "desc": "Unofficial CLI and Claude Code gateway: runs Claude Code on Opus 5.5 and asks Jev typed Choice / Score / Noul questions on each prompt and after every tool batch to pick the next call's reasoning effort, with code enforcing floors and ceilings and sending the result as a per-message effort statement so the prompt cache is kept",
+      "subsection": ""
+    },
+    {
+      "name": "jev-belay",
+      "url": "https://github.com/valentynkit/jev-belay",
+      "desc": "Claude Code Stop hook that checks the transcript for evidence before trusting a \"done\" claim, spending one four-question Jev call only when files changed with no passing check since, and failing open on every error path.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-commit",
+      "url": "https://github.com/valentynkit/jev-commit",
+      "desc": "Pre-commit hook where one Jev call judges whether the commit message matches the staged diff, flags debug leftovers and unmentioned work, and blocks only when it detects a credential.",
+      "subsection": ""
+    },
+    {
+      "name": "strayguard",
+      "url": "https://github.com/Eve2512/Strayguard",
+      "desc": "Pre-commit hook that asks Jev one Choice question per newly added file and flags scratch scripts, output dumps, build output and local-only files before they are committed",
+      "subsection": ""
+    },
+    {
+      "name": "jev-use",
+      "url": "https://github.com/shitianfang/jev-use",
+      "desc": "Claude Code, Codex and pi plugin: Jev answers the batched typed questions an agent loop needs, and a typed escalation contract hands writing and low-confidence steps back to the LLM",
+      "subsection": ""
+    },
+    {
+      "name": "dsh-jev-tools",
+      "url": "https://github.com/HorusJiang/dsh-jev-tools",
+      "desc": "DeepSeek Harness plugin: Jev prunes oversized tool output, screens fetched pages for injected instructions, and picks which skill fits the next step, plus the jev_ask and jev_gate tools",
+      "subsection": ""
+    },
+    {
+      "name": "slop-grader",
+      "url": "https://github.com/lukstei/slop-grader",
+      "desc": "Rule-based CLI and agent skill that grades text against custom rulesets for AI slop, grammar, and technical documentation quality, and guides an AI agent to auto-fix violations",
+      "subsection": ""
+    },
+    {
+      "name": "pytest-jev",
+      "url": "https://github.com/allebee/pytest-jev",
+      "desc": "pytest plugin for semantic assertions on LLM output: each plain-English claim about a reply becomes a Jev Noul in one request, a claim passes at p ≥ 0.8, and failures print every claim's probability; `choice` and `score` cover routing and rubric checks",
+      "subsection": ""
+    },
+    {
+      "name": "jgrep (kyu1204)",
+      "url": "https://github.com/kyu1204/jgrep",
+      "desc": "Semantic grep for code, git diffs and CSV rows: one Noul per 5-60 line chunk, 16 chunks per Jev request, grep-style file:line output and exit codes for CI lint rules written in English",
+      "subsection": ""
+    },
+    {
+      "name": "jevgrep (allebee)",
+      "url": "https://github.com/allebee/jevgrep",
+      "desc": "Streaming grep by meaning for logs: asks Jev one Noul per line against a plain-English question and prints the lines at or above a threshold, including from `tail -f`",
+      "subsection": ""
+    },
+    {
+      "name": "jevgrep (dzhng)",
+      "url": "https://github.com/dzhng/jevgrep",
+      "desc": "Code search CLI and skill for coding agents: Jev judges relevance across folders, files, and declarations, and `jg` returns files, reading leads, and verbatim excerpts. In the author's ten-task SWE-bench comparison it solved the same 8 tasks as the baseline at about 30% lower cost.",
+      "subsection": ""
+    },
+    {
+      "name": "wellposed",
+      "url": "https://github.com/suraj-phanindra/wellposed",
+      "desc": "Offline linter and agent skill for Jev requests: 40 structural checks with no model call (missing none-of-the-above options, broken state paths, wrong criteria shapes), plus Jev-on-Jev checks for what structure cannot decide, with labelled corpora that score both layers.",
+      "subsection": ""
+    },
+    {
+      "name": "jev-auto-approve",
+      "url": "https://github.com/BasmaAbouzied0/jev-auto-approve",
+      "desc": "Claude Code PreToolUse hook: one Jev Noul per Bash command on whether it is strictly read-only; auto-approves at p ≥ 0.95, otherwise falls back to the normal permission prompt and never denies. A local hard-no list and injection filter keep risky commands away from Jev; 0 of 8 state-changing commands approved in its published calibration",
+      "subsection": ""
+    },
+    {
+      "name": "jev-secret-guard",
+      "url": "https://github.com/BasmaAbouzied0/jev-secret-guard",
+      "desc": "Claude Code PreToolUse hook that stops agents writing or sending secrets: known key formats are blocked locally, unknown high-entropy strings go to Jev as a Noul only in masked form so the check never leaks the value; p ≥ 0.80 blocks, 0.30 to 0.80 or any Jev error asks the human. 6 of 6 secrets and 0 of 6 benign strings blocked in its published calibration",
+      "subsection": ""
+    }
+  ],
+  "Benchmarks & Evaluations": [
+    {
+      "name": "Jev Decision Index",
+      "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+      "desc": "Hugging Face Space comparing Jev with open decision models on a versioned benchmark suite, with calibration metrics and documented methods; open-model inference timings and Jev's hosted HTTPS latency are not directly comparable",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "Artificial Analysis Decision Index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "desc": "Independent leaderboard comparing decision models and LLMs across document tasks, tool calling, knowledge, reasoning, and decision invariance, with accuracy, calibration, latency, cost, and a published [methodology](https://artificialanalysis.ai/methodology/decision-index)",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "JevBench",
+      "url": "https://github.com/fstandhartinger/jevbench",
+      "desc": "MIT-licensed harness with public and sealed English decision questions. Its [open-weight](https://benchmarkheaven.com/jev-models) and [hosted API](https://benchmarkheaven.com/jev-models/api) leaderboards report accuracy, calibration, latency, and cost.",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "Jevals.com",
+      "url": "https://jevals.com/",
+      "desc": "Independent benchmark of hosted Jev and six LLMs on the same Noul, Choice and Score questions, graded against human labels (PubMedQA, Banking77, HelpSteer2), with per-decision logs as open data",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "LangWatch Jev benchmark",
+      "url": "https://langwatch.ai/compare/jev-benchmark",
+      "desc": "Jev against seven open models under 1B on 15 decision tasks, with 95% intervals, latency, and contamination checks",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "Decision Models as Guardrails",
+      "url": "https://dm-as-guardrails.raxitlabs.com",
+      "desc": "raxIT Labs compares decision models with dedicated guardrails on 9,975 labeled checks, applies a 0.5 block threshold to decision-model probabilities, and reports balanced accuracy with 95% intervals, cost per 1,000 checks, and per-row results",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "Decision Model Leaderboard",
+      "url": "https://github.com/huytieu/decision-model-leaderboard",
+      "desc": "Live head-to-head of SubQ Snap, Jev, Gemini Decision, and GPT Decision models on 5 public datasets (1,200 calls), reporting accuracy, Brier score, and ECE, plus a catalog of decision models, picks for 22 tasks, and an `npx decision-model-leaderboard pick` CLI",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "System 1 Decision Benchmark",
+      "url": "https://github.com/etsabary/system-1-decision-benchmark",
+      "desc": "Independent comparison of hosted and local decision models with LLMs run without reasoning. Its [November 22 v5 snapshot](https://etsabary.github.io/system-1-decision-benchmark/v5/report.html#nov22-update) covers 1,456 retained text questions across 43 categories, with per-category accuracy, latency, cost, and route details.",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "Visual Decision Benchmark",
+      "url": "https://github.com/etsabary/visual-decision-benchmark",
+      "desc": "Independent comparison of decision models on 200 image-grounded questions across 20 categories, with accuracy, latency, cost, and image provenance",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "CogJev",
+      "url": "https://github.com/dengzhe-hou/CogJev",
+      "desc": "Evaluates Jev and open models on 24 cognitive experiments, scoring actions in each task separately from predictions of held-out human choices. See the [current results](https://github.com/dengzhe-hou/CogJev/blob/main/docs/LATEST_RESULTS.md) and the [arXiv paper](https://arxiv.org/abs/2611.00911).",
+      "subsection": "Leaderboards"
+    },
+    {
+      "name": "typesafe-ai-benchmark",
+      "url": "https://github.com/iammrduncan/inference-benchmarks",
+      "desc": "Side-by-side of Jev vs Qwen 3.8 27B on Cerebras for the same System One questions. Video: [Shannon](https://x.com/iamMrDuncan/status/2100467548298899918).",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Jev Rerank Bench",
+      "url": "https://github.com/anessbelbati/jev-rerank-bench",
+      "desc": "Reranking comparison with raw provider responses, scoring code, uncertainty intervals, and documented limits.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Jev Spam Eval",
+      "url": "https://github.com/bitnovus/jev-spam-eval",
+      "desc": "Exploratory zero-shot spam study vs trained TF-IDF baselines, with post-hoc-tuning caveats.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Jev × NASA Kepler",
+      "url": "https://gist.github.com/ipaulsmith/e5c3ae3a492a455435d5bfc161404312",
+      "desc": "Independent retrospective test of Jev 1.13 on 8,054 historical Kepler Objects of Interest with NASA Exoplanet Archive dispositions hidden during prediction; 72.5% archive-disposition match vs 64.4% for a fixed 3-rule baseline, with exact requests, metrics, baseline, and caveats",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Jev Phishing Bench",
+      "url": "https://github.com/anisselbd/jev-phishing-bench",
+      "desc": "2,000 emails: Jev vs Claude Haiku 4.5 on click-or-not, with calibration, latency, and cost. Haiku wins accuracy here.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "jev-agent-failure-benchmark",
+      "url": "https://github.com/TokenTrim/jev-agent-failure-benchmark",
+      "desc": "Who&When Pro (injected agent failures): Jev vs a strong LLM on who / which step / error category.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "jev-sec-bench",
+      "url": "https://github.com/Gaurav-Gosain/jev-sec-bench",
+      "desc": "Blind prompt-injection and vulnerable-code detection benches on public corpora, built on jev-go.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "ASSAY-001",
+      "url": "https://github.com/jourdanlabs/assay-001",
+      "desc": "Independent pre-registered check of Jev calibration and type safety on Banking77 / CLINC150. Split verdict, full logs. Write-up: [donttrustme.ai](https://donttrustme.ai/assay-001.html)",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Jev search rerank eval",
+      "url": "https://github.com/zhuyansen/jev-search-rerank-eval",
+      "desc": "9,831 labelled pairs: Jev rerank vs BM25 / bge-m3, with judge-circularity measured. Fusion wins; Jev alone does not beat embeddings",
+      "subsection": "Studies"
+    },
+    {
+      "name": "Smoking-history extraction benchmark",
+      "url": "https://github.com/vclic/smoking-extraction-benchmark",
+      "desc": "1,000 synthetic notes: Jev vs OpenAI structured outputs on accuracy, cost, and latency",
+      "subsection": "Studies"
+    },
+    {
+      "name": "jev-fanout-bench",
+      "url": "https://github.com/blowxian/jev-fanout-bench",
+      "desc": "Compares batched and separate Jev calls in 2,976 requests through OpenRouter, reporting approximately 261 fixed input tokens per request, charges matching the published token rate, and answer differences comparable to repeat-request noise.",
+      "subsection": "Studies"
+    },
+    {
+      "name": "minimind-jev",
+      "url": "https://github.com/vicfei/minimind-jev",
+      "desc": "Train-your-own tiny Jev for Chinese reranking: frozen bge-small-zh + a from-scratch 660K decision head, 3 minutes on a laptop GPU, $0 API. Evaluated via [jev-rag-zh-benchmark](https://github.com/vicfei/jev-rag-zh-benchmark) on T2Reranking hard negatives (n=100, 95% paired CIs): nDCG@5 0.488 — not separable from hosted Jev-1.13 at this n, significantly above BM25. Also documents a distillation negative result (teacher soft labels lost to gold binary labels) and releases the teacher-judgments dataset ([cnfeichen/t2reranking-4level-judgments](https://huggingface.co/datasets/cnfeichen/t2reranking-4level-judgments)). Checkpoint: [cnfeichen/minimind-jev-v0.1](https://huggingface.co/cnfeichen/minimind-jev-v0.1).",
+      "subsection": "Studies"
+    },
+    {
+      "name": "ProbabilityBench",
+      "url": "https://github.com/ishida-lab/ProbabilityBench",
+      "desc": "Evaluates Jev, Perplexity Decider, and other models against exact instance-level class probabilities in three simulated text domains (peer review, covert information transfer, and credit risk), using KL divergence to measure probability quality; includes evaluation code and a [paper](https://arxiv.org/abs/2610.17016)",
+      "subsection": "Studies"
+    },
+    {
+      "name": "JevalKit",
+      "url": "https://github.com/Valen-Team/JevalKit",
+      "desc": "Open-source evaluation toolkit for Jev-like decision models, with unified model interfaces, prepared text/image/video benchmarks and a [leaderboard](https://huggingface.co/spaces/Valen-Team/JevalKit-Leaderboard) distinguishing full evaluations from smoke tests and imported predictions",
+      "subsection": "Tooling"
+    },
+    {
+      "name": "System One Playground",
+      "url": "https://github.com/jeffclimbsbikes/system-one-playground",
+      "desc": "Local Apple Silicon workbench comparing Laya, Decider, Kev, Jev, and other engines side by side, with public-dataset benchmarks for accuracy and calibration, input-truncation diagnostics, latency, memory, and load tests",
+      "subsection": "Tooling"
+    },
+    {
+      "name": "Jev DSPy Lab",
+      "url": "https://github.com/jmanhype/jev-dspy-lab",
+      "desc": "Unofficial DSPy companion that records and replays TypeSafe calls while measuring calibration, selective risk, confidence-gated abstention, latency, tokens, and modeled cost.",
+      "subsection": "Tooling"
+    },
+    {
+      "name": "jevcal",
+      "url": "https://github.com/abhixhek/jevcal",
+      "desc": "Unofficial CLI that fits a per-question confidence threshold to a target accuracy on your own labeled data, verifies it on a held-out split, shows how much traffic still needs an LLM fallback, and fails CI when a Jev update breaks the locked thresholds",
+      "subsection": "Tooling"
+    },
+    {
+      "name": "jevals",
+      "url": "https://github.com/openlayer-ai/jevals",
+      "desc": "Openlayer's agent evals and guardrails as decision-model questions: tool choice, grounding, relevancy, and injection checks for a trace go out in one request, to Jev or locally to Kev, Laya, or Eikos. `pip install jevals`.",
+      "subsection": "Tooling"
+    },
+    {
+      "name": "s1kit",
+      "url": "https://github.com/Eliot5566/s1kit",
+      "desc": "Unofficial Python CLI that runs one YAML suite of labelled cases against any `/v1/systemone` server (Jev, Laya, Kev, llama.cpp, Ollama) side by side, picks a per-question confidence cutoff for a target precision, and routes cheapest-first with escalation below it.",
+      "subsection": "Tooling"
+    }
+  ],
+  "Papers": [
+    {
+      "name": "Typed Decision Models: An Early Evidence Audit and Evaluation Checklist",
+      "url": "https://arxiv.org/abs/2609.32160",
+      "desc": "Reviews 28 papers from the first days after Jev's release: the typed readout shows no independent accuracy advantage over comparable label-probability readouts, the clearest gains are latency and cost, and the paper derives a 14-item evaluation checklist",
+      "subsection": ""
+    },
+    {
+      "name": "Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem",
+      "url": "https://arxiv.org/abs/2609.30216",
+      "desc": "First data-driven survey and analysis of Jev's application ecosystem across 2,170 public GitHub projects, covering rapid early growth, application domains, and decision-use patterns",
+      "subsection": ""
+    },
+    {
+      "name": "Evaluating and Benchmarking the System One Model Jev",
+      "url": "https://arxiv.org/abs/2609.37647",
+      "desc": "Zero-shot Jev 1.13 on 37 datasets (346,009 requests for under $10) against Qwen3.8-27B and Gemma-4-E4B option probabilities: Jev beats Qwen on 27 of 37 and Gemma on all 37, with well-calibrated choice probabilities but poorly placed binary thresholds. Code and raw responses released.",
+      "subsection": ""
+    },
+    {
+      "name": "Beyond Calibration: Do a Typed-Decision Model's Probabilities Obey the Probability Axioms?",
+      "url": "https://arxiv.org/abs/2609.33209",
+      "desc": "Label-free coherence checks: Jev's probabilities for \"X\" and \"not X\" miss summing to one by 0.064 on average against 0.293 for Qwen3.8-27B's first-token readout, and its single-label probabilities over-sum to 1.14",
+      "subsection": ""
+    },
+    {
+      "name": "Evaluating System One Models for Agent Security Decisions",
+      "url": "https://arxiv.org/abs/2609.33401",
+      "desc": "Jev, Laya, Decider, and Nimble against specialized classifiers and LLM judges on prompt injection and risk screening: good aggregate calibration can hide confident failures concentrated in particular attack groups",
+      "subsection": ""
+    },
+    {
+      "name": "JevAdvBench",
+      "url": "https://arxiv.org/abs/2609.31142",
+      "desc": "First adversarial benchmark for decision models: 812 typed questions and 9,744 single-edit attacks. On Jev 1.13, one unverified opinion appended to the state flips 12.1% of decisions, so the state should be treated as untrusted input.",
+      "subsection": ""
+    },
+    {
+      "name": "From Text Decisions to Pixels",
+      "url": "https://arxiv.org/abs/2609.29283",
+      "desc": "PixelJev, a native-image decision interface on small open multimodal models; 64-shot adaptation lifts Pets accuracy from 60.13% to 92.40%, while calibration does not follow accuracy gains",
+      "subsection": ""
+    },
+    {
+      "name": "Chinese-Jev",
+      "url": "https://arxiv.org/abs/2609.36965",
+      "desc": "Encoder-only System One model for Chinese, pretrained on 10 million examples and fine-tuned for medicine, law, and finance, with the CJ-Bench benchmark; the authors report higher general-domain accuracy than Jev at a 20x speedup",
+      "subsection": ""
+    },
+    {
+      "name": "Calibrated Decision Models for Autonomous Penetration-Testing Harnesses",
+      "url": "https://arxiv.org/abs/2609.28940",
+      "desc": "Where Jev and Laya fit in LLM pentest agents: finding adjudication, severity recalibration, agent pruning, and confirmation loops, with an exploratory case study",
+      "subsection": ""
+    },
+    {
+      "name": "Decision Models as Rerankers",
+      "url": "https://arxiv.org/abs/2611.35121",
+      "desc": "Compares 19 decision models with nine dedicated rerankers on 35 test sets, testing one Noul per passage against one Choice per query. The best decision setups match the top commercial rerankers in aggregate at 20–45% of their cost.",
+      "subsection": ""
+    }
+  ],
+  "Articles": [
+    {
+      "name": "Jev in Search: Three Practical Evaluations",
+      "url": "https://zc277584121.github.io/rag/2026/09/22/jev-search-deep-evaluation.html",
+      "desc": "Independent experiments on search stopping, memory reranking, and multi-hop relation selection, with implementation links and limitations including private data, unequal sample counts, and a simulated speed illustration",
+      "subsection": ""
+    },
+    {
+      "name": "Mini-Vibe Check: TypeSafe's Jev Judged Everything I’ve Written in 0.7 Seconds",
+      "url": "https://every.to/vibe-check/mini-vibe-check-typesafe-s-jev-judged-everything-i-ve-written-in-0-7-seconds",
+      "desc": "Every's Mike Taylor runs Jev over a writing corpus.",
+      "subsection": ""
+    },
+    {
+      "name": "TypeSafeのJevを正しく驚く、それってLLMでできませんか？",
+      "url": "https://zenn.dev/nwn/articles/824026c76116e0",
+      "desc": "Reproduces the JSON-vs-logit shortcut on Gemma and compares Jev with LLMs on the public Mario harness.",
+      "subsection": ""
+    },
+    {
+      "name": "Jev: one judge call, or twelve dimension scores? I measured both on three tasks",
+      "url": "https://agentjournal.dev/blog/llm-judge-vs-feature-extraction/",
+      "desc": "Independent measurement on three classification tasks: one direct Jev question per row against 12–14 Jev-scored dimensions with locally fitted weights, with token costs, confidence intervals, and false-positive rates.",
+      "subsection": ""
+    },
+    {
+      "name": "Testing Jev on public and private data: classifier or filter?",
+      "url": "https://amankumar.ai/blogs/jev-measured",
+      "desc": "16,000 calls vs gpt-5.4-mini and gpt-5.6-luna; where it wins, where it breaks, and a threshold procedure",
+      "subsection": ""
+    },
+    {
+      "name": "Is Jev as Accurate as Frontier Models at Classification?",
+      "url": "https://openrouter.ai/blog/insights/jev-vs-claude-opus-5-classification/",
+      "desc": "OpenRouter runs all 3,080 Banking77 test utterances through Jev 1.13 and Claude Opus 5: 81.0% vs 84.4% accuracy, 175 ms vs 2,266 ms median, about $0.11 vs $2.42 per 1,000",
+      "subsection": ""
+    },
+    {
+      "name": "We Tested Jev on 791 Labeled Decisions Against Four LLMs",
+      "url": "https://www.ayautomate.com/blog/jev-vs-llm-benchmark",
+      "desc": "Independent OpenRouter run on 8-way and 77-way Banking77 routing plus prompt-injection detection: Jev matches the small models, trails GPT-5.6 Terra by about 5 points on 77-way routing, and a 0.80 confidence gate that escalates the rest to Terra matches Terra's accuracy at about a quarter of the cost",
+      "subsection": ""
+    },
+    {
+      "name": "Jev × LexGLUE",
+      "url": "https://github.com/chepyle/jev-test",
+      "desc": "Reproducible zero-shot run of Jev 1.13 (`typesafe/jev-1.13-20260917`) on all seven LexGLUE tasks, 23,607 test examples: mean micro-F1 69.9 at $4.02, against 71.3 at $16.45 for GPT-5.6 Luna via chat JSON",
+      "subsection": ""
+    },
+    {
+      "name": "Jev Does Not Play Dice: 83% probability, 19% accuracy on a hidden fair die roll",
+      "url": "https://kantahayashiai.github.io/posts/jev-does-not-play-dice/",
+      "desc": "Independent calibration check on fair dice, coins and spinners, where the true probability is known exactly, and on synthetic forecast documents; Jev selects face 1 on all 400 die rolls with 82.9% mean reported probability against 19.0% accuracy. Code and raw responses on [GitHub](https://github.com/KantaHayashiAI/jev-does-not-play-dice).",
+      "subsection": ""
+    },
+    {
+      "name": "Milvus Search with Jev",
+      "url": "https://github.com/milvus-io/bootcamp/tree/master/bootcamp/RAG/search_with_jev",
+      "desc": "Nine runnable Python notebooks combining Gemini embeddings, Milvus retrieval, and Jev decisions for reranking, filtering, search stopping, routing, cache reuse, curation, guardrails, and evaluation",
+      "subsection": ""
+    },
+    {
+      "name": "Asking a model for a judgment in Kafka Streams: triaging new CVEs",
+      "url": "https://www.alginte.com/blog/asking-a-model-for-a-judgment-in-kafka-streams/",
+      "desc": "Uses Jev's `Choice` to judge the severity of new CVEs published without one, inside a Kafka Streams topology, with a 0.6 confidence threshold for human review; reports real calls, where eight of ten vaguely described CVEs fell below it. Written by the Alginte team about their Kafka console.",
+      "subsection": ""
+    }
+  ],
+  "Related": [
+    {
+      "name": "awesome-jev-prompts",
+      "url": "https://github.com/vicfei/awesome-jev-prompts",
+      "desc": "Bilingual, CC0 library of field-tested Jev question patterns with templates, thresholds, failure modes, and sources labeled by verification level",
+      "subsection": ""
+    },
+    {
+      "name": "awesome-ai-quant",
+      "url": "https://github.com/vicfei/awesome-ai-quant",
+      "desc": "Curated reading map for AI engineers entering quantitative finance: trading agents, LLM factor mining, decision models in markets, and tabular foundation models, each annotated with why AI engineers should care. Bilingual EN/中文.",
+      "subsection": ""
+    },
+    {
+      "name": "MrJev/awesome-jev",
+      "url": "https://github.com/MrJev/awesome-jev",
+      "desc": "Selective list behind a 10-star bar, with hands-on reviews at [mrjev.com](https://mrjev.com/best-jev-tools/) recording what each tool sends and where.",
+      "subsection": ""
+    },
+    {
+      "name": "Awesome TypeSafe Jev",
+      "url": "https://github.com/AbdelStark/awesome-typesafe-jev",
+      "desc": "Unofficial source-backed Jev field guide with a typed-decision walkthrough, community project cards, independent evaluation links, and a first-contribution path",
+      "subsection": ""
+    },
+    {
+      "name": "laya.tools",
+      "url": "https://laya.tools",
+      "desc": "Unofficial directory of projects built on the open Laya model, browsable by platform and use case, with a Laya vs Jev comparison",
+      "subsection": ""
+    },
+    {
+      "name": "AgentPlugins JEV directory",
+      "url": "https://agentplugins-2v1.pages.dev/jev-plugins/",
+      "desc": "Cross-ecosystem JEV plugin & tool directory covering browser-use/jev-ultrafast, Laya, Kev and fast-jev-compaction, ranked by GitHub stars, with a practical [JEV tutorial](https://agentplugins-2v1.pages.dev/typesafe/) and a [Laya vs Jev vs Kev comparison](https://agentplugins-2v1.pages.dev/laya-vs-jev/). Not affiliated with TypeSafe.",
+      "subsection": ""
+    }
+  ]
+}

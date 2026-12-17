@@ -1,0 +1,34 @@
+name: CI · Build & Validate Decision Prism
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: python3 -m pip install --upgrade pip openpyxl
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check observatory JavaScript
+        run: node --check assets/app.js
+
+      - name: Deterministic offline rebuild & integrity validation
+        run: python3 scripts/build_all.py

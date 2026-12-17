@@ -1,6 +1,6 @@
 # 前沿决策模型 · 深度技术指南（简体中文）
 
-> **数据快照：** 2026-12-04 · [English Guide](guide.en.md) · [打开在线交互观测站 ↗](https://hyfine.github.io/decision-prism/#zh)
+> **数据快照：** 2026-12-17 · [English Guide](guide.en.md) · [打开在线交互观测站 ↗](https://hyfine.github.io/decision-prism/#zh)
 
 ## 1. 统一数学接口与原语语义
 
@@ -57,6 +57,8 @@ $$L_{\mathrm{Brier}}(p, y) = \sum_{k=1}^K (p_k - y_k)^2, \qquad R_{\mathrm{Brier
 ### 2026 年 10–12 月算法新突破
 - **UniJev 与 CORA（[arXiv:2610.25784](https://arxiv.org/abs/2610.25784)）**：横评 5 种 RLCD 变体在文本/图像/视频上的表现，发现 4 种反而恶化了视觉 ECE；提出无需 RL 的分箱可靠度对齐算法 **CORA**，在保持准确率的同时显著压低多模态 ECE。
 - **RLCDR（[arXiv:2611.25135](https://arxiv.org/abs/2611.25135)）与 DM-PRM（[arXiv:2611.27068](https://arxiv.org/abs/2611.27068)）**：反转范式——将校准后的单次前向决策判官用作无参考 RL 奖励（在 MATH 上媲美真值答案训练且无奖励作弊）和零样本过程奖励模型（1.5B 策略在 ALFWorld GRPO 上暴涨 **+20 分**）。
+- **预填充时扩展（`JevPTS`，[arXiv:2612.15110](https://arxiv.org/abs/2612.15110)）与 Decision Sink（[arXiv:2612.16699](https://arxiv.org/abs/2612.16699)）**：在单次前向中重复完整 `(state, question, options)` 预填充可在**零输出 token** 下提升 29/32 项基准分；添加单个证据无关的 Decision Sink 选项可将证据不足时的高置信错答率从 **33–39% 压至 2–4%**。
+- **有限样本风险保障（`Learn-then-Test`，[arXiv:2610.36311](https://arxiv.org/abs/2610.36311)）与共享底座安全（[arXiv:2612.11370](https://arxiv.org/abs/2612.11370)）**：点估计置信阈值在 147/190 项评测中违约而 Learn-then-Test 全部达标；与主力对话 LLM 共享底座的决策模型会被利用为廉价越狱与蒸馏代理。
 
 ---
 
@@ -64,11 +66,11 @@ $$L_{\mathrm{Brier}}(p, y) = \sum_{k=1}^K (p_k - y_k)^2, \qquad R_{\mathrm{Brier
 
 | 业务场景 | 优先候选路线 | 上线前强制验证项 |
 |---|---|---|
-| **CPU / 端侧 / Apple Silicon（<35 ms）** | Laya（`CoreML/ONNX/MLX`）、MediaPipe Decision Maker、`d3-edge`（0.6B）、`Kev-0.8B` | 领域微调、跨顺序一致性测试（警惕 Laya 零样本 28% 稳定性）、本地重校准 |
-| **自托管高精度文本（GPU）** | `karpo-decision-31B`（94 ms）、`Strands Decider v2 31B`、`Copernicus-31B`（1.8% ECE）、`vLLM-SR d3-ultra`、`Kev-27B` | 同基座免训练读出对照、分群 ECE、NVFP4/FP8 概率漂移、并发 p95 尾延迟 |
-| **多模态（图 / 视频 / 音频 / PDF）** | `Gemini Decision 1`（五模态、单次 1,000 题）、`Microsoft-Decision-1.1`（≤8 图）、`vLLM-SR d3`、`Piccolo 27B VL`、`Qwen-Audio-3.1-Jev` | 图像前置/后置翻转检测（[2611.28535](https://arxiv.org/abs/2611.28535)）、视觉可加性检验（[2611.30096](https://arxiv.org/abs/2611.30096)）、视频帧率边界 |
-| **大候选库复用 + 允许无答案（开集）** | `Jeva-4B`（独立候选 K/V 缓存 + Null 门）、`Optio-Audio-Jev`（50+ 候选） | 冷/热缓存分离延迟、Null AUROC 工作点、同义克隆选项鲁棒性压力测试 |
-| **高后果智能体安全门控** | **System 1.5**：高速 System-1 + 共形门控 $\tau$ + 短 CoT 升级（`Granite Switch aLoRA`、`inkling-2`）+ **确定性权限沙箱** | 两样本提示注入测试（[2611.27679](https://arxiv.org/abs/2611.27679)）、默认选项操纵测试（[2611.09264](https://arxiv.org/abs/2611.09264)）、Provenance Gate |
-| **企业商用托管 API** | `Perplexity`（$0.02/M）、`Jev 1.14` / `MS-Decision-1.1` / `Liquid d1.3-ultra`（$0.042/M）、`OpenAI Luna` / `Gemini Decision 1`（$0.10/M） | 锁定具体版本、适配 `noul` vs `predicate` 字段、核查数据驻留与相关性兜底 |
+| **CPU / 端侧 / 单片机（<35 ms）** | Laya / Gyra（`421M`）、MediaPipe Decision Maker、`d3-edge`（`0.6B`）、`Kev-0.8B`、`TinyDecide`（`10M`，8 MB ESP32-S3） | 领域微调、跨顺序一致性测试（警惕 Laya 零样本 28% 稳定性）、本地重校准 |
+| **自托管高精度文本（GPU）** | `karpo-decision-31B`（94 ms）、`Kestrel 27B v1`（`1.77%` ECE）、`Strands Decider v2 31B`、`vLLM-SR d3-ultra`、`Nemotron-3.5-Decision-8B`（**18.3 ms** NVFP4） | 同基座免训练读出对照、分群 ECE（**Nemotron-3.5 必须本地重校准**）、NVFP4/FP8 概率漂移、并发 p95 尾延迟 |
+| **多模态（图 / 视频 / 音频 / PDF）** | `Gemini Decision 2`（AA 并列第一 **79**，120–170 ms，五模态）、`Cloudflare Clef 2`（≤32 图）、`Microsoft-Decision-1.1`（≤8 图）、`Piccolo 27B VL`、`Decibel-30B` 与 `Dialog-DCN-1`（实时通话音频） | 图像前置/后置翻转检测（[2611.28535](https://arxiv.org/abs/2611.28535)）、视觉可加性检验（[2611.30096](https://arxiv.org/abs/2611.30096)）、公私分差审查 |
+| **大候选库复用 + 允许无答案（开集）** | `Jeva-4B`（独立候选 K/V 缓存 + Null 门）、`LightDecision-1`（MIT）、`Decibel-30B`（128 候选）、`Decision Sink`（[2612.16699](https://arxiv.org/abs/2612.16699)） | 冷/热缓存分离延迟、Null AUROC 工作点、同义克隆与多标签概率堆积压测（[2610.29217](https://arxiv.org/abs/2610.29217)） |
+| **高后果智能体安全门控** | **System 1.5**：高速 System-1 + `Learn-then-Test` 门控 $\tau$ + 短 CoT 升级（`Granite Switch aLoRA`、`inkling-2`、`DeciderGraph`）+ **确定性权限沙箱** | 两样本提示注入测试（[2611.27679](https://arxiv.org/abs/2611.27679)）、共享底座代理攻击评估（[2612.11370](https://arxiv.org/abs/2612.11370)）、Provenance Gate |
+| **企业商用托管 API** | `Perplexity`（$0.01–$0.02/M）、`Jev 1.14` / `MS-Decision-1.1` / `Liquid d1.3-ultra`（$0.042/M）、`Gemini Decision 2` / `OpenAI Luna`（$0.10/M） | 锁定具体版本、适配 `noul` vs `predicate`、判官场景提供参考答案防 37% 宽容偏差（[2612.12159](https://arxiv.org/abs/2612.12159)） |
 
 推荐最小验收矩阵：**准确率 × Brier/NLL × 分群 ECE × 风险-覆盖率曲线 × 顺序/克隆不变性 × 提示注入对抗 × p95/p99 尾延迟 × 真实 TCO**。

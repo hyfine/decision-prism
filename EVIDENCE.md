@@ -1,6 +1,6 @@
 # Evidence Ledger & Source Audit · 证据账本与来源审计
 
-**Snapshot Date:** `2026-12-04 (UTC)`
+**Snapshot Date:** `2026-12-17 (UTC)`
 **Repository:** [hyfine/decision-prism](https://github.com/hyfine/decision-prism)
 
 Decision Prism enforces strict separation between **verified local code/configs**, **official publisher claims**, **independent third-party benchmarks**, **black-box hypotheses**, and **undisclosed internals**. Every claim in the web observatory, guides, and Excel workbooks follows this five-level rubric:
@@ -15,19 +15,20 @@ Decision Prism enforces strict separation between **verified local code/configs*
 
 ---
 
-## 1. Live Upstream Snapshots Pinned on 2026-12-04
+## 1. Live Upstream Snapshots Pinned on 2026-12-17
 
 | Upstream Source | Pinned Revision / Timestamp | Scope Extracted | URL |
 |---|---|---|---|
-| **Jev Decision Index (Text 0.4.1)** | Space commit `979dc721e2d52a5f7005739304116c199c5c7b73` (`2026-12-04T00:06:10Z`) | 363 evaluated text models + `Jev 1.14` reference; Full = `0.60 × Private Same + 0.40 × Private New`; latency on `1 × RTX PRO 6000` | https://huggingface.co/spaces/multimodalart/jev-decision-index |
-| **Jev Decision Index (Vision 0.4)** | `generated_utc: 2026-12-03T18:03:37Z` | All 101 vision decision entrants across CV-Bench, BLINK, RealWorldQA, CharXiv, InfographicVQA, Mind2Web, Winoground, KIE, Moderation | https://huggingface.co/spaces/multimodalart/jev-decision-index?mode=vision |
-| **awesome-decision-models** | Git commit `ab006606fa` (`2026-12-04T01:28:55Z`) | 313 categorized ecosystem items across 12 sections (Hosted APIs, Open Models, Inference Techniques, Runtimes, SDKs, Apps, Demos, Agent Tools, Benchmarks, Papers, Articles, Related) | https://github.com/AnotiaWang/awesome-decision-models |
-| **System One Models Newly Added** | Crawled `2026-12-03` (additions `2026-11-29` & `2026-12-03`) | 97 latest papers, regional/multimodal releases, and runtime integrations (`RLCDR`, `DM-PRM`, `One Offset`, `Fast Decisions Hidden Risks`, `Jeveration`, `inkling-2`, `Granite Switch`, `Qwen-Audio-3.1-Jev`, `Optio-Audio-Jev`) | https://system-one-models.com/new/ |
-| **Artificial Analysis Decision Index v2.1** | Verified `2026-12-02` | 27 decision models + LLM references (Claude Haiku 5.5 vs `Liquid d1.3-ultra`, `Bison 31B`, `Microsoft-Decision-1.1`, `Gemini Decision 1`) | https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index |
-| **Hugging Face Decision Models Explainer** | Published `2026-11-10` | `transformers.pipeline("decision")` interface standardization | https://huggingface.co/blog/decision |
-| **Google Gemini Decisions API** | Published `2026-11-11` | `gemini-decision-1` 5-modality, 262K context, up to 1,000 Qs/call, $0.10/M input | https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/ |
+| **Jev Decision Index (Text 0.4.1)** | Space commit `bc93d1d519daa7151ea620382197a748a0c63481` (`2026-12-15T16:03:45Z`) | 383 evaluated text models + `Jev 1.14` reference (added `Nemotron-3.5-Decision-8B`, `clef-2`, `GS1`, `VLX-Decide`, `Solon 1.0`, `Kestrel 27B`, `Meteor-27B`); Full = `0.60 × Private Same + 0.40 × Private New`; latency on `1 × RTX PRO 6000` | https://huggingface.co/spaces/multimodalart/jev-decision-index |
+| **Jev Decision Index (Vision 0.4)** | `generated_utc: 2026-12-12T11:17:16Z` | All 104 vision decision entrants (+3 since Dec 3: `Cerno-VL 4B/2B`, `Evo Decision Vision 4B`) across CV-Bench, BLINK, RealWorldQA, CharXiv, InfographicVQA, Mind2Web, Winoground, KIE, Moderation | https://huggingface.co/spaces/multimodalart/jev-decision-index?mode=vision |
+| **awesome-decision-models** | Git commit `528922b7d29bf1daac9714051565cc030b4c5f1d` (`2026-12-17T06:41:44Z`) | 322 categorized ecosystem items across 12 sections (+9 net since Dec 4: `Decision Models`, `Inola Decider`, `Inola Decider Open`, `GS1`, `Gyra`, `DecisionGator`, `decision-cascade`, `Decision Model Leaderboard`, `CogJev`) | https://github.com/AnotiaWang/awesome-decision-models |
+| **System One Models Newly Added** | Crawled `2026-12-17` (additions through `2026-12-13`, 47 entries in last 7 days) | Newly verified Dec 2026 arXiv papers (`JevPTS` `2612.15110`, `Decision Sink` `2612.16699`, `DeciderGraph` `2612.12067`, `Careful with your Decisions` `2612.11370`, `Lenient Judges` `2612.12159`, `Question-Bottleneck Scoring` `2612.15884`, `gwskills` `2612.10543`, `Trust a Jev Probability` `2612.07552`) & open models (`Clef 2`, `VLX-Decide`, `LightDecision-1`, `Decibel`, `Dialog-DCN-1`, `aiXdecision-4B`, `MANTA`, `TinyDecide`) | https://system-one-models.com/new/ |
+| **Google Gemini Decision 2** | Published `2026-12-15` | Ties for #1 on AA Decision Index v2.1 at **79** (+13 pts vs v1), 120–170 ms E2E latency, 256K–262K ctx, 5 modalities (Text, Image, Audio, Video, PDF), $0.10/M input · $0 output | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/ |
+| **NVIDIA Nemotron-3.5-Decision-8B** | Released `2026-12-15` (`OpenMDW-1.1`) | 8.49B bidirectional Ministral-3 (`Nemotron-Labs-Diffusion-8B`) backbone, SFT on 19M decontaminated examples, 18.3 ms NVFP4 (56.53 Full DI 0.4.1 / 66 AA); model card explicitly flags **uncalibrated** confidence scores | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 |
+| **Cloudflare Clef 2** | Released `2026-12-11` (`Apache-2.0`) | `Qwen4-35B-A3B` MoE joint schema head over text/JSON + up to 32 images; DI 0.4.1 `61.73` Full vs `76.80` Public (ECE `3.17%`); $0.24/M on Workers AI | https://huggingface.co/Cloudflare/clef-2 |
+| **Artificial Analysis Decision Index v2.1** | Verified `2026-12-15` | 28+ decision models + LLM references (`Gemini Decision 2` tied #1 at 79, `Liquid d1.3-ultra` 76.4, `Bison 31B` 73.3, `Perplexity v1.3` 70, `MS-Decision-1.1` 68, `Nemotron-3.5-8B` 66, `Jev 1.14` 66 @ 92 ms) | https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index |
 | **Microsoft-Decision-1.1 GA** | Published `2026-11-17` | Gemma-4-26B-A4B MoE, up to 8 images, AA DI v2.1 = 68, $0.042/M Global Standard | https://commandline.microsoft.com/microsoft-decision-model-ga/ |
-| **Decision Model API Vendor Audit** | Verified `2026-11-18` | Cross-vendor pricing, GA/Beta contract comparison (`noul` vs `predicate`) | https://jev101.org/decision-model-api |
+| **Hugging Face Decision Models Explainer** | Published `2026-11-10` | `transformers.pipeline("decision")` interface standardization | https://huggingface.co/blog/decision |
 
 ---
 
@@ -50,6 +51,6 @@ The following local repositories and technical audits from `infra/decision_model
 
 ## 3. Explicit Non-Claims & Boundaries
 
-- **No independent GPU re-runs of 363 leaderboard models**: All Decision Index 0.4.1, Vision 0.4, and AA Decision Index v2.1 metrics are attributed to their pinned upstream snapshots.
+- **No independent GPU re-runs of 383 leaderboard models**: All Decision Index 0.4.1, Vision 0.4, and AA Decision Index v2.1 metrics are attributed to their pinned upstream snapshots in `data/upstream/`.
 - **No claims on closed-source training recipes**: Internal architectures, base models, and exact loss functions of TypeSafe Jev, OpenAI GPT-6 Luna, Google Gemini Decision 1, and Inception Mercury Decide remain graded `U` where undisclosed.
 - **Version discipline**: Legacy Decision Index 0.3.2 scores (20% public + 50% private same + 30% private new) are never mixed silently with 0.4.1 scores (60% private same + 40% private new).

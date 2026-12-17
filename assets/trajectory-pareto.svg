@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" width="1160" height="490" role="img" aria-label="SOTA Trajectory and Score vs Latency Pareto Frontier" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,PingFang SC,Noto Sans SC,sans-serif">
   <rect width="1160" height="490" rx="16" fill="#0B1120"/>
   <text x="32" y="36" fill="#F8FAFC" font-size="18" font-weight="800">Frontier Trajectory &amp; Score–Latency Pareto · 前沿演进轨迹与精度-延迟帕累托前沿</text>
-  <text x="32" y="56" fill="#94A3B8" font-size="12">Left: 80-day SOTA climb (+14.54 pts from Jev 1.14 to REAX 1.4). Right: Decision Index 0.4.1 Full Score vs Median Latency (ms, log scale), colored by ECE.</text>
+  <text x="32" y="56" fill="#94A3B8" font-size="12">Left: 93-day SOTA climb (+14.54 pts from Jev 1.14 to REAX 1.4). Right: DI 0.4.1 (383-model pool) Full Score vs Median Latency (ms, log scale).</text>
 
   <!-- LEFT CHART: SOTA CLIMB -->
   <rect x="28" y="76" width="528" height="390" rx="13" fill="#111C35" stroke="#1E293B"/>
-  <text x="48" y="102" fill="#E2E8F0" font-size="13" font-weight="800">A. SOTA Climb (Sep 15 → Dec 4, 2026)</text>
+  <text x="48" y="102" fill="#E2E8F0" font-size="13" font-weight="800">A. SOTA Climb (Sep 15 → 2026-12-17)</text>
 <line x1="82" y1="383.6" x2="524" y2="383.6" stroke="#1E293B" stroke-dasharray="3 3"/>
 <text x="72" y="387.6" text-anchor="end" fill="#64748B" font-size="10">60</text>
 <line x1="82" y1="312.6" x2="524" y2="312.6" stroke="#1E293B" stroke-dasharray="3 3"/>
@@ -70,27 +70,28 @@
 <text x="989.9" y="430" text-anchor="middle" fill="#64748B" font-size="9.5">100ms</text>
 <line x1="1071.2" y1="128" x2="1071.2" y2="412" stroke="#1E293B" stroke-dasharray="3 3"/>
 <text x="1071.2" y="430" text-anchor="middle" fill="#64748B" font-size="9.5">200ms</text>
-<path d="M655.8,395.6 L796.2,362.6 L822.9,244.8 L916.9,220.3 L937.1,179.2 L983.0,144.1 L1041.3,140.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 4" stroke-opacity="0.75"/>
+<path d="M655.8,395.6 L796.2,362.6 L790.6,211.5 L937.1,179.2 L974.7,157.5 L983.0,144.1 L1041.3,140.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 4" stroke-opacity="0.75"/>
 <circle cx="1041.3" cy="140.5" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
 <text x="1041.3" y="130.5" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">REAX 1.4</text>
 <circle cx="983.0" cy="144.1" r="5" fill="#FBBF24" stroke="#0B1120" stroke-width="1.6"/>
 <text x="975.0" y="134.1" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">karpo-decision-31B</text>
 <circle cx="1013.6" cy="146.0" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
 <circle cx="1000.9" cy="150.9" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
-<circle cx="1041.2" cy="150.9" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
+<circle cx="1027.6" cy="153.7" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
+<circle cx="974.7" cy="157.5" r="5" fill="#FBBF24" stroke="#0B1120" stroke-width="1.6"/>
+<text x="954.7" y="147.5" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">Meteor-27B</text>
 <circle cx="1071.5" cy="158.4" r="5" fill="#FBBF24" stroke="#0B1120" stroke-width="1.6"/>
-<text x="1063.5" y="171.4" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">d3-ultra</text>
-<circle cx="986.4" cy="170.2" r="5" fill="#FBBF24" stroke="#0B1120" stroke-width="1.6"/>
+<text x="1063.5" y="172.4" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">d3-ultra</text>
 <circle cx="951.8" cy="174.6" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
-<text x="939.8" y="164.6" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">Decider 31B</text>
 <circle cx="937.1" cy="179.2" r="5" fill="#FB7185" stroke="#0B1120" stroke-width="1.6"/>
 <text x="923.1" y="169.2" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">Bobcat 1.3</text>
 <circle cx="1025.1" cy="199.7" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
 <text x="1025.1" y="213.7" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">Kev 27B</text>
+<circle cx="790.6" cy="211.5" r="5" fill="#FB7185" stroke="#0B1120" stroke-width="1.6"/>
+<text x="794.6" y="200.5" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">Nemotron-3.5-8B</text>
 <circle cx="916.9" cy="220.3" r="5" fill="#FBBF24" stroke="#0B1120" stroke-width="1.6"/>
-<text x="916.9" y="210.3" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">d3-flash</text>
 <circle cx="822.9" cy="244.8" r="5.5" fill="#34D399" stroke="#0B1120" stroke-width="1.6"/>
-<text x="822.9" y="234.8" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">H2O Lightning E4B</text>
+<text x="834.9" y="258.8" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">H2O Lightning E4B</text>
 <circle cx="796.2" cy="362.6" r="5" fill="#FB7185" stroke="#0B1120" stroke-width="1.6"/>
 <text x="804.2" y="352.6" text-anchor="middle" fill="#E2E8F0" font-size="8.8" font-weight="600">d3-edge</text>
 <circle cx="655.8" cy="395.6" r="5" fill="#FB7185" stroke="#0B1120" stroke-width="1.6"/>

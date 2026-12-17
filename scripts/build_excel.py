@@ -10,13 +10,13 @@ Features:
   - Consistent scientific-prism palette, frozen panes, auto-filters, wrapped text, clickable URLs
 """
 import json
-import os
+from pathlib import Path
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-ROOT = "/Users/hyfine/code/infra/decision_model/decision-prism"
-DATA_PATH = os.path.join(ROOT, "data", "prism_data.json")
+ROOT = Path(__file__).resolve().parent.parent
+DATA_PATH = ROOT / "data" / "prism_data.json"
 
 # Palette (Editorial Prism)
 NAVY = "0F172A"
@@ -117,7 +117,7 @@ def build_workbook(data, lang="en"):
     text_lb = data["decision_index_text"]
     vis_lb = data["decision_index_vision"]
 
-    # Sheet names
+    # Sheet names (count-agnostic so formulas never go stale across updates)
     S = {
         "readme": "说明_README" if zh else "README",
         "dash": "总览看板_Dashboard" if zh else "Dashboard",
@@ -128,25 +128,35 @@ def build_workbook(data, lang="en"):
         "open": "开源模型详表" if zh else "Open_Models_Deep",
         "inf": "免训练推理技术" if zh else "Inference_Techniques",
         "papers": "前沿论文全表" if zh else "Papers_Full",
-        "eco": "评测与全量生态" if zh else "Ecosystem_313",
+        "eco": "评测与全量生态" if zh else "Ecosystem_Full",
         "time": "发展时间轨迹" if zh else "Timeline",
         "trends": "趋势与可证伪预测" if zh else "Trends_2026_2027",
     }
+
+    snap_date = meta["snapshot_date"]
+    aa_date = meta.get("aa_snapshot_date", snap_date)
+    st = meta["stats"]
+    di_commit = text_lb["commit"][:10]
+    di_date = text_lb["snapshot_utc"][:10]
+    vis_date = vis_lb["snapshot_utc"][:10]
+    aw_src = meta["sources"]["awesome_list"]
+    top_text_name = st.get("top_text_model", "REAX 1.4")
+    top_vis_name = st.get("top_vision_model", "Piccolo 27B VL")
 
     # 1. README
     ws = wb.active
     ws.title = S["readme"]
     style_banner(
         ws,
-        "Decision Prism · 前沿决策模型（System One）技术全景汇总表（截至 2026-12-04）" if zh else "Decision Prism · Frontier Decision Models Landscape Workbook (As of 2026-12-04)",
+        f"Decision Prism · 前沿决策模型（System One）技术全景汇总表（截至 {snap_date}）" if zh else f"Decision Prism · Frontier Decision Models Landscape Workbook (As of {snap_date})",
         "开源仓库：https://github.com/hyfine/decision-prism  |  在线交互页：https://hyfine.github.io/decision-prism/" if zh else "Repo: https://github.com/hyfine/decision-prism  |  Interactive Site: https://hyfine.github.io/decision-prism/",
         2
     )
     readme_rows = [
-        ("快照日期 / Snapshot Date", "2026-12-04 (UTC)"),
-        ("核心定位 / Scope", "系统梳理非自回归/类型化概率决策模型（Choice / Noul / Score / Null）的架构、训练、校准、推理、评测与生态。" if zh else "Evidence-grounded synthesis of non-autoregressive & typed probabilistic decision models (Choice, Noul, Score, Null): architectures, RLCD/CORA training, calibration, runtimes, leaderboards, and 313 ecosystem resources."),
-        ("主榜来源 / Primary Leaderboard", "Jev Decision Index 0.4.1 (commit 979dc721e2, 2026-12-04, 363 Text + Jev 1.14 ref) & Vision Index 0.4 (101 Vision models); Artificial Analysis Decision Index v2.1 (2026-12-02)."),
-        ("生态清单来源 / Ecosystem Index", "AnotiaWang/awesome-decision-models (commit ab006606fa, 2026-12-04, 313 items) + system-one-models.com/new/ + local deep audits of Jeva, Kev, Laya, OpenJev-RLCD, vLLM-SR."),
+        ("快照日期 / Snapshot Date", f"{snap_date} (UTC)"),
+        ("核心定位 / Scope", "系统梳理非自回归/类型化概率决策模型（Choice / Noul / Score / Null）的架构、训练、校准、推理、评测与生态。" if zh else f"Evidence-grounded synthesis of non-autoregressive & typed probabilistic decision models (Choice, Noul, Score, Null): architectures, RLCD/CORA training, calibration, runtimes, leaderboards, and {st['awesome_total']} ecosystem resources."),
+        ("主榜来源 / Primary Leaderboard", f"{text_lb['edition']} (commit {di_commit}, {di_date}, {text_lb['total_models']} Text + Jev ref) & {vis_lb['edition']} ({vis_lb['total_models']} Vision models, {vis_date}); Artificial Analysis Decision Index v2.1 ({aa_date})."),
+        ("生态清单来源 / Ecosystem Index", f"{aw_src} ({st['awesome_total']} items) + system-one-models.com/new/ + local E1 audits of Jeva, Kev, Laya, OpenJev-RLCD, vLLM-SR."),
         ("证据分级 / Evidence Grades", "E1 = 本地代码/配置/CPU实证核查；E2 = 官方论文/模型卡/发布文档；E3 = 独立基准/第三方复现审计；H = 黑盒推断假说；U = 未公开/证据不足。" if zh else "E1 = Local source/config/CPU check; E2 = Official paper/model card/docs; E3 = Independent benchmark/audit; H = Black-box hypothesis; U = Undisclosed."),
         ("工作表导航 / Sheets (12)", " | ".join(S.values())),
         ("版本纪律 / Version Discipline", "Decision Index 0.4.1 Full 分数采用 60% 私有同技能 + 40% 私有新领域（公开集权重为 0%），与旧版 0.3.2（含 20% 公开集）口径不同，不可混比。" if zh else "Decision Index 0.4.1 Full uses 60% private same-skills + 40% private new-domains (0% public weight); do not mix directly with legacy 0.3.2 scores."),
@@ -173,20 +183,20 @@ def build_workbook(data, lang="en"):
     t_trd = f"'{S['trends']}'"
 
     dash_rows = [
-        ("方法家族总数 (F1–F8)" if zh else "Canonical Method Families (F1–F8)", f"=COUNTA({t_tax}!A5:A20)", "个核心家族" if zh else "Orthogonal taxonomy families", "Readout × Learning × Execution"),
-        ("Decision Index 0.4.1 文本模型库总数" if zh else "Decision Index 0.4.1 Text Pool (Upstream)", text_lb["total_models"], "全量评测模型（+Jev 参考）" if zh else "Total evaluated text models (+Jev ref)", "Snapshot 2026-12-04 (commit 979dc721e2)"),
-        ("本表收录文本榜单精选行" if zh else "Text Leaderboard Rows Included Here", f"=COUNTA({t_text}!B5:B200)", "含 Top 80 + 关键开源/轻量模型 + Jev" if zh else "Top 80 + notable small/open models + Jev", f"Sheet: {S['text']}"),
-        ("文本榜最高 Full 分数" if zh else "Top Text Full Score (DI 0.4.1)", f"=MAX({t_text}!D5:D200)", "REAX 1.4 (60% Priv Same + 40% Priv New)" if zh else "REAX 1.4 (100% private Full formula)", "0.60×PrivSame + 0.40×PrivNew"),
-        ("文本榜入选均值 Full 分数" if zh else "Average Text Full Score (Included)", f"=ROUND(AVERAGE({t_text}!D5:D200),2)", "入选模型平均分" if zh else "Mean Full score across included rows", "Public weight = 0% in v0.4.1"),
-        ("文本榜最低 ECE (%)" if zh else "Best (Lowest) Text ECE (%)", f"=MIN({t_text}!G5:G200)", "百分比，越低越校准" if zh else "Lower is better calibrated", "Copernicus-57B 1.43% / REAX 1.86%"),
-        ("视觉榜单模型数 (Vision DI 0.4)" if zh else "Vision Decision Index 0.4 Models", f"=COUNTA({t_vis}!B5:B200)", "全量 101 款视觉决策模型" if zh else "All 101 evaluated vision models", "Snapshot 2026-12-03"),
-        ("视觉榜最高 Full 分数" if zh else "Top Vision Full Score", f"=MAX({t_vis}!D5:D200)", "Piccolo 27B VL (1124)" if zh else "Piccolo 27B VL (1124)", "Vision DI 0.4"),
-        ("商用托管 API 厂商数" if zh else "Hosted Commercial Decision APIs", f"=COUNTA({t_api}!A5:A50)", "覆盖 Jev / OpenAI / Google / MS / Pplx / Liquid 等" if zh else "Jev, OpenAI Luna, Gemini, MS 1.1, Pplx, Liquid, etc.", "All major vendors bill input only ($0 output)"),
-        ("深度剖析开源模型/家族条目" if zh else "Deep-Audited Open Model Families", f"=COUNTA({t_open}!A5:A100)", "结合本地源码 E1 核查与最新开源发布" if zh else "Combining local E1 audits & Nov–Dec 2026 releases", "Includes Jeva, D3, Kev, Laya, OpenJev-RLCD, UniJev"),
-        ("免训练与推理侧优化技术" if zh else "Inference-Only / Training-Free Techniques", f"=COUNTA({t_inf}!A5:A50)", "含 Tree-Attention、P(Yes)、AnyJev L0、SGLang 等" if zh else "Tree-Attention, P(Yes), AnyJev L0, SGLang, SemIf", "Essential fair baselines"),
-        ("精选前沿与奠基论文数" if zh else "Curated Landmark & Frontier Papers", f"=COUNTA({t_pap}!A5:A100)", "1950 Brier 至 2026-12-03 arXiv" if zh else "1950 Brier through 2026-12-03 arXiv", "All verified with primary URLs"),
-        ("生态全量条目数 (Awesome Index)" if zh else "Full Ecosystem Entries (Awesome Index)", f"=COUNTA({t_eco}!B5:B400)", "12 个生态分类（2026-12-04 最新提交）" if zh else "12 ecosystem categories (commit ab006606fa)", "Hosted, Open, Runtimes, SDKs, Apps, Benchmarks"),
-        ("2026→2027 可证伪前沿趋势" if zh else "Falsifiable Frontier Trends (2026→2027)", f"=COUNTA({t_trd}!A5:A30)", "每条均附实证依据与证伪条件" if zh else "Each paired with evidence & explicit falsifier", f"Sheet: {S['trends']}"),
+        ("方法家族总数 (F1–F8)" if zh else "Canonical Method Families (F1–F8)", f"=COUNTA({t_tax}!A5:A50)", "个核心家族" if zh else "Orthogonal taxonomy families", "Readout × Learning × Execution"),
+        (f"{text_lb['edition']} 文本模型库总数" if zh else f"{text_lb['edition']} Text Pool (Upstream)", text_lb["total_models"], "全量评测模型（+Jev 参考）" if zh else "Total evaluated text models (+Jev ref)", f"Snapshot {di_date} (commit {di_commit})"),
+        ("本表收录文本榜单精选行" if zh else "Text Leaderboard Rows Included Here", f"=COUNTA({t_text}!B5:B500)", "含 Top 85 + 关键开源/轻量模型 + Jev" if zh else "Top 85 + notable small/open models + Jev", f"Sheet: {S['text']}"),
+        ("文本榜最高 Full 分数" if zh else "Top Text Full Score (DI 0.4.1)", f"=MAX({t_text}!D5:D500)", f"{top_text_name} (60% Priv Same + 40% Priv New)" if zh else f"{top_text_name} (100% private Full formula)", "0.60×PrivSame + 0.40×PrivNew"),
+        ("文本榜入选均值 Full 分数" if zh else "Average Text Full Score (Included)", f"=ROUND(AVERAGE({t_text}!D5:D500),2)", "入选模型平均分" if zh else "Mean Full score across included rows", "Public weight = 0% in v0.4.1"),
+        ("文本榜最低 ECE (%)" if zh else "Best (Lowest) Text ECE (%)", f"=MIN({t_text}!G5:G500)", "百分比，越低越校准" if zh else "Lower is better calibrated", "Copernicus-57B 1.43% / Kestrel 1.77%"),
+        (f"视觉榜单模型数 ({vis_lb['edition']})" if zh else f"{vis_lb['edition']} Models", f"=COUNTA({t_vis}!B5:B500)", f"全量 {vis_lb['total_models']} 款视觉决策模型" if zh else f"All {vis_lb['total_models']} evaluated vision models", f"Snapshot {vis_date}"),
+        ("视觉榜最高 Full 分数" if zh else "Top Vision Full Score", f"=MAX({t_vis}!D5:D500)", top_vis_name, vis_lb["edition"]),
+        ("商用托管 API 厂商/产品数" if zh else "Hosted Commercial Decision APIs", f"=COUNTA({t_api}!A5:A100)", "覆盖 Gemini 2 / Jev / OpenAI / MS / Pplx / Liquid / Clef 2 等" if zh else "Gemini 2, Jev, OpenAI Luna, MS 1.1, Pplx, Liquid, Clef 2, etc.", "All major vendors bill input only ($0 output)"),
+        ("深度剖析开源模型/家族条目" if zh else "Deep-Audited Open Model Families", f"=COUNTA({t_open}!A5:A200)", "结合本地源码 E1 核查与最新开源发布" if zh else "Combining local E1 audits & Nov–Dec 2026 releases", "Includes Nemotron-3.5-8B, Clef 2, Jeva, D3, Kev, Laya, GS1"),
+        ("免训练与推理侧优化技术" if zh else "Inference-Only / Training-Free Techniques", f"=COUNTA({t_inf}!A5:A100)", "含 JevPTS、Decision Sink、Tree-Attention、P(Yes) 等" if zh else "JevPTS, Decision Sink, Tree-Attention, P(Yes), SGLang, SemIf", "Essential fair baselines"),
+        ("精选前沿与奠基论文数" if zh else "Curated Landmark & Frontier Papers", f"=COUNTA({t_pap}!A5:A250)", f"1950 Brier 至 {data['papers'][-1]['date']} arXiv" if zh else f"1950 Brier through {data['papers'][-1]['date']} arXiv", "All verified with primary URLs"),
+        ("生态全量条目数 (Awesome Index)" if zh else "Full Ecosystem Entries (Awesome Index)", f"=COUNTA({t_eco}!B5:B1000)", f"12 个生态分类（{snap_date} 同步）" if zh else f"12 ecosystem categories (synced {snap_date})", "Hosted, Open, Runtimes, SDKs, Apps, Benchmarks"),
+        ("2026→2027 可证伪前沿趋势" if zh else "Falsifiable Frontier Trends (2026→2027)", f"=COUNTA({t_trd}!A5:A50)", "每条均附实证依据与证伪条件" if zh else "Each paired with evidence & explicit falsifier", f"Sheet: {S['trends']}"),
     ]
     write_table(
         ws_d, 4,
@@ -199,7 +209,7 @@ def build_workbook(data, lang="en"):
     # Also add AA Decision Index v2.1 sub-table on Dashboard below row 21
     aa_start = 5 + len(dash_rows) + 2
     ws_d.merge_cells(start_row=aa_start, start_column=1, end_row=aa_start, end_column=4)
-    c_aa = ws_d.cell(row=aa_start, column=1, value="Artificial Analysis Decision Index v2.1 亮点对照（2026-12-02）" if zh else "Artificial Analysis Decision Index v2.1 Highlights (2026-12-02)")
+    c_aa = ws_d.cell(row=aa_start, column=1, value=f"Artificial Analysis Decision Index v2.1 亮点对照（{aa_date}）" if zh else f"Artificial Analysis Decision Index v2.1 Highlights ({aa_date})")
     c_aa.font = FONT_HDR
     c_aa.fill = FILL_TITLE
     ws_d.row_dimensions[aa_start].height = 24
@@ -243,8 +253,8 @@ def build_workbook(data, lang="en"):
     ws_txt = wb.create_sheet(S["text"])
     style_banner(
         ws_txt,
-        f"Jev Decision Index 0.4.1 文本主榜（2026-12-04 快照，全池 {text_lb['total_models']} 模型）" if zh else f"Jev Decision Index 0.4.1 Text Leaderboard (2026-12-04 Snapshot, {text_lb['total_models']}-Model Pool)",
-        f"Full 公式：{text_lb['formula']} | 延迟硬件：{text_lb['hardware']} | Commit: {text_lb['commit'][:10]}" if zh else f"Full Formula: {text_lb['formula']} | Hardware: {text_lb['hardware']} | Commit: {text_lb['commit'][:10]}",
+        f"Jev {text_lb['edition']} 文本主榜（{di_date} 快照，全池 {text_lb['total_models']} 模型）" if zh else f"Jev {text_lb['edition']} Text Leaderboard ({di_date} Snapshot, {text_lb['total_models']}-Model Pool)",
+        f"Full 公式：{text_lb['formula']} | 延迟硬件：{text_lb['hardware']} | Commit: {di_commit}" if zh else f"Full Formula: {text_lb['formula']} | Hardware: {text_lb['hardware']} | Commit: {di_commit}",
         13
     )
     txt_rows = []
@@ -273,7 +283,7 @@ def build_workbook(data, lang="en"):
     ws_vis = wb.create_sheet(S["vision"])
     style_banner(
         ws_vis,
-        f"Vision Decision Index 0.4 视觉全榜（2026-12-03 快照，全量 {vis_lb['total_models']} 模型）" if zh else f"Vision Decision Index 0.4 Full Leaderboard (2026-12-03 Snapshot, All {vis_lb['total_models']} Models)",
+        f"{vis_lb['edition']} 视觉全榜（{vis_date} 快照，全量 {vis_lb['total_models']} 模型）" if zh else f"{vis_lb['edition']} Full Leaderboard ({vis_date} Snapshot, All {vis_lb['total_models']} Models)",
         "覆盖 CV-Bench, BLINK, RealWorldQA, CharXiv, InfographicVQA, Mind2Web, Winoground, KIE, Moderation 等多模态任务" if zh else "Covers CV-Bench, BLINK, RealWorldQA, CharXiv, InfographicVQA, Mind2Web, Winoground, KIE, Moderation & MMMU-Pro vision",
         11
     )
@@ -293,7 +303,7 @@ def build_workbook(data, lang="en"):
     ws_api = wb.create_sheet(S["apis"])
     style_banner(
         ws_api,
-        "商用托管决策模型 API 全景对照（14 家核心厂商，2026-12 核验）" if zh else "Hosted Commercial Decision Model APIs Matrix (14 Vendors, Verified Dec 2026)",
+        f"商用托管决策模型 API 全景对照（{st['hosted_apis']} 项核心厂商/产品，截至 {snap_date} 核验）" if zh else f"Hosted Commercial Decision Model APIs Matrix ({st['hosted_apis']} Offerings, Verified {snap_date})",
         "主流厂商全面转向“仅按输入 Token 计费、输出免费”，但原语命名（noul vs predicate）与置信度语义存在细微差异" if zh else "All major hyperscalers converged on input-only billing ($0 output), while primitive names (noul vs predicate) and confidence semantics vary",
         12
     )
@@ -335,7 +345,7 @@ def build_workbook(data, lang="en"):
     ws_inf = wb.create_sheet(S["inf"])
     style_banner(
         ws_inf,
-        "免训练与推理侧决策技术汇总（12 项公平基线与去偏方法）" if zh else "Training-Free & Inference-Time Decision Techniques (12 Fair Baselines & Debiasing Methods)",
+        f"免训练与推理侧决策技术汇总（{len(data['inference_techniques'])} 项公平基线、预填充扩展与拒答方法）" if zh else f"Training-Free & Inference-Time Decision Techniques ({len(data['inference_techniques'])} Baselines, Prefill Scaling & Abstention Methods)",
         "评估任何微调决策模型时，必须与同底座免训练选项读出做受控对比" if zh else "Any fine-tuned decision model must be benchmarked against same-backbone training-free option readouts",
         5
     )
@@ -349,10 +359,11 @@ def build_workbook(data, lang="en"):
 
     # 9. Papers Full
     ws_p = wb.create_sheet(S["papers"])
+    latest_paper_date = data["papers"][-1]["date"]
     style_banner(
         ws_p,
-        "决策模型奠基与前沿论文全表（36 篇，1950 – 2026-12-03）" if zh else "Foundational & Frontier Decision Model Papers (36 Papers, 1950 – 2026-12-03)",
-        "覆盖理论奠基、RLCD/CORA/RLCDR/DM-PRM 训练、Jeva/Tree-Attn 架构、安全对抗与最新机理审计" if zh else "Covers foundations, RLCD/CORA/RLCDR/DM-PRM training, Jeva/Tree-Attn architectures, adversarial security & mechanistic audits",
+        f"决策模型奠基与前沿论文全表（{len(data['papers'])} 篇，1950 – {latest_paper_date}）" if zh else f"Foundational & Frontier Decision Model Papers ({len(data['papers'])} Papers, 1950 – {latest_paper_date})",
+        "覆盖理论奠基、RLCD/CORA/RLCDR/DM-PRM 训练、Jeva/Tree-Attn 架构、JevPTS 预填充扩展、安全对抗与机理审计" if zh else "Covers foundations, RLCD/CORA/RLCDR/DM-PRM training, Jeva/Tree-Attn architectures, JevPTS prefill scaling, security & mechanistic audits",
         7
     )
     p_rows = [[
@@ -366,12 +377,12 @@ def build_workbook(data, lang="en"):
         p_rows, [8, 13, 20, 40, 26, 56, 44], url_cols=[7]
     )
 
-    # 10. Full Ecosystem (all 313 items from awesome-decision-models 2026-12-04)
+    # 10. Full Ecosystem (all items from awesome-decision-models)
     ws_e = wb.create_sheet(S["eco"])
     style_banner(
         ws_e,
-        f"决策模型开源生态全量索引（{meta['stats']['awesome_total']} 项 · awesome-decision-models 2026-12-04 锁定版）" if zh else f"Full Decision Model Ecosystem Directory ({meta['stats']['awesome_total']} Items · awesome-decision-models 2026-12-04 Snapshot)",
-        "涵盖 Hosted APIs, Open Models, Inference Techniques, Runtimes, SDKs, Applications, Demos, Agent Tools, Benchmarks, Papers & Articles (commit ab006606fa)" if zh else "Complete index across Hosted APIs, Open Models, Runtimes, SDKs, Applications, Demos, Agent Tools, Benchmarks, Papers & Articles (commit ab006606fa)",
+        f"决策模型开源生态全量索引（{st['awesome_total']} 项 · awesome-decision-models {snap_date} 同步版）" if zh else f"Full Decision Model Ecosystem Directory ({st['awesome_total']} Items · awesome-decision-models {snap_date} Snapshot)",
+        f"涵盖 Hosted APIs, Open Models, Inference Techniques, Runtimes, SDKs, Applications, Demos, Agent Tools, Benchmarks, Papers & Articles ({aw_src})" if zh else f"Complete index across Hosted APIs, Open Models, Runtimes, SDKs, Applications, Demos, Agent Tools, Benchmarks, Papers & Articles ({aw_src})",
         5
     )
     eco_rows = []
@@ -392,7 +403,7 @@ def build_workbook(data, lang="en"):
     ws_tl = wb.create_sheet(S["time"])
     style_banner(
         ws_tl,
-        "前沿决策模型发展时间轨迹（1950 – 2026-12-04）" if zh else "Evolution Timeline of Frontier Decision Models (1950 – 2026-12-04)",
+        f"前沿决策模型发展时间轨迹（1950 – {snap_date}）" if zh else f"Evolution Timeline of Frontier Decision Models (1950 – {snap_date})",
         "从 Brier 评分与 REINFORCE 理论源头到 2026 年 9–12 月爆发式演进" if zh else "From Brier Score & REINFORCE foundations through the explosive Sep–Dec 2026 wave",
         6
     )
@@ -412,7 +423,7 @@ def build_workbook(data, lang="en"):
     style_banner(
         ws_tr,
         "2026→2027 十二条核心前沿趋势与可证伪预测" if zh else "12 Evidence-Grounded Frontier Trends & Falsifiable Calls (2026 → 2027)",
-        "每条趋势均锚定 2026-12 实证证据，并明确给出可证伪的检验条件" if zh else "Every trend is anchored to Dec 2026 empirical evidence with an explicit falsification condition",
+        f"每条趋势均锚定截至 {snap_date} 的实证证据，并明确给出可证伪的检验条件" if zh else f"Every trend is anchored to empirical evidence through {snap_date} with an explicit falsification condition",
         4
     )
     tr_rows = [[
@@ -422,15 +433,15 @@ def build_workbook(data, lang="en"):
     ] for t in data["trends"]]
     write_table(
         ws_tr, 4,
-        ["编号", "前沿趋势判断", "截至 2026-12 实证依据", "可证伪检验条件（什么实验能推翻它）"] if zh else
-        ["ID", "Frontier Trend Thesis", "Empirical Evidence (As of Dec 2026)", "Falsification Condition"],
+        ["编号", "前沿趋势判断", f"截至 {snap_date} 实证依据", "可证伪检验条件（什么实验能推翻它）"] if zh else
+        ["ID", "Frontier Trend Thesis", f"Empirical Evidence (As of {snap_date})", "Falsification Condition"],
         tr_rows, [8, 38, 52, 48]
     )
 
     out_name = "Decision_Prism_Landscape_ZH.xlsx" if zh else "Decision_Prism_Landscape_EN.xlsx"
-    out_path = os.path.join(ROOT, "data", out_name)
+    out_path = ROOT / "data" / out_name
     wb.save(out_path)
-    print(f"Saved {out_path} ({os.path.getsize(out_path):,} bytes, {len(wb.sheetnames)} sheets)")
+    print(f"Saved {out_path} ({out_path.stat().st_size:,} bytes, {len(wb.sheetnames)} sheets)")
 
 def main():
     with open(DATA_PATH, encoding="utf-8") as f:

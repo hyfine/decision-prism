@@ -8,12 +8,13 @@ const I18N = {
     nav_maps: "Maps & Tree",
     nav_lb: "Leaderboards",
     nav_papers: "Papers & Trends",
-    hero_kicker: "FRONTIER DECISION MODELS OBSERVATORY · SNAPSHOT 2026-12-04",
+    hero_kicker: "FRONTIER DECISION MODELS OBSERVATORY · SNAPSHOT {snapshot_date}",
     hero_title: "One state in.<br><em>Calibrated probabilities</em> out.<br>Zero generated text.",
     hero_lead: "A decision model (System One model) refracts a context—text, JSON, image, audio, or video—through a single forward pass into typed probability distributions (<strong>Choice</strong>, <strong>Noul</strong>, <strong>Score</strong>, <strong>Null</strong>). No autoregressive decoding, no broken JSON, and input-only billing.",
     cta_lab: "Try the Live Prism Lab ↓",
-    cta_lb: "Explore 363-Model Index",
+    cta_lb: "Explore {di_text}-Model Index",
     cta_excel: "Download Excel Workbook (EN .xlsx)",
+    export_csv: "Export CSV ↓",
     fig01_cap: "Single-Pass Refraction: State + Typed Schema → Calibrated Simplex",
     lab_title: "Live Decision Prism Lab: Readout, Temperature & Selective Risk",
     lab_desc: "See why probabilities matter more than argmax labels. Adjust Temperature <code>T</code> and Confidence Gate <code>τ</code> or toggle Open-Set <code>allow_null</code> (Jeva-style coverage) to watch routing decisions, entropy, and Brier score react in real time.",
@@ -37,25 +38,26 @@ const I18N = {
     math3_h: "CORA, RLCDR & DM-PRM: Beyond Naïve RL",
     math3_p: "UniJev (2610.25784) proved 4 of 5 RLCD variants worsen visual ECE, proposing RL-free CORA bin alignment instead. Meanwhile RLCDR and DM-PRM flipped the arrow: calibrated one-pass decision judges now serve as reference-free RL rewards and process reward models (+20 pts on ALFWorld).",
     maps_title: "Family Tree, Five-Track Swimlanes & Trajectory Atlas",
-    maps_desc: "Switch between the orthogonal F1–F8 Family Tree, the 5-Lane Parallel Evolution Swimlanes, and the 80-Day SOTA Trajectory + Score-Latency Pareto Frontier.",
+    maps_desc: "Switch between the orthogonal F1–F8 Family Tree, the 5-Lane Parallel Evolution Swimlanes, and the {days}-Day SOTA Trajectory + Score-Latency Pareto Frontier.",
     tab_tree: "01 · Family Tree (F1–F8)",
     tab_swim: "02 · Evolution Swimlanes",
     tab_traj: "03 · Timeline & Pareto Frontier",
     fig04_cap: "Orthogonal Method Family Tree (Readout × Learning × Execution)",
-    fig05_cap: "Five Parallel Evolution Swimlanes (1950 → 2026-12-04)",
-    fig06_cap: "80-Day SOTA Climb (+14.54 pts) & Score vs. Median Latency Pareto Frontier",
+    fig05_cap: "Five Parallel Evolution Swimlanes (1950 → {snapshot_date})",
+    fig06_cap: "{days}-Day SOTA Climb (+{delta} pts) & Score vs. Median Latency Pareto Frontier",
+    lb_kicker: "05 · VERIFIED BENCHMARKS & API MATRIX ({snapshot_date})",
     lb_title: "Decision Index 0.4.1, Vision 0.4, AA v2.1 & Hosted APIs",
-    lb_desc: "Decision Index 0.4.1 upgraded to a 100% private Full score (60% private same-skills + 40% private new-domains) across 363 text models and 101 vision models. Filter, search, and always inspect ECE & p95 latency alongside headline scores.",
-    lb_tab_text: "Text Index 0.4.1 (363 Pool)",
-    lb_tab_vision: "Vision Index 0.4 (101 Models)",
-    lb_tab_apis: "Hosted APIs & Pricing (14)",
-    lb_tab_open: "Deep Open Models (30)",
-    aa_title: "Cross-Check · Artificial Analysis Decision Index v2.1 (2026-12-02)",
-    papers_title: "Curated Papers (36), Ecosystem (313) & 12 Falsifiable Trends",
-    papers_desc: "Every paper, repository, and trend carries a verified primary URL and evidence boundary. Special focus on the Nov–Dec 2026 mechanistic, security, and calibration audits.",
-    sub_trends: "12 Falsifiable Trends",
-    sub_papers: "36 Landmark & Frontier Papers",
-    sub_eco: "313-Item Ecosystem Directory",
+    lb_desc: "Decision Index 0.4.1 uses a 100% private Full score (60% private same-skills + 40% private new-domains) across {di_text} text models and {di_vision} vision models. Click any numeric column header to sort, export CSV, and always inspect ECE & p95 latency.",
+    lb_tab_text: "Text Index 0.4.1 ({di_text} Pool)",
+    lb_tab_vision: "Vision Index 0.4 ({di_vision} Models)",
+    lb_tab_apis: "Hosted APIs & Pricing ({hosted_apis})",
+    lb_tab_open: "Deep Open Models ({open_models})",
+    aa_title: "Cross-Check · Artificial Analysis Decision Index v2.1 ({aa_date})",
+    papers_title: "Curated Papers ({papers}), Ecosystem ({awesome}) & {trends} Falsifiable Trends",
+    papers_desc: "Every paper, repository, and trend carries a verified primary URL and evidence boundary. Special focus on the Nov–Dec 2026 mechanistic, security, prefill-scaling, and calibration audits.",
+    sub_trends: "{trends} Falsifiable Trends",
+    sub_papers: "{papers} Landmark & Frontier Papers",
+    sub_eco: "{awesome}-Item Ecosystem Directory",
     sub_real: "Evidence Discipline & Myth-Busting",
     myth1_h: "“0% Hallucination / Type-Safe Means Error-Free”",
     myth1_p: "False. Finite output schemas prevent out-of-schema strings, NOT wrong semantic choices or overconfident mistakes. Type-Safe Is Not Error-Free (2609.26758) showed yes/no naming flips up to 70.4 pp at 0% schema error.",
@@ -71,7 +73,7 @@ const I18N = {
     ev_e3: "Independent benchmarks (Decision Index 0.4.1, AA DI v2.1, third-party audits)",
     ev_h: "Black-box probing hypothesis (never upgraded to confirmed internal architecture)",
     ev_u: "Undisclosed or unverifiable — explicitly left blank rather than guessed",
-    footer_sub: "Bilingual open-source research atlas · Snapshot 2026-12-04 · MIT / CC-BY-4.0"
+    footer_sub: "Bilingual open-source research atlas · Snapshot {snapshot_date} · MIT / CC-BY-4.0"
   },
   zh: {
     brand_sub: "前沿决策模型全景观测站 · 2026.12",
@@ -81,12 +83,13 @@ const I18N = {
     nav_maps: "家族树与轨迹",
     nav_lb: "榜单与定价",
     nav_papers: "论文与趋势",
-    hero_kicker: "前沿决策模型（SYSTEM ONE）全景观测站 · 快照 2026-12-04",
+    hero_kicker: "前沿决策模型（SYSTEM ONE）全景观测站 · 快照 {snapshot_date}",
     hero_title: "一次状态输入，<br>折射出<em>校准概率分布</em>，<br>零 Token 文本生成。",
     hero_lead: "决策模型（System One Model）将文本、JSON、图像、音频或视频状态经由单次前向计算，直接输出类型化概率分布（<strong>Choice</strong>、<strong>Noul</strong>、<strong>Score</strong>、<strong>Null</strong>）——告别逐 Token 解码与 JSON 格式损坏，主流商用 API 全面仅按输入计费。",
     cta_lab: "体验棱镜交互实验台 ↓",
-    cta_lb: "浏览 363 模型主榜",
+    cta_lb: "浏览 {di_text} 模型主榜",
     cta_excel: "下载中文全量汇总表 (.xlsx)",
+    export_csv: "导出 CSV ↓",
     fig01_cap: "单次前向折射：状态 + 类型化 Schema → 校准概率单纯形",
     lab_title: "动态决策棱镜实验台：读出分布、温度校准与风险门控",
     lab_desc: "直观理解为什么“完整概率分布”远比单一 argmax 标签更有价值。拖动温度系数 <code>T</code>、置信门控阈值 <code>τ</code>，或开启 Jeva 式开集 <code>allow_null</code> 覆盖门，实时观察路由动作、信息熵与 Brier 分数变化。",
@@ -110,25 +113,26 @@ const I18N = {
     math3_h: "CORA、RLCDR 与 DM-PRM：超越朴素 RL",
     math3_p: "UniJev（2610.25784）实证 5 种 RLCD 变体中有 4 种恶化视觉 ECE，提出免 RL 的 CORA 分箱校准；RLCDR 与 DM-PRM 则反转范式，用单次前向校准决策判官充当无参考 RL 奖励与 PRM，在 ALFWorld 上将 GRPO 拉升 20+ 分。",
     maps_title: "方法家族树、五泳道并行演进图与 SOTA 帕累托轨迹",
-    maps_desc: "在 F1–F8 正交方法家族树、1950–2026.12 五泳道演进图、80 天 SOTA 攀升曲线与精度-延迟帕累托散点图间自由切换。",
+    maps_desc: "在 F1–F8 正交方法家族树、1950–{snapshot_date} 五泳道演进图、{days} 天 SOTA 攀升曲线与精度-延迟帕累托散点图间自由切换。",
     tab_tree: "01 · 方法家族树 (F1–F8)",
     tab_swim: "02 · 五泳道并行演进",
     tab_traj: "03 · 时间轨迹与帕累托前沿",
     fig04_cap: "前沿决策模型正交方法家族树（读出 × 学习 × 执行）",
-    fig05_cap: "五大并行泳道演进全景图（1950 → 2026-12-04）",
-    fig06_cap: "80 天 SOTA 跃升曲线（+14.54 分）与精度-中位延迟帕累托前沿",
+    fig05_cap: "五大并行泳道演进全景图（1950 → {snapshot_date}）",
+    fig06_cap: "{days} 天 SOTA 跃升曲线（+{delta} 分）与精度-中位延迟帕累托前沿",
+    lb_kicker: "05 · 核验评测基准与商用 API 矩阵（{snapshot_date}）",
     lb_title: "Decision Index 0.4.1 文本/视觉榜、AA v2.1 与商用 API 全景",
-    lb_desc: "Decision Index 0.4.1 已升级为 100% 私有测试集计分（60% 私有同技能 + 40% 私有新领域），覆盖 363 款文本模型与 101 款视觉模型。选型时务必同步审视 ECE 校准误差与 p95 尾延迟。",
-    lb_tab_text: "文本主榜 0.4.1 (363 池)",
-    lb_tab_vision: "视觉主榜 0.4 (101 模型)",
-    lb_tab_apis: "商用 API 与定价 (14)",
-    lb_tab_open: "开源模型深度剖析 (30)",
-    aa_title: "交叉验证 · Artificial Analysis Decision Index v2.1（2026-12-02）",
-    papers_title: "精选论文 (36)、生态全表 (313) 与 12 条可证伪前沿趋势",
-    papers_desc: "所有论文、开源仓库与趋势判断均附原始主源链接与证据边界，重点收录 2026 年 11–12 月关于常量偏移、提示注入、克隆脆弱性与校准崩塌的深度审计。",
-    sub_trends: "12 条可证伪前沿趋势",
-    sub_papers: "36 篇奠基与前沿论文",
-    sub_eco: "313 项全量生态目录",
+    lb_desc: "Decision Index 0.4.1 采用 100% 私有测试集计分（60% 私有同技能 + 40% 私有新领域），覆盖 {di_text} 款文本模型与 {di_vision} 款视觉模型。点击数值表头可自由排序或一键导出 CSV。",
+    lb_tab_text: "文本主榜 0.4.1 ({di_text} 池)",
+    lb_tab_vision: "视觉主榜 0.4 ({di_vision} 模型)",
+    lb_tab_apis: "商用 API 与定价 ({hosted_apis})",
+    lb_tab_open: "开源模型深度剖析 ({open_models})",
+    aa_title: "交叉验证 · Artificial Analysis Decision Index v2.1（{aa_date}）",
+    papers_title: "精选论文 ({papers})、生态全表 ({awesome}) 与 {trends} 条可证伪前沿趋势",
+    papers_desc: "所有论文、开源仓库与趋势判断均附原始主源链接与证据边界，重点收录 2026 年 11–12 月关于常量偏移、提示注入、预填充扩展、Decision Sink 与共享底座攻击的深度审计。",
+    sub_trends: "{trends} 条可证伪前沿趋势",
+    sub_papers: "{papers} 篇奠基与前沿论文",
+    sub_eco: "{awesome} 项全量生态目录",
     sub_real: "证据纪律与常见误区纠偏",
     myth1_h: "误区一：“0% 格式幻觉 = 零决策错误”",
     myth1_p: "错误。有限候选 Schema 仅禁止输出非法字符串，绝不阻止选错答案或高置信错答。《Type-Safe Is Not Error-Free》（2609.26758）表明仅改选项命名为 yes/no 即可引发最高 70.4 个百分点的翻转。",
@@ -144,7 +148,7 @@ const I18N = {
     ev_e3: "独立第三方评测基准（Decision Index 0.4.1、AA DI v2.1 与独立审计论文）",
     ev_h: "黑盒探测假说（绝不冒充已证实的闭源内部架构）",
     ev_u: "未公开或无法核实——明确标注留空，绝不凭空猜测",
-    footer_sub: "双语开源前沿技术观测站 · 2026-12-04 快照 · MIT / CC-BY-4.0"
+    footer_sub: "双语开源前沿技术观测站 · {snapshot_date} 快照 · MIT / CC-BY-4.0"
   }
 };
 
@@ -213,6 +217,21 @@ const LAB_SCENARIOS = [
     coverageRaw: 0.99,
     insight_en: "Ordered probabilities let downstream incident managers distinguish a crisp Sev-3 (p_3=0.83, ŝ=2.81) from a split uncertain alert (p_2=0.5, p_3=0.5, ŝ=2.50).",
     insight_zh: "有序分布让值班系统能清晰区分高度确定的核心宕机与模棱两可的边界告警，支持按期望与方差联合路由。"
+  },
+  {
+    id: "decision_sink",
+    tab_en: "Insufficient Evidence (Decision Sink)",
+    tab_zh: "证据不足（Decision Sink 吸收项）",
+    state: 'State: "Customer submitted invoice #9021. Attachment failed to load (0 bytes)."\nQuestion (Choice): Approve or reject reimbursement?\nOptions: [approve_payout, reject_fraud] (+ Decision Sink)',
+    meta_en: "arXiv:2612.16699: Without enough evidence, closed-set models are confidently wrong 33–39% of the time; one Decision Sink option cuts this to 2–4%.",
+    meta_zh: "arXiv:2612.16699：上下文证据不足时闭集模型高置信错答率达 33–39%，加入单个证据无关的 Decision Sink 选项可降至 2–4%。",
+    options: [
+      { label: "approve_payout", logit: 1.55, color: "#059669", truth: 0 },
+      { label: "reject_fraud", logit: 0.25, color: "#E11D48", truth: 0 }
+    ],
+    coverageRaw: 0.12,
+    insight_en: "With the Null/Decision Sink OFF, closed softmax puts ~79% confidence onto 'approve_payout' despite a 0-byte attachment! Toggle Open-Set Null/Sink ON to absorb 88% mass into abstention.",
+    insight_zh: "关闭 Sink/Null 时，尽管附件为 0 字节，闭集 softmax 仍以 ~79% 置信度放行赔付！开启右侧开关后 88% 概率被安全吸收为拒答。"
   }
 ];
 
@@ -222,9 +241,48 @@ let THEME = localStorage.getItem("dp_theme") || "light";
 let ACTIVE_SCENARIO = 0;
 let ACTIVE_ARCH = 0;
 let ACTIVE_LB = "text";
+let LB_SORT = { col: "rank", dir: "asc" };
+let ECO_SHOW_ALL = false;
+let LAST_LB_EXPORT = { filename: "decision-prism-leaderboard.csv", headers: [], rows: [] };
+let LAST_PAPERS_EXPORT = [];
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function formatI18n(template) {
+  if (!DATA || !template) return template || "";
+  const m = DATA.meta;
+  const st = m.stats;
+  const vars = {
+    snapshot_date: m.snapshot_date,
+    aa_date: m.aa_snapshot_date || m.snapshot_date,
+    days: m.days_elapsed ?? 93,
+    delta: (m.sota_delta_pts ?? 14.54).toFixed(2),
+    di_text: st.di_text_models,
+    di_vision: st.di_vision_models,
+    hosted_apis: st.hosted_apis,
+    open_models: st.deep_open_models,
+    papers: st.papers_curated,
+    awesome: st.awesome_total,
+    trends: st.trends_count ?? DATA.trends.length
+  };
+  return template.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+}
+
+function downloadCsv(filename, headers, rows) {
+  const cell = v => {
+    const s = String(v ?? "").replace(/"/g, '""');
+    return /[",\n\r]/.test(s) ? `"${s}"` : s;
+  };
+  const csv = [headers.map(cell).join(","), ...rows.map(r => r.map(cell).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
 }
 
 function applyTheme() {
@@ -237,7 +295,7 @@ function applyLanguage() {
   const dict = I18N[LANG];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.innerHTML = dict[key];
+    if (dict[key]) el.innerHTML = formatI18n(dict[key]);
   });
   document.getElementById("langToggle").textContent = LANG === "zh" ? "EN" : "中文";
   document.getElementById("heroPrismImg").src = `assets/hero-prism.${LANG}.svg`;
@@ -253,6 +311,7 @@ function applyLanguage() {
     renderLeaderboard();
     renderAA();
     renderTrends();
+    populatePaperCats();
     renderPapers();
     renderEcosystem();
   }
@@ -262,9 +321,9 @@ function renderHeroKpis() {
   const st = DATA.meta.stats;
   const zh = LANG === "zh";
   const items = [
-    { val: `${st.di_text_models + st.di_vision_models}`, lbl: zh ? "DI 0.4.1 模型 (363文+101视)" : "DI 0.4.1 (363 Text + 101 Vis)" },
-    { val: `${st.top_text_score}`, lbl: zh ? "文本榜首 (REAX 1.4)" : "Top Text (REAX 1.4)" },
-    { val: `$0.02/M`, lbl: zh ? `${st.hosted_apis} 商用API · 输出免费` : `${st.hosted_apis} Hosted APIs · $0 out` },
+    { val: `${st.di_text_models + st.di_vision_models}`, lbl: zh ? `DI 0.4.1 (${st.di_text_models}文+${st.di_vision_models}视)` : `DI 0.4.1 (${st.di_text_models} Text + ${st.di_vision_models} Vis)` },
+    { val: `${st.top_text_score} / ${st.top_aa_score}`, lbl: zh ? `DI 榜首 / AA #1 (${st.top_aa_model})` : `DI #1 / AA #1 (${st.top_aa_model})` },
+    { val: `$0.01/M`, lbl: zh ? `${st.hosted_apis} 商用API · 输出全免` : `${st.hosted_apis} Hosted APIs · $0 out` },
     { val: `${st.awesome_total} / ${st.papers_curated}`, lbl: zh ? "生态全表 / 精选论文" : "Ecosystem / Curated Papers" }
   ];
   document.getElementById("heroKpis").innerHTML = items.map(k => `
@@ -283,7 +342,8 @@ function renderLab() {
   tabsEl.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => {
       ACTIVE_SCENARIO = Number(btn.dataset.sc);
-      if (LAB_SCENARIOS[ACTIVE_SCENARIO].id === "open_set") {
+      const scId = LAB_SCENARIOS[ACTIVE_SCENARIO].id;
+      if (scId === "open_set" || scId === "decision_sink") {
         document.getElementById("nullToggle").checked = true;
       }
       renderLab();
@@ -430,31 +490,51 @@ function renderTimeline() {
 function populateLbFilter() {
   const sel = document.getElementById("lbFilter");
   const zh = LANG === "zh";
+  const st = DATA.meta.stats;
   let opts = [];
   if (ACTIVE_LB === "text") {
     opts = [
-      ["all", zh ? "全部入榜模型" : "All Included Models"],
+      ["all", zh ? `全部入选模型 (全池 ${st.di_text_models})` : `All Included Models (${st.di_text_models} Pool)`],
       ["gemma", "Gemma-4 Backbone"],
-      ["qwen", "Qwen3.5 / 3.8 Backbone"],
+      ["qwen", "Qwen3.5 / 3.8 / 4 Backbone"],
       ["fast", zh ? "超快响应 (≤ 100 ms)" : "Fast (≤ 100 ms median)"],
       ["calibrated", zh ? "高校准 (ECE ≤ 3%)" : "Well-Calibrated (ECE ≤ 3%)"]
     ];
   } else if (ACTIVE_LB === "vision") {
     opts = [
-      ["all", zh ? "全部 101 款视觉模型" : "All 101 Vision Models"],
+      ["all", zh ? `全部 ${st.di_vision_models} 款视觉模型` : `All ${st.di_vision_models} Vision Models`],
       ["top25", "Top 25 Vision"],
       ["calibrated", zh ? "高校准 (ECE ≤ 5%)" : "ECE ≤ 5%"]
     ];
   } else if (ACTIVE_LB === "apis") {
     opts = [
-      ["all", zh ? "全部 14 家商用 API" : "All 14 Hosted APIs"],
+      ["all", zh ? `全部 ${st.hosted_apis} 项商用 API` : `All ${st.hosted_apis} Hosted APIs`],
       ["vision", zh ? "支持图像/视频/音频" : "Multimodal (Image/Video/Audio)"],
       ["open", zh ? "提供开源权重" : "Also Ships Open Weights"]
     ];
   } else {
-    opts = [["all", zh ? "全部 30 个深度开源条目" : "All 30 Deep Open Models"], ...DATA.families.map(f => [f.id, f.id + " · " + (zh ? f.code_zh : f.code).split("·")[1]])];
+    opts = [["all", zh ? `全部 ${st.deep_open_models} 个深度开源条目` : `All ${st.deep_open_models} Deep Open Models`], ...DATA.families.map(f => [f.id, f.id + " · " + (zh ? f.code_zh : f.code).split("·")[1]])];
   }
   sel.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+}
+
+function sortRows(rows, col, dir) {
+  return [...rows].sort((a, b) => {
+    if (a.is_reference && !b.is_reference) return 1;
+    if (!a.is_reference && b.is_reference) return -1;
+    const va = a[col];
+    const vb = b[col];
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    return dir === "asc" ? va - vb : vb - va;
+  });
+}
+
+function sortTh(col, label) {
+  const active = LB_SORT.col === col;
+  const arrow = active ? (LB_SORT.dir === "asc" ? " ▲" : " ▼") : " ↕";
+  return `<th class="sortable ${active ? "sort-active" : ""}" data-sort="${col}">${label}${arrow}</th>`;
 }
 
 function renderLeaderboard() {
@@ -468,12 +548,13 @@ function renderLeaderboard() {
 
   if (ACTIVE_LB === "text") {
     thead.innerHTML = `<tr>
-      <th>${zh?"排名":"Rank"}</th><th>${zh?"模型":"Model"}</th><th>${zh?"机构":"Org"}</th>
-      <th>Full ↓</th><th>Public</th><th>ECE %</th><th>${zh?"中位 ms":"Med ms"}</th><th>p95 ms</th>
+      ${sortTh("rank", zh ? "排名" : "Rank")}<th>${zh?"模型":"Model"}</th><th>${zh?"机构":"Org"}</th>
+      ${sortTh("full_score", "Full")}${sortTh("public_score", "Public")}${sortTh("ece_pct", "ECE %")}
+      ${sortTh("median_ms", zh ? "中位 ms" : "Med ms")}${sortTh("p95_ms", "p95 ms")}
       <th>${zh?"参数":"Params"}</th><th>${zh?"基座与路线":"Base & Kind"}</th>
     </tr>`;
     const list = [...DATA.decision_index_text.rows, DATA.decision_index_text.jev_reference];
-    const filtered = list.filter(m => {
+    const filtered = sortRows(list.filter(m => {
       const blob = `${m.name} ${m.org} ${m.base_model} ${m.kind} ${m.technique}`.toLowerCase();
       if (q && !blob.includes(q)) return false;
       if (filt === "gemma" && !blob.includes("gemma")) return false;
@@ -481,8 +562,13 @@ function renderLeaderboard() {
       if (filt === "fast" && !(m.median_ms && m.median_ms <= 100)) return false;
       if (filt === "calibrated" && !(m.ece_pct !== null && m.ece_pct <= 3.0)) return false;
       return true;
-    });
+    }), LB_SORT.col, LB_SORT.dir);
     shown = filtered.length;
+    LAST_LB_EXPORT = {
+      filename: `decision-prism-text-${DATA.meta.snapshot_date}.csv`,
+      headers: ["Rank", "Model", "Org", "Full", "Public", "ECE_Pct", "Median_ms", "p95_ms", "Params", "Base_Model", "Kind", "URL"],
+      rows: filtered.map(m => [m.is_reference ? "REF" : m.rank, m.name, m.org, m.full_score ?? "", m.public_score ?? "", m.ece_pct ?? "", m.median_ms ?? "", m.p95_ms ?? "", m.params_label, m.base_model, m.kind, m.url])
+    };
     rowsHtml = filtered.map(m => `
       <tr class="${m.is_reference ? "ref-row" : ""}">
         <td class="num">${m.is_reference ? "REF" : "#" + m.rank}</td>
@@ -498,17 +584,23 @@ function renderLeaderboard() {
       </tr>`).join("");
   } else if (ACTIVE_LB === "vision") {
     thead.innerHTML = `<tr>
-      <th>${zh?"排名":"Rank"}</th><th>${zh?"视觉模型":"Vision Model"}</th><th>${zh?"机构":"Org"}</th>
-      <th>Full ↓</th><th>Public</th><th>Private</th><th>ECE %</th><th>ms/row</th><th>${zh?"参数 / 底座":"Params / Base"}</th>
+      ${sortTh("rank", zh ? "排名" : "Rank")}<th>${zh?"视觉模型":"Vision Model"}</th><th>${zh?"机构":"Org"}</th>
+      ${sortTh("full_score", "Full")}${sortTh("public_score", "Public")}${sortTh("private_score", "Private")}
+      ${sortTh("ece_pct", "ECE %")}${sortTh("ms_row", "ms/row")}<th>${zh?"参数 / 底座":"Params / Base"}</th>
     </tr>`;
-    const filtered = DATA.decision_index_vision.rows.filter(v => {
+    const filtered = sortRows(DATA.decision_index_vision.rows.filter(v => {
       const blob = `${v.name} ${v.org} ${v.base_model} ${v.kind}`.toLowerCase();
       if (q && !blob.includes(q)) return false;
       if (filt === "top25" && v.rank > 25) return false;
       if (filt === "calibrated" && !(v.ece_pct !== null && v.ece_pct <= 5.0)) return false;
       return true;
-    });
+    }), LB_SORT.col, LB_SORT.dir);
     shown = filtered.length;
+    LAST_LB_EXPORT = {
+      filename: `decision-prism-vision-${DATA.meta.snapshot_date}.csv`,
+      headers: ["Rank", "Model", "Org", "Full", "Public", "Private", "ECE_Pct", "ms_row", "Params", "Base_Model", "URL"],
+      rows: filtered.map(v => [v.rank, v.name, v.org, v.full_score ?? "", v.public_score ?? "", v.private_score ?? "", v.ece_pct ?? "", v.ms_row ?? "", v.params_label, v.base_model, v.url])
+    };
     rowsHtml = filtered.map(v => `
       <tr>
         <td class="num">#${v.rank}</td>
@@ -534,6 +626,11 @@ function renderLeaderboard() {
       return true;
     });
     shown = filtered.length;
+    LAST_LB_EXPORT = {
+      filename: `decision-prism-hosted-apis-${DATA.meta.snapshot_date}.csv`,
+      headers: ["Vendor", "Model", "Input_Price", "Output_Price", "Primitives", "Modalities", "Status", "Benchmark", "Evidence", "URL"],
+      rows: filtered.map(a => [a.vendor, a.model, a.input_price, a.output_price, a.primitives, a.modalities, a.status, a.di_score, a.evidence, a.url])
+    };
     rowsHtml = filtered.map(a => `
       <tr>
         <td><strong>${esc(a.vendor)}</strong></td>
@@ -556,6 +653,11 @@ function renderLeaderboard() {
       return true;
     });
     shown = filtered.length;
+    LAST_LB_EXPORT = {
+      filename: `decision-prism-open-models-${DATA.meta.snapshot_date}.csv`,
+      headers: ["Model", "Org", "Date", "Family", "Base", "Params", "License", "Readout", "Training", "Benchmark", "Evidence", "URL"],
+      rows: filtered.map(o => [o.name, o.org, o.date, o.family, o.base, o.params, o.license, o.readout, o.training, o.benchmark, o.evidence, o.url])
+    };
     rowsHtml = filtered.map(o => `
       <tr>
         <td><a href="${esc(o.url)}" target="_blank" rel="noopener"><strong>${esc(o.name)}</strong></a><br><small style="color:var(--muted)">${esc(o.org)} · ${esc(o.date)}</small></td>
@@ -566,6 +668,17 @@ function renderLeaderboard() {
       </tr>`).join("");
   }
   tbody.innerHTML = rowsHtml;
+  thead.querySelectorAll("th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const col = th.dataset.sort;
+      if (LB_SORT.col === col) {
+        LB_SORT.dir = LB_SORT.dir === "asc" ? "desc" : "asc";
+      } else {
+        LB_SORT = { col, dir: (col === "rank" || col === "ece_pct" || col === "median_ms" || col === "p95_ms" || col === "ms_row") ? "asc" : "desc" };
+      }
+      renderLeaderboard();
+    });
+  });
   document.getElementById("lbCount").textContent = zh ? `显示 ${shown} 条` : `Showing ${shown} rows`;
 }
 
@@ -592,10 +705,29 @@ function renderTrends() {
   `).join("");
 }
 
+function populatePaperCats() {
+  const sel = document.getElementById("paperCat");
+  if (!sel || !DATA) return;
+  const zh = LANG === "zh";
+  const prev = sel.value || "all";
+  const seen = new Map();
+  DATA.papers.forEach(p => { if (!seen.has(p.category)) seen.set(p.category, p.cat_zh); });
+  sel.innerHTML = `<option value="all">${zh ? `全部主题 (${DATA.papers.length})` : `All Topics (${DATA.papers.length})`}</option>` +
+    [...seen.entries()].map(([en, z]) => `<option value="${esc(en)}">${esc(zh ? z : en)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
 function renderPapers() {
   const zh = LANG === "zh";
   const q = document.getElementById("paperSearch").value.trim().toLowerCase();
-  const list = DATA.papers.filter(p => !q || `${p.id} ${p.date} ${p.category} ${p.title} ${p.authors} ${p.arxiv} ${p.finding_en} ${p.finding_zh}`.toLowerCase().includes(q));
+  const cat = document.getElementById("paperCat")?.value || "all";
+  const order = document.getElementById("paperSort")?.value || "newest";
+  let list = DATA.papers.filter(p => {
+    if (cat !== "all" && p.category !== cat) return false;
+    return !q || `${p.id} ${p.date} ${p.category} ${p.cat_zh} ${p.title} ${p.authors} ${p.arxiv} ${p.finding_en} ${p.finding_zh}`.toLowerCase().includes(q);
+  });
+  if (order === "newest") list = [...list].reverse();
+  LAST_PAPERS_EXPORT = list;
   document.getElementById("paperCount").textContent = zh ? `${list.length} / ${DATA.papers.length} 篇` : `${list.length} of ${DATA.papers.length} papers`;
   document.getElementById("papersList").innerHTML = list.map(p => `
     <article class="paper-row">
@@ -613,7 +745,8 @@ function renderPapers() {
 function populateEcoCats() {
   const sel = document.getElementById("ecoCat");
   const zh = LANG === "zh";
-  sel.innerHTML = `<option value="all">${zh ? "全部分类 (313)" : "All Categories (313)"}</option>` +
+  const total = DATA.meta.stats.awesome_total;
+  sel.innerHTML = `<option value="all">${zh ? `全部分类 (${total})` : `All Categories (${total})`}</option>` +
     DATA.ecosystem_sections.map(s => `<option value="${esc(s.section)}">${esc(s.section)} (${s.count})</option>`).join("");
 }
 
@@ -630,14 +763,20 @@ function renderEcosystem() {
       }
     });
   });
+  const limit = ECO_SHOW_ALL ? items.length : 120;
   document.getElementById("ecoCount").textContent = zh ? `匹配 ${items.length} 项` : `${items.length} items`;
-  document.getElementById("ecoGrid").innerHTML = items.slice(0, 120).map(it => `
+  const grid = document.getElementById("ecoGrid");
+  grid.innerHTML = items.slice(0, limit).map(it => `
     <article class="eco-card">
       <span class="badge badge-indigo">${esc(it.section)}${it.subsection ? " · " + esc(it.subsection) : ""}</span>
       <h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a></h4>
       <p>${esc(it.desc)}</p>
     </article>
-  `).join("") + (items.length > 120 ? `<div class="eco-card"><strong>+${items.length - 120} more</strong><p>${zh ? "使用上方搜索框精确过滤，或下载 Excel 汇总表查看全部 313 项。" : "Use the search filter above or download the Excel workbook for all 313 rows."}</p></div>` : "");
+  `).join("") + (items.length > limit ? `<div class="eco-card"><strong>+${items.length - limit} more</strong><p>${zh ? "点击下方按钮展开全部条目，或下载 Excel 汇总表。" : "Click below to expand all entries or download the Excel workbook."}</p><button id="ecoShowAllBtn" type="button" class="export-btn" style="margin-top:8px">${zh ? `展开全部 ${items.length} 项` : `Show all ${items.length} items`}</button></div>` : "");
+  const showBtn = document.getElementById("ecoShowAllBtn");
+  if (showBtn) {
+    showBtn.addEventListener("click", () => { ECO_SHOW_ALL = true; renderEcosystem(); });
+  }
 }
 
 function wireEvents() {
@@ -676,6 +815,7 @@ function wireEvents() {
       document.querySelectorAll(".lb-tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       ACTIVE_LB = btn.dataset.lb;
+      LB_SORT = { col: "rank", dir: "asc" };
       document.getElementById("lbSearch").value = "";
       populateLbFilter();
       renderLeaderboard();
@@ -684,6 +824,11 @@ function wireEvents() {
 
   document.getElementById("lbSearch").addEventListener("input", renderLeaderboard);
   document.getElementById("lbFilter").addEventListener("change", renderLeaderboard);
+  document.getElementById("lbExportBtn")?.addEventListener("click", () => {
+    if (LAST_LB_EXPORT.rows.length) {
+      downloadCsv(LAST_LB_EXPORT.filename, LAST_LB_EXPORT.headers, LAST_LB_EXPORT.rows);
+    }
+  });
 
   document.querySelectorAll(".sub-tab").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -697,8 +842,19 @@ function wireEvents() {
   });
 
   document.getElementById("paperSearch").addEventListener("input", renderPapers);
-  document.getElementById("ecoSearch").addEventListener("input", renderEcosystem);
-  document.getElementById("ecoCat").addEventListener("change", renderEcosystem);
+  document.getElementById("paperCat")?.addEventListener("change", renderPapers);
+  document.getElementById("paperSort")?.addEventListener("change", renderPapers);
+  document.getElementById("paperExportBtn")?.addEventListener("click", () => {
+    if (LAST_PAPERS_EXPORT.length) {
+      downloadCsv(
+        `decision-prism-papers-${DATA.meta.snapshot_date}.csv`,
+        ["ID", "Date", "Category", "Title", "Authors", "Identifier", "Finding_EN", "Finding_ZH", "URL"],
+        LAST_PAPERS_EXPORT.map(p => [p.id, p.date, p.category, p.title, p.authors, p.arxiv, p.finding_en, p.finding_zh, p.url])
+      );
+    }
+  });
+  document.getElementById("ecoSearch").addEventListener("input", () => { ECO_SHOW_ALL = false; renderEcosystem(); });
+  document.getElementById("ecoCat").addEventListener("change", () => { ECO_SHOW_ALL = false; renderEcosystem(); });
 }
 
 async function init() {
@@ -707,6 +863,7 @@ async function init() {
   const res = await fetch("data/prism_data.json");
   DATA = await res.json();
   populateLbFilter();
+  populatePaperCats();
   populateEcoCats();
   applyLanguage();
 }

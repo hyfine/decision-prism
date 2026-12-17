@@ -1,0 +1,30 @@
+{
+  "fetched_utc": "2026-12-17T07:07:21Z",
+  "decision_index_text": {
+    "source": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
+    "edition": "Decision Index 0.4.1",
+    "commit": "bc93d1d519daa7151ea620382197a748a0c63481",
+    "commit_short": "bc93d1d519",
+    "snapshot_utc": "2026-12-15T16:03:45Z",
+    "total_models": 383,
+    "included_rows": 129,
+    "top_model": "REAX 1.4",
+    "top_score": 74.78
+  },
+  "decision_index_vision": {
+    "source": "https://huggingface.co/spaces/multimodalart/jev-decision-index?mode=vision",
+    "edition": "Vision Decision Index 0.4",
+    "snapshot_utc": "2026-12-12T11:17:16Z",
+    "total_models": 104,
+    "top_model": "Piccolo 27B VL (1124)",
+    "top_score": 76.77
+  },
+  "awesome_decision_models": {
+    "source": "https://github.com/AnotiaWang/awesome-decision-models",
+    "commit": "528922b7d29bf1daac9714051565cc030b4c5f1d",
+    "commit_short": "528922b7d2",
+    "snapshot_utc": "2026-12-17T06:41:44Z",
+    "sections": 12,
+    "total_items": 322
+  }
+}
