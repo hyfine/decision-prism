@@ -39,6 +39,7 @@ NOTABLE_ENGINES = {
     "darwin-27b-rsi-decision", "morj-1.0.1", "anyjev-l0-gemma-4-31b",
     "h2o-lightning-31b-v1.3.0", "h2o-lightning-e4b-v1.0.1", "nimble-v4-max-v4.1",
     "lemon-onion",  # NVIDIA Nemotron-3.5-Decision-8B
+    "reax-1.5", "jev-1.14.0", "seligo2-31b", "h2o-lightning-27b-v2.0", "sleabhac",
     "gs1-9b", "gs1-4b", "gs1-2b", "gs1-0.8b",
     "vlx-decide-1.0-2b", "elephant-1-baselabs",
 }

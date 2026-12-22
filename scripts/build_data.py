@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM_DIR = ROOT / "data" / "upstream"
-SNAPSHOT_DATE = "2026-12-17"
+SNAPSHOT_DATE = "2026-12-22"
 GENESIS_DATE = date(2026, 9, 15)
 
 
@@ -167,39 +167,71 @@ def build_canonical():
         }
     ]
 
-    # Hosted Commercial APIs (verified up to 2026-12-17)
+    # Hosted Commercial APIs (verified up to 2026-12-22)
     hosted_apis = [
         {
             "vendor": "Google DeepMind",
             "model": "Gemini Decision 2 (gemini-decision-2)",
             "status": "GA in AI Studio & Preview in Gemini for Business (2026-12-15)",
             "status_zh": "正式发布（2026-12-15，AI Studio GA / 企业版预览）",
-            "input_price": "$0.10 / 1M tok (free tier in AI Studio)",
+            "input_price": "$0.10 / 1M tok ($341/1M AA tasks; no caching/batch yet)",
             "output_price": "Free ($0)",
-            "context": "256K–262K tokens (shared input billed once)",
-            "primitives": "yes/no / choice / score",
+            "context": "262K tokens (up to 1,000 Qs/call; shared input billed once)",
+            "primitives": "yes/no / choice (2–255) / score",
             "modalities": "Text, Image, Audio, Video, PDF",
-            "base_open": "Closed (native multimodal Gemini)",
-            "latency_note": "120–170 ms E2E API; scans 100 PDFs in <1s; direct audio Call Router",
-            "di_score": "Tied #1 AA DI v2.1 (79, +13 pts over v1)",
+            "base_open": "Closed (native multimodal Gemini; removed v1 0.01–0.99 clamp)",
+            "latency_note": "123 ms/task on AA (120–170 ms E2E; fastest frontier model)",
+            "di_score": "Tied #1 AA DI v2.1 (78.63 → 79, Brier 0.14, +13 pts over v1)",
             "evidence": "E2/E3",
             "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
         },
         {
-            "vendor": "TypeSafe AI",
-            "model": "Jev 1.14 (jev-1.14.0)",
-            "status": "GA (launched 2026-09-15; v1.14 on 2026-10-14)",
-            "status_zh": "正式商用 GA（2026-09-15 首发；10-14 发布 v1.14）",
-            "input_price": "$0.042 / 1M tok",
+            "vendor": "Fastino AI",
+            "model": "GLiDE v1.3 (Hosted) & GLiDE 27B (Open Preview)",
+            "status": "GA Hosted (v1.3 Dec 2026; 5.5× cheaper than v1.2) + arXiv:2611.26509",
+            "status_zh": "正式商用（v1.3 较 v1.2 降价 5.5 倍）+ 公开架构论文（2611.26509）",
+            "input_price": "$142 / 1M AA tasks (down from $780 in v1.2)",
             "output_price": "Free ($0)",
-            "context": "64K req / 32K Q",
+            "context": "66K tokens (text + image)",
+            "primitives": "noul / choice / score",
+            "modalities": "Text, JSON, Image",
+            "base_open": "Qwen3.8-27B partial non-causal + 24L recurrent loop (v1.3 hosted closed; 27B open)",
+            "latency_note": "351 ms/task on AA (v1.3); 122.4 ms med on DI 0.4.1 (27B)",
+            "di_score": "#1 Overall AA DI v2.1 (79.14 → 79); #5 DI 0.4.1 (73.37, 2.09% ECE)",
+            "evidence": "E2/E3",
+            "url": "https://arxiv.org/abs/2611.26509"
+        },
+        {
+            "vendor": "Subquadratic",
+            "model": "SubQ Snap 1.3 (Long-Context SSA)",
+            "status": "GA Hosted (SubQ Snap 1.2 Nov 11; 1.3 Dec 2026)",
+            "status_zh": "正式商用（线性稀疏注意力 SSA，超长上下文）",
+            "input_price": "$137 / 1M AA tasks",
+            "output_price": "Free ($0)",
+            "context": "393K tokens (linear-complexity Sparse Attention)",
+            "primitives": "noul / choice / score (order-invariant inference arch)",
+            "modalities": "Text, JSON, Image",
+            "base_open": "Closed (Subquadratic Sparse Attention)",
+            "latency_note": "138 ms/task on AA; <1s at 100K tokens",
+            "di_score": "#3 AA DI v2.1 (76.9, 138 ms, $137/1M tasks)",
+            "evidence": "E2/E3",
+            "url": "https://subq.ai/subq-snap-1-2"
+        },
+        {
+            "vendor": "TypeSafe AI",
+            "model": "Jev 1.16 (jev-1.16.0 · First LTSafe) & Jev 1.14",
+            "status": "GA (v1.16 LTSafe launched 2026-12-16: 24-month guarantee + 12-month notice)",
+            "status_zh": "正式商用（v1.16 于 12-16 发布，首个 24 个月长周期 LTSafe 版本）",
+            "input_price": "$0.042 / 1M tok ($156/1M AA tasks)",
+            "output_price": "Free ($0)",
+            "context": "64K req / opt-in long-context & images via Danger Zone headers",
             "primitives": "noul / choice / score / locate (bbox)",
             "modalities": "Text, JSON, Image (PNG/JPEG)",
-            "base_open": "Closed (Base/Loss U; branded RLCD)",
-            "latency_note": "70–270 ms typical; 196 ms median RTT on DI 0.4.1",
-            "di_score": "60.24 (DI 0.4.1 ref)",
+            "base_open": "Closed (Base/Loss U; branded RLCD; re-verify thresholds on 1.14→1.16)",
+            "latency_note": "189.5 ms med RTT on DI 0.4.1 (v1.16); 92 ms on AA (v1.14)",
+            "di_score": "66.25 Full / 8.77% ECE (DI 0.4.1 v1.16 ref, +6.01 vs v1.14's 60.24)",
             "evidence": "E2/E3",
-            "url": "https://docs.typesafe.ai/models"
+            "url": "https://docs.typesafe.ai/changelog"
         },
         {
             "vendor": "OpenAI",
@@ -268,18 +300,18 @@ def build_canonical():
         {
             "vendor": "Liquid AI",
             "model": "Liquid d1.2 / d1.3-ultra & d1-2B",
-            "status": "GA (d1 2026-09-30; vision 10-05; d1.3-ultra Nov 2026)",
-            "status_zh": "正式商用 + 开源小模型（d1.3-ultra 11月发布）",
-            "input_price": "$0.02 (d1.1) – $0.042 (d1.3-ultra) / 1M tok",
+            "status": "Active GA (d1.2 & d1.3-ultra active; legacy d1/d1.1/d1-ultra deprecated)",
+            "status_zh": "正式商用（d1.2 与 d1.3-ultra 活跃推荐；初代 d1/d1.1/d1-ultra 已弃用）",
+            "input_price": "$0.02 (d1.2) – $0.042 (d1.3-ultra) / 1M tok",
             "output_price": "Free ($0)",
-            "context": "Multimodal shared context",
+            "context": "65,536 tokens (multimodal shared context)",
             "primitives": "noul / choice / score / extract",
             "modalities": "Text, Image, Audio (hosted); Video (d1-2B)",
             "base_open": "Hosted ultra + Open d1-2B (LFM Open License)",
             "latency_note": "191 ms/task ($133 per 1M tasks on AA DI v2.1)",
-            "di_score": "#1 on AA DI v2.1 (76.4, Brier 0.148)",
+            "di_score": "AA DI v2.1: 76.4 (Brier 0.148); ClaimBench 99.85%",
             "evidence": "E2/E3",
-            "url": "https://docs.liquid.ai/lfm/models/decision-models"
+            "url": "https://docs.liquid.ai/api/models"
         },
         {
             "vendor": "Cloudflare",
@@ -315,35 +347,35 @@ def build_canonical():
         },
         {
             "vendor": "Base Labs / Baseten",
-            "model": "Mammoth 1 (27B) / Bison 31B / Elephant 1",
-            "status": "GA Hosted on Baseten (zero data retention)",
-            "status_zh": "Baseten 托管商用（零数据保留）",
-            "input_price": "$0.04 (Elephant) – $0.10 (Mammoth) / 1M tok",
+            "model": "Bison-1 (31B) / Mammoth 1 (27B) / Elephant 1 (9B)",
+            "status": "GA Hosted on Baseten (zero data retention) + Open Weights",
+            "status_zh": "Baseten 托管商用（零数据保留）+ 开源权重",
+            "input_price": "$0.035 (Elephant) – $0.10 (Mammoth/Bison) / 1M tok",
             "output_price": "Free ($0)",
             "context": "Long context",
             "primitives": "noul / choice / score (/v1/systemone)",
             "modalities": "Text, JSON",
-            "base_open": "Hosted (Qwen3.5-27B / 31B class)",
-            "latency_note": "114–220 ms median",
-            "di_score": "68.44 (DI 0.4.1); Bison 31B best Brier 0.141 on AA",
+            "base_open": "Hosted + Open Weights (Qwen3.5-9B/27B & 31B class)",
+            "latency_note": "79–220 ms median",
+            "di_score": "Bison-1: 75.9 AA (top open-weights AA, Brier 0.141); Mammoth 68.44 DI",
             "evidence": "E2/E3",
             "url": "https://www.baseten.co/library/mammoth-1/"
         },
         {
-            "vendor": "Fastino AI",
-            "model": "GLiDE 27B (adaptive thinking & no-thinking)",
-            "status": "Hosted + HF preview (v1.2.1-loop)",
-            "status_zh": "托管服务 + HF 发布（v1.2.1-loop）",
-            "input_price": "$0.15 / 1M tok (hosted tracker)",
+            "vendor": "Nace AI",
+            "model": "Drex Max v2 (drex-max-v2)",
+            "status": "GA (launched 2026-12-11; supersedes v1.2 & Finance) + MCP / Claude Code Gate",
+            "status_zh": "正式商用（12-11 发布，取代 v1.2）+ 官方 MCP 与 Claude Code 命令门控",
+            "input_price": "$0.04 / 1M tok",
             "output_price": "Free ($0)",
-            "context": "Long context",
-            "primitives": "noul / choice / score",
-            "modalities": "Text, JSON",
-            "base_open": "Qwen3.8-27B full fine-tune (looped/adaptive)",
-            "latency_note": "122.4 ms med / 1545 ms p95 on DI 0.4.1",
-            "di_score": "#5 Overall on DI 0.4.1 (73.37, ECE 2.09%)",
-            "evidence": "E2/E3",
-            "url": "https://huggingface.co/fastino/GLiDE-27B"
+            "context": "262,144 tokens (whole-request shared budget)",
+            "primitives": "noul / choice / score (/v1/systemone)",
+            "modalities": "Text, JSON, Image",
+            "base_open": "Closed hosted API + open-source MCP & agent plugins",
+            "latency_note": "Single-pass low latency; remote & local uvx MCP",
+            "di_score": "Production agent-gate focus (Claude Code, Codex, OpenCode, Pi)",
+            "evidence": "E2",
+            "url": "https://console.nace.ai/docs/drex/reference/models"
         },
         {
             "vendor": "OpenRouter",
@@ -427,17 +459,17 @@ def build_canonical():
         },
         {
             "vendor": "Decision Models",
-            "model": "Decision Models API (REAX 1.4 / s1-pro / s1-fast / s1-vision)",
+            "model": "Decision Models API (REAX 1.5 / s1-pro / s1-fast / s1-vision)",
             "status": "GA Hosted Jev-compatible /v1/systemone (EU & Global tiers)",
-            "status_zh": "托管 Jev 兼容 API（含 REAX 1.4 与 EU/Global 双区）",
+            "status_zh": "托管 Jev 兼容 API（含 REAX 系列与 EU/Global 双区）",
             "input_price": "Model-tiered (/v1/models)",
             "output_price": "Free ($0)",
             "context": "Text + single-image s1-vision",
             "primitives": "noul / choice / score (/v1/systemone)",
             "modalities": "Text, Image (s1-vision)",
-            "base_open": "Hosts open-weight models incl. REAX 1.4",
-            "latency_note": "155 ms GPU median on REAX 1.4",
-            "di_score": "Serves DI 0.4.1 #1 REAX 1.4 (74.78)",
+            "base_open": "Hosts open-weight models incl. Apache-2.0 REAX 1.5",
+            "latency_note": "62.0 ms GPU median on REAX 1.5 (2.5× faster than REAX 1.4)",
+            "di_score": "Serves DI 0.4.1 #2 REAX 1.5 (74.03, 2.06% ECE)",
             "evidence": "E2/E3",
             "url": "https://decisionmodels.io"
         },
@@ -462,26 +494,9 @@ def build_canonical():
     # Deep Open-Weight & Landmark Models (52 curated deep records combining local audits + Dec 2026 frontier)
     open_models = [
         {
-            "name": "REAX 1.4",
-            "org": "Bittensor Subnet-92 / decisionmodels",
-            "date": "2026-11-29",
-            "family": "F6",
-            "base": "Multi-model ensemble (fine-tune + karpo-31B + d3-ultra)",
-            "params": "88.63B served",
-            "readout": "Ensemble probability averaging (1 GPU)",
-            "training": "Miner-trained FT + multi-family ensemble",
-            "modalities": "Text",
-            "license": "Open weights (HF)",
-            "benchmark": "DI 0.4.1 #1: 74.78 Full | 1.86% ECE | 155 ms med",
-            "evidence": "E2/E3",
-            "caveat_en": "Serves 88.6B total params across 3 models; latency & VRAM reflect ensemble overhead.",
-            "caveat_zh": "单卡集成三模型共 88.6B 参数，显存与部署成本显著高于单模型。",
-            "url": "https://huggingface.co/decisionmodels/REAX-1.4"
-        },
-        {
             "name": "Duumvir Decider (31B)",
             "org": "tardellirs",
-            "date": "2026-11-28",
+            "date": "2026-11-28 (DI #1 as of 2026-12-21)",
             "family": "F6",
             "base": "google/gemma-4-31B-it",
             "params": "35.68B served",
@@ -489,11 +504,28 @@ def build_canonical():
             "training": "Gemma-4-31B decision adaptation",
             "modalities": "Text",
             "license": "Open weights (HF)",
-            "benchmark": "DI 0.4.1 #2: 74.31 Full | 3.94% ECE | 155.7 ms med",
+            "benchmark": "DI 0.4.1 #1: 74.31 Full | 3.94% ECE | 155.7 ms med",
             "evidence": "E2/E3",
-            "caveat_en": "Within 0.47 pts of #1 (statistically tied under 0.9 pt tie band).",
-            "caveat_zh": "距第一名仅差 0.47 分（处于 0.9 分并列带内）。",
+            "caveat_en": "Current #1 on DI 0.4.1 (406-model pool); statistically tied with #2 REAX 1.5 (74.03) under 0.9 pt band.",
+            "caveat_zh": "当前 DI 0.4.1（406 模型池）文本榜第一，与第二名 REAX 1.5（74.03）处于 0.9 分统计并列带内。",
             "url": "https://huggingface.co/tardellirs/duumvir-decider"
+        },
+        {
+            "name": "REAX 1.5 (supersedes REAX 1.4)",
+            "org": "Bittensor Subnet-92 / decisionmodels",
+            "date": "2026-12-19",
+            "family": "F6",
+            "base": "Multi-model ensemble (karpo-31B + rustic-tundra + hogwarts + utopia + d3-ultra)",
+            "params": "Open ensemble (Apache-2.0)",
+            "readout": "Fast ensemble probability averaging (62.0 ms med)",
+            "training": "Miner-trained multi-family ensemble",
+            "modalities": "Text",
+            "license": "Apache-2.0",
+            "benchmark": "DI 0.4.1 #2: 74.03 Full | 2.06% ECE | 62.0 ms med (2.5× faster than REAX 1.4's 155 ms)",
+            "evidence": "E2/E3",
+            "caveat_en": "Dominates the DI 0.4.1 Score–Latency Pareto frontier at 62 ms median while cutting latency 60% vs REAX 1.4 (74.78 peak).",
+            "caveat_zh": "以 62 ms 中位延迟领跑精度-延迟帕累托前沿，较前代 REAX 1.4（峰值 74.78 @ 155 ms）提速 2.5 倍且采用 Apache-2.0。",
+            "url": "https://huggingface.co/decisionmodels/REAX-1.5"
         },
         {
             "name": "karpo-decision-31B",
@@ -1140,6 +1172,74 @@ def build_canonical():
             "caveat_en": "Gyra correctly pairs its 421M model with a deterministic rule layer — never rely on a 421M model alone for shell security.",
             "caveat_zh": "TinyDecide 将决策模型下探至 8 MB 嵌入式单片机；Gyra 采用“421M 模型 + 确定性规则层”双保险守护命令行代理。",
             "url": "https://github.com/Gowtham-R-2002/gyra"
+        },
+        {
+            "name": "Fastino GLiDE 27B (arXiv:2611.26509 · 0.4B–27B)",
+            "org": "Fastino AI",
+            "date": "2026-11-19 (v1.3 hosted Dec 2026)",
+            "family": "F4",
+            "base": "Qwen/Qwen3.8-27B (48 causal Gated DeltaNet + 16 non-causal full-attn)",
+            "params": "0.4B–27B (26.09B served)",
+            "readout": "255-way readout + recurrent-depth loop (24 of 64 layers evaluated twice)",
+            "training": "Distilled from reasoning teachers + checkpoint weight averaging",
+            "modalities": "Text (27B open) / Text+Image (v1.3 hosted)",
+            "license": "Open preview (27B HF) / Hosted (v1.3)",
+            "benchmark": "DI 0.4.1 #5: 73.37 Full | 2.09% ECE | 122.4 ms med (v1.3 hosted #1 AA DI v2.1 @ 79.14)",
+            "evidence": "E2/E3",
+            "caveat_en": "Demonstrates 58% of predictions >0.9 confidence are 97.3% accurate; v1.3 weights are not public yet.",
+            "caveat_zh": "实证 58% 超 0.9 置信预测准确率达 97.3%；v1.3 权重尚未公开，开源预览为 27B 文本版。",
+            "url": "https://huggingface.co/fastino/GLiDE-27B"
+        },
+        {
+            "name": "JDI Decision 1.6 (27B) & sleabhac (Vision DI #1 & #2)",
+            "org": "JoyIndustrial / plantwaterer",
+            "date": "2026-12-15 – 12-21",
+            "family": "F4",
+            "base": "27B Multimodal VL / Qwen3.8-27B",
+            "params": "27B",
+            "readout": "Calibrated multimodal decision readout",
+            "training": "Multimodal decision post-training",
+            "modalities": "Text, Image",
+            "license": "Open weights (HF) / Apache-2.0 (sleabhac)",
+            "benchmark": "Vision DI 0.4 #1 JDI 1.6: 78.39 Full (0.99% ECE — first sub-1% Vision leader!); #2 sleabhac: 77.08 (also #21 Text @ 71.10)",
+            "evidence": "E2/E3",
+            "caveat_en": "JDI 1.6 shows a 13.4-pt Public (85.10) vs Private (71.68) spread despite leading overall and achieving 0.99% ECE.",
+            "caveat_zh": "JDI 1.6 以 0.99% ECE 成为首个跌破 1% 校准误差的视觉榜首，但公开（85.10）与私有（71.68）仍存 13.4 分落差。",
+            "url": "https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6"
+        },
+        {
+            "name": "OmniJev Seligo2-31B & H2O Lightning 27B v2.0 (Best Top-35 ECE)",
+            "org": "OmniJev / H2O.ai",
+            "date": "2026-12-08 – 12-17",
+            "family": "F5",
+            "base": "google/gemma-4-31B-it (Seligo2) / Qwen/Qwen3.8-27B (H2O v2.0)",
+            "params": "31.27B / 26.09B",
+            "readout": "Highly calibrated single-pass option readout",
+            "training": "Calibration-focused full fine-tuning",
+            "modalities": "Text (Seligo2) / Text + Vision (H2O v2.0)",
+            "license": "Apache-2.0 (Seligo2) / H2O Open License",
+            "benchmark": "DI 0.4.1 #27 Seligo2: 70.21 Full @ 78.2 ms & #32 H2O v2.0: 69.96 Full @ 107.7 ms — tied best top-35 ECE at 1.34%!",
+            "evidence": "E2/E3",
+            "caveat_en": "Ideal self-hosted starting points when calibration reliability (1.34% ECE) outweighs 2–3 pts of raw headline score.",
+            "caveat_zh": "当生产门控优先追求低 ECE（1.34%）而非极限榜首分时，极具实用价值的自托管候选。",
+            "url": "https://huggingface.co/OmniJev/Seligo2-31B"
+        },
+        {
+            "name": "BridgeJEV (PathoBridge + Equivariant Set Head)",
+            "org": "Yonghuang Wu et al. (arXiv:2612.34670)",
+            "date": "2026-12-21",
+            "family": "F4",
+            "base": "MedGemma-4B + frozen Virchow2 pathology encoder",
+            "params": "4B + zero-init residual PathoBridge",
+            "readout": "Isolated candidate spans under shared positional origins + equivariant set head",
+            "training": "Unified 4-organ / 37-class histopathology single-pass decision tuning",
+            "modalities": "Medical Histopathology Vision + Text",
+            "license": "Research paper",
+            "benchmark": "67.93% MBA across 6 benchmarks (matches 6 Virchow2 specialists, +3.9–5.3 pp over AR VLMs); cuts reversal flips to 0.21%",
+            "evidence": "E2",
+            "caveat_en": "Proves injecting specialist vision encoders under causal attention amplifies order bias unless paired with candidate span isolation.",
+            "caveat_zh": "实证在因果注意力下直接注入视觉编码器会放大顺序偏置，必须配合候选隔离与等变集合头方可将翻转率压至 0.21%。",
+            "url": "https://arxiv.org/abs/2612.34670"
         }
     ]
 
@@ -1215,7 +1315,17 @@ def build_canonical():
         {"id": "P45", "date": "2026-12-07", "category": "Judge & Verification Audits", "cat_zh": "判官审计", "title": "Decision Models Are Fast but Lenient Judges", "authors": "Soham Dan et al. (Scale AI)", "arxiv": "arXiv:2612.12159", "finding_en": "Scale AI audit shows Jev accepts 37% of wrong answers on questions it solves correctly itself; supplying a reference answer—not prompt rewording—eliminates leniency.", "finding_zh": "Scale AI 实证发现 Jev 在自身能答对的题目上仍错误放行 37% 的错误答案；仅改提示词无效，提供参考答案方可修复宽容偏差。", "url": "https://arxiv.org/abs/2612.12159"},
         {"id": "P46", "date": "2026-12-09", "category": "Test-Time Scaling", "cat_zh": "预填充时扩展", "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models", "authors": "Yuheng Lu et al.", "arxiv": "arXiv:2612.15110", "finding_en": "Repeating the complete (state, question, options) tuple in ONE forward pass lifts 29 of 32 benchmark scores (83.55% vs 77.92% on JevBench; +10.07 pts on DecisionBench medium) with zero generated tokens.", "finding_zh": "在单次前向中重复完整（状态+问题+选项）预填充，零输出 token 即在 32 项指标中提升 29 项（JevBench 77.92%→83.55%），开启“预填充时扩展”新维度。", "url": "https://arxiv.org/abs/2612.15110"},
         {"id": "P47", "date": "2026-12-09", "category": "Production Fintech", "cat_zh": "金融风控落地", "title": "Question-Bottleneck Scoring: Decomposing Expert Judgment into Questions for Decision Models", "authors": "Jason Fan et al.", "arxiv": "arXiv:2612.15884", "finding_en": "Log-odds from six plain-language yes/no decision questions measurably complement a 300-feature production fraud model at a publicly listed fintech.", "finding_zh": "将专家判断拆解为 6 个自然语言 yes/no 决策问题，其对数几率特征在上市金融科技公司 300 维反欺诈生产模型上带来显著增量增益。", "url": "https://arxiv.org/abs/2612.15884"},
-        {"id": "P48", "date": "2026-12-10", "category": "Open-Set & Abstention", "cat_zh": "证据不足与拒答", "title": "Under Insufficient Evidence, Decision Models Become Confidently Wrong, and a Decision Sink Fixes It", "authors": "Mariia Churilova et al.", "arxiv": "arXiv:2612.16699", "finding_en": "When context lacks sufficient evidence, closed-set decision models turn confidently wrong 33–39% of the time; appending one evidence-independent Decision Sink option cuts this to 2–4%.", "finding_zh": "上下文证据不足时，决策模型高置信错答率高达 33–39%；添加一个与证据无关的“Decision Sink”吸收选项即可免训练降至 2–4%。", "url": "https://arxiv.org/abs/2612.16699"}
+        {"id": "P48", "date": "2026-12-10", "category": "Open-Set & Abstention", "cat_zh": "证据不足与拒答", "title": "Under Insufficient Evidence, Decision Models Become Confidently Wrong, and a Decision Sink Fixes It", "authors": "Mariia Churilova et al.", "arxiv": "arXiv:2612.16699", "finding_en": "When context lacks sufficient evidence, closed-set decision models turn confidently wrong 33–39% of the time; appending one evidence-independent Decision Sink option cuts this to 2–4%.", "finding_zh": "上下文证据不足时，决策模型高置信错答率高达 33–39%；添加一个与证据无关的“Decision Sink”吸收选项即可免训练降至 2–4%。", "url": "https://arxiv.org/abs/2612.16699"},
+        {"id": "P49", "date": "2026-11-19", "category": "Architecture & Distillation", "cat_zh": "架构与推理蒸馏", "title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers", "authors": "Sahibzada Allahyar et al. (Fastino)", "arxiv": "arXiv:2611.26509", "finding_en": "Removes causal masks on 16 full-attn layers (keeping 48 DeltaNet causal) + 255-way readout + 24-layer recurrent depth loop, reaching 73.37 DI 0.4.1 at 2.09% ECE (97.3% acc when conf >0.9).", "finding_zh": "提出 GLiDE（0.4B–27B）：解除 16 层全注意力因果掩码+255 槽位读出+24 层循环深度并从推理教师蒸馏，DI 0.4.1 达 73.37（ECE 2.09%，高置信段准确率 97.3%）。", "url": "https://arxiv.org/abs/2611.26509"},
+        {"id": "P50", "date": "2026-12-05", "category": "Clinical & Rubric Grading", "cat_zh": "临床评分与评审", "title": "System One Decision Models Match or Outperform Large Language Model Judges in Physician-Validated Rubric Grading at a Fraction of the Cost", "authors": "Anirudh Gangadharan et al.", "arxiv": "arXiv:2612.09244", "finding_en": "Across 8,496 physician-graded clinical rubric evaluations (180 conversations, 10 rare diseases), Jev 1.14 hits 98.0% agreement vs Gemini 3.8 Flash 94.0% at $0.21 vs $15.00 (71× cheaper, 12× faster).", "finding_zh": "在 8,496 项医生核验临床量表评审中，Jev 1.14 达成 98.0% 一致率（优于 Gemini 3.8 Flash 的 94.0%），成本仅 $0.21 vs $15.00（便宜 71 倍、快 12 倍）。", "url": "https://arxiv.org/abs/2612.09244"},
+        {"id": "P51", "date": "2026-12-17", "category": "Audio Benchmarks", "cat_zh": "音频评测基准", "title": "DECIDE Benchmark: Decision Evaluation in Calls", "authors": "Harsh Pare et al.", "arxiv": "arXiv:2612.28106", "finding_en": "Introduces 4,867 audio decision questions across 570 production AI-human calls (3–25s clips) evaluating direct acoustic intent routing, tool selection, turn-taking, and prosody without ASR cascades.", "finding_zh": "基于 570 段真实人机通话构建 4,867 道音频决策题，系统评测无 ASR 级联下直接基于声学韵律的意图路由、工具选择与话轮切换。", "url": "https://arxiv.org/abs/2612.28106"},
+        {"id": "P52", "date": "2026-12-18", "category": "System 1.5 & Distillation", "cat_zh": "双速模型与自蒸馏", "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes", "authors": "Wenliang Zhong et al.", "arxiv": "arXiv:2612.31084", "finding_en": "Unifies reasoning and calibrated decision modes inside ONE LM via multi-view self-consistency distillation of reasoning marginals, preserving residual uncertainty while eliminating CoT overhead.", "finding_zh": "通过多视角自洽理论将推理轨迹边缘分布自蒸馏入同一模型的决策模式，在保留残余不确定性结构的同时兼得高准确率、低 ECE 与零解码速度。", "url": "https://arxiv.org/abs/2612.31084"},
+        {"id": "P53", "date": "2026-12-20", "category": "Retrieval & Reranking", "cat_zh": "检索重排范式", "title": "JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval", "authors": "Yifan Simon Liu et al.", "arxiv": "arXiv:2612.33328", "finding_en": "Systematically evaluates pointwise, pairwise, and windowed listwise reranking with typed decision models; pointwise Jev outperforms proprietary LLMs on reasoning-intensive retrieval at far lower API cost.", "finding_zh": "系统比较点式、对式与窗口列表式三种决策重排范式，证实点式 Jev 在高推理检索任务上以远低成本优于闭源 LLM 重排器。", "url": "https://arxiv.org/abs/2612.33328"},
+        {"id": "P54", "date": "2026-12-21", "category": "Judge Bias Audits", "cat_zh": "判官偏置受控审计", "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?", "authors": "Mohammed Samiuddin et al.", "arxiv": "arXiv:2612.33819", "finding_en": "Across 3,646 pairs (267K judgments), Clef/Clef-flash beat 1-token Qwen backbones on swap stability (12.9% vs 23.5% at 27B) and cue resistance, but CoT backbones reverse accuracy (90.1% vs 77.5%) and popularity bias.", "finding_zh": "在 3,646 组对照（26.7 万条日志）中，Clef 相比单 token 底座显著降低互换与诱导偏置，但一旦底座开启 CoT，27B CoT 在准确率（90.1% vs 77.5%）与从众偏置上反超。", "url": "https://arxiv.org/abs/2612.33819"},
+        {"id": "P55", "date": "2026-12-21", "category": "Agent Routing", "cat_zh": "大规模技能路由", "title": "S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed", "authors": "Lang Lin et al.", "arxiv": "arXiv:2612.33864", "finding_en": "On SkillsBench with a noisy 10,000-skill library, System-1 selection matches LLM-judge accuracy 31× faster (1.4× faster than trained retrievers, +15 pts over BM25) and raises end-to-end agent reward by +18–23%.", "finding_zh": "在 10,000 个噪声技能库的 SkillsBench 上，S1Skills 达到 LLM Judge 精度且快 31 倍（较 BM25 高 15 分），端到端智能体奖励提升 18–23%。", "url": "https://arxiv.org/abs/2612.33864"},
+        {"id": "P56", "date": "2026-12-21", "category": "IP & Watermarking", "cat_zh": "模型水印与版权", "title": "PACT: Watermarking Jev-like Decision Models via Private Semantic Conventions", "authors": "Xin Guo et al.", "arxiv": "arXiv:2612.34308", "finding_en": "First watermarking framework for System One models: embeds secret pseudo-word affirm/negate markers during RLCD so ownership is statistically verifiable purely from downstream app actions.", "finding_zh": "首个 System One 决策模型水印框架：在 RLCD 中植入秘密伪词肯定/否定标记，仅凭下游应用外显动作即可通过随机化检验完成版权溯源。", "url": "https://arxiv.org/abs/2612.34308"},
+        {"id": "P57", "date": "2026-12-21", "category": "Position Bias Audits", "cat_zh": "位置偏置三模式审计", "title": "Order-Blind, or Just Blind to the Test? Three Patterns of Position Bias in Decision-Model Judges", "authors": "Yusuke Takahashi et al.", "arxiv": "arXiv:2612.34397", "finding_en": "Auditing 7 decision models on RewardBench 2 uncovers slot-2 preference missed by primacy/recency tests (~1 in 5 items flip despite flat mean accuracy); prompt instructions fail while 2-order averaging helps.", "finding_zh": "在 RewardBench 2 揭示首槽、前槽与“2 号槽偏好”三类位置偏置（传统首尾检验漏检，约 1/5 样本翻转）；提示词无效而双序概率平均普遍有效。", "url": "https://arxiv.org/abs/2612.34397"},
+        {"id": "P58", "date": "2026-12-21", "category": "Medical & Structural Invariance", "cat_zh": "医学多模态与等变头", "title": "BridgeJEV: Decoupling Causal Bias and Bridging Pathology Vision for Unified Histopathology Classification", "authors": "Yonghuang Wu et al.", "arxiv": "arXiv:2612.34670", "finding_en": "Bridges frozen Virchow2 pathology features into MedGemma-4B with isolated candidate spans and an equivariant set head: 67.93% MBA across 4 organs/37 classes while cutting reversal flips to 0.21%.", "finding_zh": "通过 PathoBridge 融合 Virchow2 与 MedGemma-4B 并叠加候选隔离等变集合头，跨 4 器官 37 类达 67.93% MBA，并将选项反转翻转率压至 0.21%。", "url": "https://arxiv.org/abs/2612.34670"}
     ]
     papers.sort(key=lambda p: (p["date"], p["id"]))
     for idx_p, p in enumerate(papers, 1):
@@ -1237,7 +1347,8 @@ def build_canonical():
         {"date": "2026-11-20", "era": "RL Integration & System 1.5", "lane": "Training & Math", "title_en": "RLCDR, DM-PRM, Jeveration & System 1.5", "title_zh": "RLCDR、DM-PRM、Jeveration 与 System 1.5", "desc_en": "Decision models become reference-free RL rewards (RLCDR) and +20-pt PRMs (DM-PRM); Jeveration generates 512×512 images in 78 ms; inkling-2 merges loops + conformal gating.", "desc_zh": "决策模型反哺强化学习奖励（RLCDR/DM-PRM）；Jeveration 78ms 单次生成图像；循环深度与决策门控合流。", "score": 73.86, "url": "https://arxiv.org/abs/2611.27068"},
         {"date": "2026-12-04", "era": "Scientific Reckoning", "lane": "Benchmarks & Audits", "title_en": "Decision Index 0.4.1 (363→383 Pool, REAX 1.4 @ 74.78) & Deep Audits", "title_zh": "Decision Index 0.4.1 全私有化计分与深度机理审计", "desc_en": "DI 0.4.1 moves to 100% private Full score; Nov–Dec papers expose constant-offset gains, 81% injection, clone vulnerability & 1,359 app flaws.", "desc_zh": "DI 0.4.1 全量切换至私有测试集防刷榜；深度审计揭示单常量偏移、提示注入与克隆漏洞。", "score": 74.78, "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index"},
         {"date": "2026-12-09", "era": "Prefill Scaling & Risk Guarantees", "lane": "Training & Math", "title_en": "JevPTS Prefill Scaling, Decision Sink & Shared-Backbone Attack Audits", "title_zh": "JevPTS 预填充扩展、Decision Sink 拒答与共享底座攻击审计", "desc_en": "JevPTS boosts 29/32 scores with 0 output tokens; Decision Sink cuts insufficient-evidence errors 33–39%→2–4%; DeciderGraph cuts agent cost 9–170×; arXiv:2612.11370 warns of shared-backbone LLM surrogate attacks.", "desc_zh": "JevPTS 开启零输出 token 的预填充时扩展；Decision Sink 将证据不足高置信错答降至 2–4%；DeciderGraph 将智能体成本降 9–170×；2612.11370 揭示共享底座越狱代理风险。", "score": None, "url": "https://arxiv.org/abs/2612.15110"},
-        {"date": "2026-12-15", "era": "Second-Gen Frontier Wave", "lane": "Hosted APIs", "title_en": "Gemini Decision 2 (#1 AA @ 79), NVIDIA Nemotron-3.5-8B & Cloudflare Clef 2", "title_zh": "Gemini Decision 2（AA 并列第一 79）、NVIDIA Nemotron-3.5-8B 与 Cloudflare Clef 2", "desc_en": "Google launches Gemini Decision 2 (+13 pts to 79 on AA DI v2.1, 120–170 ms, $0.10/M); NVIDIA releases 8.49B bidirectional Nemotron-3.5-Decision (18.3 ms NVFP4); Cloudflare ships Apache-2.0 Clef 2 (Qwen4-35B-A3B, 32 images); DI 0.4.1 grows to 383 text + 104 vision models.", "desc_zh": "Google 发布 Gemini Decision 2（AA 跃升 +13 分至 79，120–170 ms）；NVIDIA 开源 8.49B 双向 Nemotron-3.5-Decision（NVFP4 18.3 ms）；Cloudflare 开源 Clef 2（Qwen4 MoE，32 图）；DI 0.4.1 增至 383 文本 + 104 视觉模型。", "score": 74.78, "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"}
+        {"date": "2026-12-15", "era": "Second-Gen Frontier Wave", "lane": "Hosted APIs", "title_en": "Gemini Decision 2 (78.6 AA), NVIDIA Nemotron-3.5-8B & Cloudflare Clef 2", "title_zh": "Gemini Decision 2（AA 78.6）、NVIDIA Nemotron-3.5-8B 与 Cloudflare Clef 2", "desc_en": "Google launches Gemini Decision 2 (+13 pts to 78.6/79 on AA DI v2.1, 123 ms, $0.10/M); NVIDIA releases 8.49B bidirectional Nemotron-3.5-Decision (18.3 ms NVFP4); Cloudflare ships Apache-2.0 Clef 2 (Qwen4-35B-A3B, 32 images).", "desc_zh": "Google 发布 Gemini Decision 2（AA 跃升 +13 分至 78.6/79，123 ms）；NVIDIA 开源 8.49B 双向 Nemotron-3.5-Decision（NVFP4 18.3 ms）；Cloudflare 开源 Clef 2（Qwen4 MoE，32 图）。", "score": 74.78, "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"},
+        {"date": "2026-12-21", "era": "LTS & Two-Speed Maturation", "lane": "Benchmarks & Audits", "title_en": "Jev 1.16 LTSafe, GLiDE v1.3 (#1 AA 79.1), JDI 1.6 (0.99% Vision ECE) & Dec-21 Audits", "title_zh": "Jev 1.16 首个 LTSafe、GLiDE v1.3（AA #1 79.1）、JDI 1.6 视觉首破 1% ECE 与 12 月末深度论文潮", "desc_en": "TypeSafe ships 24-month LTSafe Jev 1.16 (+6.01 pts to 66.25 DI ref); DI 0.4.1 surpasses 406 text + 107 vision models (Duumvir #1, Apache-2.0 REAX 1.5 @ 62 ms, JDI 1.6 Vision #1 @ 78.39 / 0.99% ECE); Fastino GLiDE v1.3 leads AA at 79.14; arXiv wave delivers One Model Two Speeds, S1Skills (31×), PACT watermarking & slot-2 bias audits.", "desc_zh": "TypeSafe 发布 24 个月长周期 Jev 1.16（DI 参考分跃升 +6.01 至 66.25）；DI 0.4.1 突破 406 文本 + 107 视觉模型（REAX 1.5 62ms、JDI 1.6 视觉 78.39 / 0.99% ECE）；Fastino GLiDE v1.3 登顶 AA（79.14）；arXiv 密集发表双速自蒸馏、S1Skills（31×）、PACT 水印与 2 号槽偏置审计。", "score": 74.31, "url": "https://docs.typesafe.ai/changelog"}
     ]
 
     # SOTA Progression Curve (verified Decision Index milestones)
@@ -1248,19 +1359,19 @@ def build_canonical():
         {"date": "2026-10-20", "label": "vLLM-SR d3-turbo 27B", "score": 69.00, "note": "Oct 20 leader"},
         {"date": "2026-11-04", "label": "KnowLine 31B Gen1", "score": 71.90, "note": "Gemma-4-31B wave"},
         {"date": "2026-11-12", "label": "karpo-decision-31B", "score": 73.86, "note": "Top single-model (94.3 ms)"},
-        {"date": "2026-12-04", "label": "REAX 1.4 (Ensemble)", "score": 74.78, "note": "DI 0.4.1 #1 (1.86% ECE, 88.6B)"}
+        {"date": "2026-12-04", "label": "REAX 1.4 (Peak)", "score": 74.78, "note": "DI 0.4.1 peak (superseded by 62ms REAX 1.5; active #1 Duumvir 74.31)"}
     ]
 
-    # Artificial Analysis Decision Index v2.1 highlights (verified 2026-12-15)
+    # Artificial Analysis Decision Index v2.1 highlights (verified 2026-12-18)
     aa_highlights = [
-        {"model": "Gemini Decision 2 (Tied #1)", "maker": "Google DeepMind", "score": 79.0, "brier": None, "cost_1m_tasks": "$0.10/M in", "latency": "120–170 ms", "note": "+13 pts over v1; 5 modalities (100 PDFs <1s, direct audio)"},
-        {"model": "Claude Haiku 5.5 (max effort, LLM ref)", "maker": "Anthropic", "score": 76.5, "brier": 0.205, "cost_1m_tasks": "$6,218", "latency": "32,000 ms", "note": "47× cost & 169× slower than d1.3-ultra"},
-        {"model": "d1.3-ultra (Top Value)", "maker": "Liquid AI", "score": 76.4, "brier": 0.148, "cost_1m_tasks": "$133", "latency": "191 ms", "note": "Matches max-effort LLM at 2.1% cost; 99.85% ClaimBench"},
-        {"model": "Bison 31B (Best Calibrated)", "maker": "Base Labs", "score": 73.3, "brier": 0.141, "cost_1m_tasks": "Hosted", "latency": "—", "note": "Best Brier (0.141) & #1 When2Call (98.4)"},
-        {"model": "Perplexity Decider v1.3 (Apache-2.0)", "maker": "Perplexity AI", "score": 70.0, "brier": None, "cost_1m_tasks": "$0.02/M in", "latency": "139 ms GPU", "note": "Open Qwen3.8-27B weights + $0.02/M hosted API"},
-        {"model": "Microsoft-Decision-1.1", "maker": "Microsoft", "score": 68.0, "brier": None, "cost_1m_tasks": "$140 ($0.042/M)", "latency": ">2× v1", "note": "Gemma-4-26B-A4B MoE, up +6 vs v1"},
-        {"model": "Nemotron-3.5-Decision-8B (NVFP4)", "maker": "NVIDIA", "score": 66.0, "brier": None, "cost_1m_tasks": "$0.042/M (DI)", "latency": "18.3 ms GPU", "note": "8.49B bidirectional open weights; scores uncalibrated (recalibrate!)"},
-        {"model": "Jev 1.14 (Fastest Hosted Ref)", "maker": "TypeSafe AI", "score": 66.0, "brier": None, "cost_1m_tasks": "$156 ($0.042/M)", "latency": "92 ms", "note": "Fastest per-task hosted API on AA DI v2.1 (Dec 9)"}
+        {"model": "GLiDE v1.3 (#1 Unrounded · 79)", "maker": "Fastino AI", "score": 79.1, "brier": None, "cost_1m_tasks": "$142", "latency": "351 ms", "note": "79.14 unrounded; 5.5× cheaper than v1.2 ($780), text+image 66K ctx"},
+        {"model": "Gemini Decision 2 (Tied #1 · 79)", "maker": "Google DeepMind", "score": 78.6, "brier": 0.14, "cost_1m_tasks": "$341 ($0.10/M)", "latency": "123 ms", "note": "78.63 (+13 vs v1); fastest frontier model, 5 modalities, clamp removed"},
+        {"model": "SubQ Snap 1.3 (#3 · 393K Ctx)", "maker": "Subquadratic", "score": 76.9, "brier": None, "cost_1m_tasks": "$137", "latency": "138 ms", "note": "Largest context (393K via linear SSA); order-invariant inference"},
+        {"model": "Claude Haiku 5.5 (max effort, LLM ref)", "maker": "Anthropic", "score": 76.5, "brier": 0.205, "cost_1m_tasks": "$6,218", "latency": "32,000 ms", "note": "45× cost & 260× slower than Gemini Decision 2 / SubQ Snap 1.3"},
+        {"model": "d1.3-ultra (Active Top Value)", "maker": "Liquid AI", "score": 76.4, "brier": 0.148, "cost_1m_tasks": "$133", "latency": "191 ms", "note": "Active GA (legacy d1/d1.1 deprecated); 99.85% ClaimBench"},
+        {"model": "Bison-1 (Top Open-Weights AA)", "maker": "Base Labs", "score": 75.9, "brier": 0.141, "cost_1m_tasks": "Hosted / Open", "latency": "—", "note": "Best open-weights AA score & best Brier (0.141); #1 When2Call (98.4)"},
+        {"model": "Perplexity Decider v1.3 (Apache-2.0)", "maker": "Perplexity AI", "score": 70.4, "brier": None, "cost_1m_tasks": "$68 ($0.02/M)", "latency": "139 ms GPU", "note": "99.80% ClaimBench (#3/35); open Qwen3.8-27B weights"},
+        {"model": "Microsoft-Decision-1.1 / Nemotron-3.5 / Jev", "maker": "MS / NVIDIA / TypeSafe", "score": 68.0, "brier": None, "cost_1m_tasks": "$140–$156", "latency": "92–98 ms", "note": "MS 1.1: 68; Nemotron-3.5-8B: 66 (98 ms DeepInfra); Jev 1.14: 66 (92 ms)"}
     ]
 
     # 6 Interactive Architecture Plates
@@ -1356,36 +1467,36 @@ def build_canonical():
         {
             "id": "T01",
             "title_en": "From 'Zero-Decode Hype' to Architectural Convergence (Gemma-4-31B & Qwen3.8-27B vs. Bidirectional 8B)",
-            "title_zh": "从“零解码热潮”走向骨干收敛：31B/27B 统治精度前沿，8B 双向底座冲击毫秒极限",
-            "evidence": "In DI 0.4.1 (383 models), Gemma-4-31B-it and Qwen3.8-27B dominate the top-20 (REAX 1.4 @ 74.78, Kestrel 27B @ 71.40 / 1.77% ECE), while NVIDIA's bidirectional Nemotron-3.5-Decision-8B hits 18.3 ms NVFP4 (56.53 Full / 66 AA).",
-            "evidence_zh": "在 DI 0.4.1（383 模型）中，Gemma-4-31B 与 Qwen3.8-27B 主导前 20（REAX 1.4 74.78，Kestrel 27B 71.40 / 1.77% ECE），同时 NVIDIA 双向 8.49B Nemotron-3.5 在 NVFP4 下跑出 18.3 ms。",
+            "title_zh": "从“零解码热潮”走向骨干收敛：31B/27B 统治精度前沿，8B 双向与 62ms 集成重塑效率",
+            "evidence": "In DI 0.4.1 (406 models), Gemma-4-31B-it and Qwen3.8-27B dominate the top-20 (Duumvir #1 @ 74.31, Apache-2.0 REAX 1.5 @ 74.03 / 62 ms, Seligo2 & H2O v2.0 @ 1.34% ECE), while NVIDIA's bidirectional Nemotron-3.5-8B hits 18.3 ms.",
+            "evidence_zh": "在 DI 0.4.1（406 模型）中，Gemma-4-31B 与 Qwen3.8-27B 主导前 20（Duumvir 74.31，REAX 1.5 74.03 @ 62 ms，Seligo2 与 H2O v2.0 均达 1.34% ECE），NVIDIA 8.49B 双向底座达 18.3 ms。",
             "falsifier_en": "Falsified if a native <2B encoder exceeds 70+ Full on private unseen domains without distillation from 30B+ decoders.",
             "falsifier_zh": "若 <2B 原生双向编码器在无大模型蒸馏下于私有新域突破 70+ Full，则该判断被证伪。"
         },
         {
             "id": "T02",
-            "title_en": "The Commoditization of Hosted Decision Pricing ($0.01–$0.24/M Input, Free Output)",
-            "title_zh": "托管决策 API 价格全面商品化（$0.01–$0.24/M 输入，输出全免）",
-            "evidence": "Perplexity Flash ($0.01), Perplexity/Liquid ($0.02), TypeSafe/Microsoft/DeepInfra Nemotron ($0.042), OpenAI/Google Gemini Decision 2 ($0.10, AA #1 @ 79), and Cloudflare Clef 2 ($0.24) all bill input only.",
-            "evidence_zh": "Perplexity Flash（$0.01）、Perplexity/Liquid（$0.02）、TypeSafe/微软/DeepInfra（$0.042）、OpenAI 与 Google Gemini Decision 2（$0.10，AA 并列第一 79）及 Cloudflare Clef 2（$0.24）全面仅按输入计费。",
+            "title_en": "The Commoditization of Hosted Decision Pricing ($0.01–$0.24/M Input, Free Output & LTSafe SLAs)",
+            "title_zh": "托管决策 API 定价商品化与企业级长周期支持（LTSafe 24 个月保障）",
+            "evidence": "Perplexity ($68/1M tasks), Liquid ($133), SubQ Snap 1.3 ($137), Fastino GLiDE v1.3 ($142 — down 5.5× from v1.2, #1 AA @ 79.1), Nace Drex v2 ($0.04/M), and Gemini Decision 2 ($341, 78.6 AA) all bill input only; Jev 1.16 adds 24-month LTSafe.",
+            "evidence_zh": "Perplexity（$68/百万任务）、Liquid（$133）、SubQ Snap 1.3（$137）、Fastino GLiDE v1.3（$142，降价 5.5 倍登顶 AA 79.1）与 Gemini Decision 2 全部仅按输入计费；Jev 1.16 率先推出 24 个月 LTSafe 周期。",
             "falsifier_en": "Falsified if major vendors re-introduce output/reasoning token surcharges for default single-pass decision endpoints.",
             "falsifier_zh": "若主流厂商在默认单次前向决策接口重新引入输出或思考 token 计费，则被证伪。"
         },
         {
             "id": "T03",
-            "title_en": "Standardization of the Control Plane: /v1/systemone, Procedural Graphs & OpenTelemetry",
-            "title_zh": "控制面与代理编排标准化：/v1/systemone、流程图（DeciderGraph）与技能路由",
-            "evidence": "Native support in HF pipeline('decision'), SGLang, Ollama, llama.cpp, MediaPipe, NVIDIA Switchyard, decision-cascade, and OpenInference; DeciderGraph (2612.12067) cuts agent cost 9–170× and gwskills (2612.10543) lifts skill loading 8%→96%.",
-            "evidence_zh": "HF pipeline、SGLang、llama.cpp、Switchyard 与 decision-cascade 全面支持；DeciderGraph（2612.12067）将智能体成本直降 9–170×，gwskills（2612.10543）将技能加载从 8% 恢复至 96%。",
+            "title_en": "Standardization of the Control Plane: /v1/systemone, MCP Gates & 10K-Skill Routers",
+            "title_zh": "控制面与代理编排标准化：/v1/systemone、MCP 命令门控与万级技能路由",
+            "evidence": "Native support in HF pipeline('decision'), SGLang, llama.cpp, Nace MCP + Claude Code/OpenCode/Pi gates, and JevOss; S1Skills (2612.33864) picks from 10,000 skills 31× faster than LLM judges (+18–23% reward) and DeciderGraph cuts cost 9–170×.",
+            "evidence_zh": "HF pipeline、SGLang、Nace MCP 与 Claude Code/OpenCode 门控全面落地；S1Skills（2612.33864）在万级技能库快于 LLM Judge 31 倍（端到端奖励 +18–23%），DeciderGraph 降本 9–170×。",
             "falsifier_en": "Falsified if vendor schema fragmentation (noul vs predicate vs uncalibrated confidence) breaks portable multi-provider routers.",
             "falsifier_zh": "若厂商原语与置信语义分裂导致跨厂商路由无法保持行为可移植，则被证伪。"
         },
         {
             "id": "T04",
-            "title_en": "The Mechanistic Reckoning: Constant Offsets, Lenient Judges & Fair Baselines",
-            "title_zh": "机理清算深化：常量偏移、宽容判官（37% 误放）与公平基线成为硬门槛",
-            "evidence": "arXiv:2611.39674 found one prompt-independent offset explains most gains across 31 open releases; Scale AI (2612.12159) found Jev accepts 37% of wrong answers it solves itself; 2610.32318 showed reranker FT beats decision FT by 5–29 nDCG up to 9B.",
-            "evidence_zh": "2611.39674 揭示单个常量偏移解释大部分开源微调收益；Scale AI（2612.12159）测出 Jev 误放 37% 自身能解对的错答；2610.32318 证明 9B 以下重排微调大幅领先决策微调。",
+            "title_en": "The Mechanistic Reckoning: Constant Offsets, Slot-2 Bias & CoT Judge Reversals",
+            "title_zh": "机理清算深化：常量偏移、2 号槽隐蔽偏置与 CoT 判官反超边界",
+            "evidence": "2611.39674 found one offset explains open FT gains; 2612.34397 uncovered slot-2 bias invisible to primacy/recency tests (~20% item flips); 2612.33819 showed Clef beats 1-token Qwen on bias, but CoT 27B reverses accuracy (90.1% vs 77.5%) and popularity bias.",
+            "evidence_zh": "2611.39674 揭示单常量偏移；2612.34397 发现传统首尾检验漏检的“2 号槽偏好”（约 1/5 样本翻转）；2612.33819 证实 Clef 虽优于单 token 底座，但 27B CoT 底座在准确率与抗从众偏置上反超。",
             "falsifier_en": "Falsified if controlled ablations consistently demonstrate >5 pt gains over matched-backbone option readout after removing constant logit offsets.",
             "falsifier_zh": "若剔除常量 logit 偏移后，决策专用微调在同等底座对照下仍普遍领先纯读出 >5 分，则被证伪。"
         },
@@ -1418,37 +1529,37 @@ def build_canonical():
         },
         {
             "id": "T08",
-            "title_en": "Prefill-Time Scaling (JevPTS) & 'System 1.5' Adaptive Escalation",
-            "title_zh": "预填充时扩展（JevPTS）与“System 1.5”自适应升级合流",
-            "evidence": "JevPTS (2612.15110) scales accuracy inside ONE forward pass (+29/32 scores, 0 output tokens); Granite Switch (shared-KV aLoRA) and inkling-2-mini (looped conformal gating) unify fast/slow paths to defeat 81.2% prompt injection.",
-            "evidence_zh": "JevPTS（2612.15110）实现零输出 token 的单次前向扩展（32 项升 29 项）；Granite Switch 与 inkling-2 打通共享 KV 与循环共形升级闭环。",
-            "falsifier_en": "Falsified if single-copy zero-decode models match JevPTS + System 1.5 CoT fallback on adversarial injection & multi-step verification.",
-            "falsifier_zh": "若单份零解码模型在对抗注入与多步核验上追平 JevPTS + System 1.5，则被证伪。"
+            "title_en": "Two-Speed Self-Distillation, Prefill Scaling (JevPTS) & 'System 1.5' Escalation",
+            "title_zh": "一模型双速自蒸馏、预填充扩展（JevPTS）与“System 1.5”升级合流",
+            "evidence": "One Model, Two Speeds (2612.31084) self-distills reasoning marginals into calibrated single-pass modes; GLiDE (2611.26509) loops 24/64 layers; JevPTS (2612.15110) lifts 29/32 scores at 0 output tokens; Granite Switch & inkling-2 unify fast/slow escalation.",
+            "evidence_zh": "2612.31084 将推理边缘分布自蒸馏为同一模型的校准快模式；GLiDE 循环 24/64 层；JevPTS 零输出 token 提升 29/32 项；Granite Switch 与 inkling-2 打通快慢思考升级闭环。",
+            "falsifier_en": "Falsified if single-copy zero-decode models match two-speed / System 1.5 CoT fallback on adversarial injection & multi-step verification.",
+            "falsifier_zh": "若单份零解码模型在对抗注入与多步核验上追平双速与 System 1.5，则被证伪。"
         },
         {
             "id": "T09",
-            "title_en": "Omni-Modal Decisions Across Vision, Live Audio, Video, PDFs & Grounded GUI",
-            "title_zh": "全模态全面开花：视觉、实时通话音频、视频、PDF 与 GUI 接地",
-            "evidence": "Vision DI 0.4 tracks 104 models (top 76.77); Gemini Decision 2 scans 100 PDFs in <1s and routes raw audio (AA 79); Decibel-30B & PolyAI Dialog-DCN-1 bring Apache-2.0 live-call audio decisions; VLX-Decide grounds boxes/GUI/video spans.",
-            "evidence_zh": "视觉榜达 104 模型（榜首 76.77）；Gemini Decision 2 <1s 扫 100 份 PDF 且原生音频路由；Decibel 与 Dialog-DCN-1 开源实时通话音频决策；VLX-Decide 接地框选/GUI/视频片段。",
+            "title_en": "Omni-Modal Decisions Across Vision (0.99% ECE), Calls (DECIDE), Pathology & PDFs",
+            "title_zh": "全模态全面成熟：视觉首破 1% ECE、真实通话基准（DECIDE）、数字病理与 PDF",
+            "evidence": "Vision DI 0.4 tracks 107 models (JDI 1.6 #1 @ 78.39 / 0.99% ECE); Gemini Decision 2 hits 78.6 AA in 123 ms; DECIDE (2612.28106) benchmarks 4,867 live-call audio questions; BridgeJEV (2612.34670) hits 0.21% flip rate on pathology.",
+            "evidence_zh": "视觉榜达 107 模型（JDI 1.6 以 78.39 / 0.99% ECE 登顶）；Gemini Decision 2 123ms 跑出 AA 78.6；DECIDE（2612.28106）评测 4,867 道通话决策；BridgeJEV 病理翻转率降至 0.21%。",
             "falsifier_en": "Falsified if vision/audio suffix-flip and under-additivity flaws (2611.28535, 2611.30096) prevent production adoption outside narrow demos.",
             "falsifier_zh": "若视觉位置翻转（41%）与欠可加性缺陷长期无法修复导致生产落地受阻，则被证伪。"
         },
         {
             "id": "T10",
-            "title_en": "Security Realism: Type Safety ≠ Permission Boundary & Shared-Backbone Risk",
-            "title_zh": "安全现实主义：类型安全非权限边界，警惕“共享底座代理攻击”",
-            "evidence": "2611.38709 found 1,359 flaws across 523 apps; 2611.09264 showed 97.5–99.9% default steering; 2612.11370 proved shared-backbone decision models act as cheap surrogates to jailbreak & distill flagship LLMs.",
-            "evidence_zh": "2611.38709 发现 1,359 处应用漏洞；默认选项可 97.5–99.9% 操纵决策；2612.11370 证实共享底座决策模型可成为攻击主力 LLM 的廉价代理。",
+            "title_en": "Security & IP Realism: Permission Sandboxes, Surrogate Attacks & PACT Watermarking",
+            "title_zh": "安全与版权现实主义：硬权限沙箱、共享底座代理攻击与 PACT 水印溯源",
+            "evidence": "2611.38709 found 1,359 flaws across 523 apps; 2612.11370 proved shared-backbone decision models act as cheap surrogates to jailbreak/distill LLMs; PACT (2612.34308) introduces the first action-level watermarking for System One IP protection.",
+            "evidence_zh": "2611.38709 发现 1,359 处应用漏洞；2612.11370 证实共享底座代理攻击风险；PACT（2612.34308）率先推出仅凭下游动作即可检验的 System One 版权水印。",
             "falsifier_en": "Falsified if adversarial training, backbone separation, and Provenance Gates push unseen injection/surrogate transfer below 1%.",
             "falsifier_zh": "若对抗训练、底座隔离与 Provenance Gate 能将未知注入与代理迁移率稳定压至 1% 以下，则被证伪。"
         },
         {
             "id": "T11",
-            "title_en": "Vertical Specialists & Edge Micro-Models Win Production TCO",
-            "title_zh": "垂直专精模型与端侧微模型赢下生产 TCO",
-            "evidence": "Telecom OTel-2.0 (>1.8M DL), clinical MANTA, SWE aiXdecision-4B, fintech Question-Bottleneck Scoring (2612.15884), Gyra (421M CLI guard), and TinyDecide (10M on 8 MB ESP32-S3 MCU) prove domain-fitted compactness wins.",
-            "evidence_zh": "电信 OTel-2.0、医疗 MANTA、编程 aiXdecision-4B、金融问题瓶颈打分（2612.15884）、Gyra 命令行护栏与 10M 单片机 TinyDecide 印证垂直紧凑路线的成本优势。",
+            "title_en": "Vertical Specialists & Physician-Validated Judges Win Production TCO",
+            "title_zh": "垂直专精模型与临床级评审员赢下生产 TCO（降本 71 倍）",
+            "evidence": "2612.09244 validated Jev 1.14 on 8,496 physician-graded clinical rubrics (98.0% vs Gemini 3.8 Flash 94.0%, $0.21 vs $15.00); OTel-2.0, MANTA, BridgeJEV, aiXdecision-4B, fintech QBS (2612.15884) & TinyDecide prove vertical TCO wins.",
+            "evidence_zh": "2612.09244 在 8,496 项医生验证评审中测出 Jev 达 98.0% 一致率（优于 LLM 判官 94.0%，成本降 71 倍）；电信、医疗、病理、编程与金融垂直落地全面开花。",
             "falsifier_en": "Falsified if zero-shot hosted frontier APIs close the domain-specific calibration gap to <1% ECE without customer fine-tuning.",
             "falsifier_zh": "若零样本商用 API 无需领域微调即可在垂直业务达到 <1% ECE，则被证伪。"
         },
@@ -1487,7 +1598,7 @@ def build_canonical():
             "snapshot_date": SNAPSHOT_DATE,
             "days_elapsed": days_elapsed,
             "sota_delta_pts": sota_delta,
-            "aa_snapshot_date": "2026-12-15",
+            "aa_snapshot_date": "2026-12-18",
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "repo_url": "https://github.com/hyfine/decision-prism",
             "pages_url": "https://hyfine.github.io/decision-prism/",
@@ -1502,17 +1613,17 @@ def build_canonical():
                 "method_families": len(families),
                 "trends_count": len(trends),
                 "top_text_score": text_lb["top_score"],
-                "top_text_model": text_lb.get("top_model", "REAX 1.4"),
+                "top_text_model": text_lb.get("top_model", "Duumvir Decider (31B)"),
                 "top_vision_score": vision_lb["top_score"],
-                "top_vision_model": vision_lb.get("top_model", "Piccolo 27B VL (1124)"),
+                "top_vision_model": vision_lb.get("top_model", "JDI Decision 1.6 (27B)"),
                 "top_aa_score": top_aa,
-                "top_aa_model": "Gemini Decision 2"
+                "top_aa_model": "GLiDE v1.3 / Gemini 2"
             },
             "sources": {
                 "decision_index": f"https://huggingface.co/spaces/multimodalart/jev-decision-index (commit {di_commit_short}, {di_date})",
                 "awesome_list": f"https://github.com/AnotiaWang/awesome-decision-models (commit {aw_commit_short}, {aw_date})",
-                "aa_index": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index (v2.1, verified 2026-12-15)",
-                "system_one_new": "https://system-one-models.com/new/ (crawled 2026-12-17)",
+                "aa_index": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index (v2.1, verified 2026-12-18)",
+                "system_one_new": f"https://system-one-models.com/new/ + live arXiv API (checked {SNAPSHOT_DATE})",
                 "local_audit": "Local E1 source audits of Jeva, kev, laya, openjev-rlcd, vllm-project/semantic-router"
             }
         },

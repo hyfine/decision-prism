@@ -4,7 +4,7 @@
 
 <h1 align="center">Decision Prism · 前沿决策模型全景观测站</h1>
 <p align="center"><strong>一次状态输入，折射出校准概率分布，零 Token 文本生成。</strong></p>
-<p align="center"><em>中英双语、证据分级的前沿决策模型（System One Models）技术图谱：涵盖六大架构、RLCD/CORA/JevPTS 算法、Decision Index 0.4.1（383 文本 + 104 视觉）与 AA v2.1 榜、48 篇奠基与前沿论文、322 项全量生态及 2026–2027 可证伪趋势。</em></p>
+<p align="center"><em>中英双语、证据分级的前沿决策模型（System One Models）技术图谱：涵盖六大架构、RLCD/CORA/JevPTS/双速自蒸馏算法、Decision Index 0.4.1（406 文本 + 107 视觉）与 AA v2.1 榜、58 篇奠基与前沿论文、328 项全量生态及 2026–2027 可证伪趋势。</em></p>
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="#4-ai-自动日常更新与重构-skill">AI 自动更新 Skill</a>
@@ -14,7 +14,7 @@
   <a href="https://hyfine.github.io/decision-prism/#zh"><img alt="在线交互观测站" src="https://img.shields.io/badge/在线交互观测站-hyfine.github.io%2Fdecision--prism-4338CA?style=for-the-badge"></a>
   <a href="data/Decision_Prism_Landscape_ZH.xlsx"><img alt="中文 Excel 汇总表" src="https://img.shields.io/badge/Excel_汇总表-简体中文_(12_工作表)-0891B2?style=for-the-badge"></a>
   <a href="data/Decision_Prism_Landscape_EN.xlsx"><img alt="English Excel" src="https://img.shields.io/badge/Excel_Workbook-English_(12_Sheets)-059669?style=for-the-badge"></a>
-  <a href="EVIDENCE.md"><img alt="快照日期" src="https://img.shields.io/badge/数据快照-2026--12--17-0F172A?style=for-the-badge"></a>
+  <a href="EVIDENCE.md"><img alt="快照日期" src="https://img.shields.io/badge/数据快照-2026--12--22-0F172A?style=for-the-badge"></a>
   <a href=".github/workflows/ci.yml"><img alt="CI" src="https://github.com/hyfine/decision-prism/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
@@ -24,16 +24,16 @@
 
 ## 为什么构建 Decision Prism？
 
-自 2026 年 9 月 15 日 TypeSafe AI 发布 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) 以来，**决策模型（Decision Models / System One Models）** 在短短 93 天内从单一创业 API 演化为席卷整个 AI 基础设施的控制面——Google（`Gemini Decision 2`）、OpenAI、Microsoft、NVIDIA（`Nemotron-3.5-Decision-8B`）、Perplexity、Cloudflare（`Clef 2`）、Liquid AI、IBM、vLLM Semantic Router、SGLang、Ollama、llama.cpp 与 Hugging Face（`transformers.pipeline("decision")`）已全面入局。
+自 2026 年 9 月 15 日 TypeSafe AI 发布 [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) 以来，**决策模型（Decision Models / System One Models）** 在 98 天内从单一创业 API 演化为席卷整个 AI 基础设施的控制面——Google（`Gemini Decision 2`）、Fastino（`GLiDE v1.3`）、TypeSafe（`Jev 1.16 LTSafe`）、OpenAI、Microsoft、NVIDIA（`Nemotron-3.5-Decision-8B`）、Perplexity、Cloudflare（`Clef 2`）、Subquadratic（`SubQ Snap 1.3`）、Liquid AI、Nace（`Drex Max v2`）、IBM、vLLM Semantic Router、SGLang、Ollama、llama.cpp 与 Hugging Face（`transformers.pipeline("decision")`）已全面入局。
 
 与此同时，行业叙事中混杂着大量容易误导工程决策的迷思：“Schema 零报错 = 零幻觉”、“换 Brier Loss = 复现 RLCD”、“单次前向 = 安全无风险”、“总榜高分 = 生产已校准”。**Decision Prism** 通过严格的 **E1–E3 / H / U 证据分级**，提供以下四大核心交付：
 
 | 模块 | 核心内容 | 直达入口 |
 |---|---|---|
-| **在线交互观测站** | 动态棱镜实验台（温度 $T$、门控 $\tau$、Jeva 开集 Null / Decision Sink $\rho$）、日夜主题 + 中英切换、383 模型可排序主榜、CSV 一键导出与 322 项生态浏览 | [**打开在线交互页 ↗**](https://hyfine.github.io/decision-prism/#zh) |
-| **中英双版 Excel 汇总表** | 含 12 个公式驱动工作表：动态总览看板、F1–F8 分类、DI 0.4.1 文本榜（383 池）、Vision 0.4 视觉榜（104 模型）、18 项商用 API、40 款开源模型深度剖析、14 项免训练技术、48 篇论文、322 项生态、时间线与 12 条趋势 | [**中文汇总表 (.xlsx)**](data/Decision_Prism_Landscape_ZH.xlsx) · [**English (.xlsx)**](data/Decision_Prism_Landscape_EN.xlsx) |
-| **深度技术指南** | 统一数学接口、Brier 严格适当性证明、OpenJev-RLCD 两阶段梯度、Jeva 独立候选记忆、D3/Kev/Laya 源码级对比、`JevPTS` 与 `Decision Sink` 及业务选型矩阵 | [**中文技术指南**](docs/guide.zh-CN.md) · [**English Guide**](docs/guide.en.md) |
-| **2026 → 2027 趋势研判** | 12 条锚定 2026 年 10–12 月最新论文（`JevPTS`、`Decision Sink`、`DeciderGraph`、`RLCDR`、`DM-PRM`、`One Offset`、`Too Fast to Doubt?`）的趋势判断，每条附带明确证伪条件 | [**中文趋势分析**](docs/trends-2026-2027.zh-CN.md) · [**English Trends**](docs/trends-2026-2027.en.md) |
+| **在线交互观测站** | 动态棱镜实验台（温度 $T$、门控 $\tau$、Jeva 开集 Null / Decision Sink $\rho$）、日夜主题 + 中英切换、406 模型可排序主榜、CSV 一键导出与 328 项生态浏览 | [**打开在线交互页 ↗**](https://hyfine.github.io/decision-prism/#zh) |
+| **中英双版 Excel 汇总表** | 含 12 个公式驱动工作表：动态总览看板、F1–F8 分类、DI 0.4.1 文本榜（406 池）、Vision 0.4 视觉榜（107 模型）、20 项商用 API、44 款开源模型深度剖析、14 项免训练技术、58 篇论文、328 项生态、时间线与 12 条趋势 | [**中文汇总表 (.xlsx)**](data/Decision_Prism_Landscape_ZH.xlsx) · [**English (.xlsx)**](data/Decision_Prism_Landscape_EN.xlsx) |
+| **深度技术指南** | 统一数学接口、Brier 严格适当性证明、OpenJev-RLCD 两阶段梯度、Jeva 独立候选记忆、D3/GLiDE 架构对照、`JevPTS`、`Decision Sink`、双速自蒸馏与业务选型矩阵 | [**中文技术指南**](docs/guide.zh-CN.md) · [**English Guide**](docs/guide.en.md) |
+| **2026 → 2027 趋势研判** | 12 条锚定 2026 年 10–12 月最新论文（`One Model Two Speeds`、`S1Skills`、`PACT`、`Slot-2 偏置`、`JevPTS`、`Decision Sink`、`DeciderGraph`、`RLCDR`）的趋势判断，每条附带明确证伪条件 | [**中文趋势分析**](docs/trends-2026-2027.zh-CN.md) · [**English Trends**](docs/trends-2026-2027.en.md) |
 
 ---
 
@@ -55,26 +55,25 @@
 
 [![五泳道并行演进图](assets/evolution-swimlanes.svg)](https://hyfine.github.io/decision-prism/#maps)
 
-### 93 天 SOTA 跃升曲线与精度-延迟帕累托前沿
+### 98 天 SOTA 跃升曲线与实时精度-延迟帕累托前沿
 
 [![SOTA 轨迹与帕累托前沿](assets/trajectory-pareto.svg)](https://hyfine.github.io/decision-prism/#maps)
 
 ---
 
-## 2. 截至 2026-12-17 最新前沿进展速览
+## 2. 截至 2026-12-22 最新前沿进展速览
 
-1. **Decision Index 0.4.1（383 文本 + 104 视觉）与 8B 双向毫秒级破局**：文本池扩容至 **383 款模型**（commit `bc93d1d519`），榜首仍由 Bittensor SN-92 集成模型 **[REAX 1.4](https://huggingface.co/decisionmodels/REAX-1.4)** 以 **74.78**（ECE **1.86%**，155 ms）领跑，新晋 **Kestrel 27B v1**（`71.40`，**1.77% ECE**）与 **PKU-KCL-Meteor-27B v1.5**（`70.41`，**87.9 ms**）；**NVIDIA** 于 12 月 15 日开源 8.49B 双向骨干 **[Nemotron-3.5-Decision-8B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)**（NVFP4 中位仅 **18.3 ms**，模型卡明确警示置信分未校准，上线前须本地重校准）；**Cloudflare** 于 12 月 11 日发布 Apache-2.0 **[Clef 2](https://huggingface.co/Cloudflare/clef-2)**（`Qwen4-35B-A3B` MoE，支持多达 32 张图像，公开 76.80 vs 全私有 Full 61.73）；视觉榜 **Vision 0.4** 扩至 **104 款模型**，榜首 **Piccolo 27B VL** 达 **76.77**。
-2. **二代旗舰商用 API 与五模态加速**：
-   - **[Google Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)**（12-15）：相比初代大涨 **+13 分**，以 **79 分**并列登顶 Artificial Analysis Decision Index v2.1，端到端延迟降至 **120–170 ms**，维持 **$0.10/M 输入 · $0 输出**，可 <1 秒扫描 100 份 PDF 合同并直接路由原始通话音频（无需 STT）。
-   - **[Liquid AI d1.3-ultra](https://docs.liquid.ai/lfm/models/decision-models)**（AA **76.4**，ClaimBench 99.85%，仅 1/47 成本追平满血 Claude Haiku 5.5）、**[Perplexity Decider v1.3](https://huggingface.co/perplexity-ai/pplx-decider-v1.3)**（$0.01–$0.02/M + Apache-2.0，AA **70**）、**[Microsoft-Decision-1.1](https://commandline.microsoft.com/microsoft-decision-model-ga/)**（Gemma-4-26B-A4B，AA **68**）及 **[OpenAI GPT-6 Luna](https://developers.openai.com/api/docs/guides/decisions)** 构成完整商用梯队。
-3. **12 月算法与工程新范式**：
-   - **[JevPTS](https://arxiv.org/abs/2612.15110)** 提出**预填充时扩展（Prefill-Time Scaling）**：在单次前向中重复 `(state, question, options)`，**零输出 token** 即在 32 项指标中提升 29 项（JevBench 77.92% → **83.55%**）。
-   - **[Decision Sink](https://arxiv.org/abs/2612.16699)** 揭示证据不足时闭集模型高置信错答率达 **33–39%**，免训练追加一个证据无关吸收项即可骤降至 **2–4%**。
-   - **[DeciderGraph](https://arxiv.org/abs/2612.12067)**（9B 决策模型 + 确定性流程图，成本降 **9–170×**）、**[gwskills](https://arxiv.org/abs/2612.10543)**（技能加载率 **8% → 96%**）、**[Question-Bottleneck Scoring](https://arxiv.org/abs/2612.15884)**（金融反欺诈增量增益）及 **[RLCDR](https://arxiv.org/abs/2611.25135) / [DM-PRM](https://arxiv.org/abs/2611.27068)** 全面验证生产价值。
-4. **深度机理、风险控制与安全现实主义**：
-   - [Careful with your Decisions](https://arxiv.org/abs/2612.11370) 揭示与主力对话 LLM 共享底座的低价决策模型可被用作廉价越狱与蒸馏代理；
-   - Scale AI（[2612.12159](https://arxiv.org/abs/2612.12159)）发现 Jev 误放 **37%** 自身能答对的错答，须提供参考答案；
-   - [Confidence Is Not a Promise](https://arxiv.org/abs/2610.36311) 证实点估计阈值 147/190 次违约，而 **Learn-then-Test** 全部达标；叠加 [One Offset](https://arxiv.org/abs/2611.39674)、[Too Fast to Doubt?](https://arxiv.org/abs/2611.27679)（81.2% 注入）与 [Fast Decisions, Hidden Risks](https://arxiv.org/abs/2611.38709)（1,359 处漏洞）。
+1. **Decision Index 0.4.1 突破 406 文本 + 107 视觉模型，视觉首破 1% ECE**：文本榜（commit `3c7e6c3ed7`）官方参考升级为 **[Jev 1.16](https://docs.typesafe.ai/changelog)**（**`66.25`** 分，较 `Jev 1.14` 暴涨 `+6.01`）；**[Duumvir Decider (31B)](https://huggingface.co/tardellirs/duumvir-decider)** 升至 #1（**74.31**），全新 Apache-2.0 **[REAX 1.5](https://huggingface.co/decisionmodels/REAX-1.5)** 以 **74.03**（ECE `2.06%`，**62.0 ms** — 比前代 `REAX 1.4` 快 **2.5 倍**）位列 #2 并统治帕累托前沿；**Seligo2-31B**（#27，Apache-2.0）与 **H2O Lightning 27B v2.0**（#32）以 **`1.34%` ECE** 并列前 35 名最佳校准；视觉榜 **Vision 0.4** 由 **[JDI Decision 1.6 (27B)](https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6)** 以 **78.39** 及 **`0.99%` ECE** 刷新榜首（首个亚 1% ECE 视觉冠军），Apache-2.0 **[sleabhac](https://huggingface.co/plantwaterer/sleabhac)** 以 `77.08` 居次席。
+2. **商用 API 格局刷新（GLiDE v1.3 登顶 AA、Jev 1.16 首个 LTSafe、SubQ Snap 393K）**：
+   - **[Fastino GLiDE v1.3](https://arxiv.org/abs/2611.26509)** 以未舍入 **`79.14`** 登顶 AA Decision Index v2.1，百万任务成本从 v1.2 的 `$780` 断崖式降至 **`$142`**（降幅 5.5 倍），并公开完整架构论文；
+   - **[Google Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)** 以 **`78.63`**（显示并列 `79`，Brier **`0.14`**，**123 ms**/任务，移除 v1 的 `0.01–0.99` 截断）领跑速度-精度前沿；
+   - **[SubQ Snap 1.3](https://subq.ai/subq-snap-1-2)** 以 **`76.9`**（`138 ms`，`$137/1M` 任务，线性 SSA **393K** 上下文）位居 AA #3；**[TypeSafe Jev 1.16](https://docs.typesafe.ai/changelog)** 推出首个 **24 个月保障 LTSafe** 版本；**[Nace Drex Max v2](https://console.nace.ai/docs/drex/reference/models)**（`$0.04/M`，262K）配套发布官方 MCP 与 Claude Code / OpenCode / Pi 命令门控。
+3. **12 月中下旬算法、临床与大规模技能路由突破**：
+   - **[One Model, Two Speeds](https://arxiv.org/abs/2612.31084)** 将推理链边缘分布自蒸馏入同一模型的单次前向决策模式；**[S1Skills](https://arxiv.org/abs/2612.33864)** 在 **10,000** 噪声技能库上以 **31×** 于 LLM Judge 的速度带来 `+18–23%` 端到端智能体奖励；**[临床医生核验评审](https://arxiv.org/abs/2612.09244)**（8,496 项评分）证实 Jev 1.14 达 **98.0%** 一致率（优于 Gemini 3.8 Flash 的 94.0%，成本便宜 **71 倍**）；**[BridgeJEV](https://arxiv.org/abs/2612.34670)** 将数字病理反转翻转率压至 **0.21%**；**[DECIDE](https://arxiv.org/abs/2612.28106)** 发布 4,867 道真实人机通话音频决策基准。
+4. **判官偏置、水印溯源与安全现实主义**：
+   - [Order-Blind, or Just Blind to the Test?](https://arxiv.org/abs/2612.34397) 揭露传统首尾检验漏检的 **“2 号槽偏好”**（平均分看似平稳，实则约 1/5 样本翻转，双序平均可显著改善）；
+   - [Is a Decision Model a Less Biased Judge Than Its Backbone?](https://arxiv.org/abs/2612.33819)（26.7 万条判断）实证 Clef 虽比单 token 底座更稳健，但 **27B CoT 底座在准确率（90.1% vs 77.5%）与抗从众偏置上反超**；
+   - [PACT](https://arxiv.org/abs/2612.34308) 提出首个仅凭下游动作即可检验的 System One 版权水印框架；叠加 [Careful with your Decisions](https://arxiv.org/abs/2612.11370)（共享底座代理攻击）与 [Decision Sink](https://arxiv.org/abs/2612.16699)（证据不足错答率 `33–39% → 2–4%`）。
 
 ---
 

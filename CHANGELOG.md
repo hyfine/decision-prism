@@ -2,6 +2,21 @@
 
 All notable snapshot updates and architectural refactors to **Decision Prism** are recorded here.
 
+## [2026.12.22] — 2026-12-22
+
+### Frontier Research, Model & Leaderboard Updates
+- **Decision Index 0.4.1 (Text)** synced to HF Space commit `3c7e6c3ed7` (`2026-12-21`, Push 30): pool grew **383 → 406** evaluated text models; hosted reference upgraded to **`Jev 1.16`** (**66.25** Full, `+6.01` over `Jev 1.14` now ranked `#105`). **`Duumvir Decider (31B)`** leads at **`#1` (`74.31`)**, followed by newly released Apache-2.0 **`REAX 1.5`** at **`#2` (`74.03`, `2.06%` ECE, `62.0 ms` median — 2.5× faster than superseded `REAX 1.4`)**; **`Seligo2-31B`** (`#27`, Apache-2.0) and **`H2O Lightning 27B v2.0`** (`#32`) tie for best top-35 calibration at **`1.34%` ECE**.
+- **Vision Decision Index 0.4** synced to `2026-12-21`: **104 → 107** models with a new **`#1` `JDI Decision 1.6 (27B)`** at **`78.39`** Full and **`0.99%` ECE** (first sub-1% ECE Vision leader), followed by Apache-2.0 **`sleabhac`** at `#2` (`77.08`) and `Piccolo 27B VL` at `#3` (`76.77`).
+- **Hosted Commercial APIs (18 → 20) & AA Decision Index v2.1 (verified `2026-12-18`)**:
+  - Updated **TypeSafe AI `Jev 1.16`** (`2026-12-16`, first 24-month guaranteed **LTSafe** release), **Fastino `GLiDE v1.3`** (**#1 unrounded AA at `79.14`**, `$142/1M` tasks — 5.5× cheaper than v1.2, backed by `arXiv:2611.26509`), **Google `Gemini Decision 2`** (`78.63` → tied displayed `79`, Brier `0.14`, `123 ms`/task, probability clamp removed), and **Liquid AI** deprecation boundaries (`d1.2` & `d1.3-ultra` active; legacy `d1/d1.1/d1-ultra` deprecated).
+  - Added **Subquadratic `SubQ Snap 1.3`** (`#3` AA at **`76.9`**, `138 ms`, `393K` context via linear SSA) and **Nace `Drex Max v2`** (`$0.04/M`, `262K` ctx, official MCP & Claude Code/OpenCode/Pi command gates).
+- **Curated Papers (48 → 58)**: Added 10 verified arXiv papers (`GLiDE` `2611.26509`, Physician-Validated Clinical Rubric Grading `2612.09244`, `DECIDE` Calls `2612.28106`, `One Model, Two Speeds` `2612.31084`, `JevRerank` `2612.33328`, `Is a Decision Model a Less Biased Judge Than Its Backbone?` `2612.33819`, `S1Skills` `2612.33864`, `PACT` Watermarking `2612.34308`, `Order-Blind / Slot-2 Position Bias` `2612.34397`, and `BridgeJEV` `2612.34670`).
+- **Ecosystem Directory**: Synced `AnotiaWang/awesome-decision-models` to commit `fdde282b90` (`2026-12-21`, **322 → 328** items across 12 categories, adding Nace MCP/agent gates and `JevOss`).
+
+### Architecture & Validation Refactors
+- **Live Mathematical Pareto Frontier (`scripts/build_svgs.py`)**: Replaced hardcoded `pareto_names` with automatic upper-left `(median_ms, full_score)` envelope computation (`compute_pareto_frontier`) so superseded models can never drop off `assets/trajectory-pareto.svg`.
+- **Dynamic Best-ECE & Live-Leader Parity (`scripts/build_excel.py`, `scripts/validate.py`)**: Excel Dashboard now dynamically derives lowest-ECE model labels and `jev_reference` names directly from `prism_data.json`, and `validate.py` asserts live `#1` text/vision model and SVG reference parity.
+
 ## [2026.12.17] — 2026-12-17
 
 ### Frontier Research, Model & Leaderboard Updates

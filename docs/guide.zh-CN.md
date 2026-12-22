@@ -1,6 +1,6 @@
 # 前沿决策模型 · 深度技术指南（简体中文）
 
-> **数据快照：** 2026-12-17 · [English Guide](guide.en.md) · [打开在线交互观测站 ↗](https://hyfine.github.io/decision-prism/#zh)
+> **数据快照：** 2026-12-22 · [English Guide](guide.en.md) · [打开在线交互观测站 ↗](https://hyfine.github.io/decision-prism/#zh)
 
 ## 1. 统一数学接口与原语语义
 
@@ -59,6 +59,7 @@ $$L_{\mathrm{Brier}}(p, y) = \sum_{k=1}^K (p_k - y_k)^2, \qquad R_{\mathrm{Brier
 - **RLCDR（[arXiv:2611.25135](https://arxiv.org/abs/2611.25135)）与 DM-PRM（[arXiv:2611.27068](https://arxiv.org/abs/2611.27068)）**：反转范式——将校准后的单次前向决策判官用作无参考 RL 奖励（在 MATH 上媲美真值答案训练且无奖励作弊）和零样本过程奖励模型（1.5B 策略在 ALFWorld GRPO 上暴涨 **+20 分**）。
 - **预填充时扩展（`JevPTS`，[arXiv:2612.15110](https://arxiv.org/abs/2612.15110)）与 Decision Sink（[arXiv:2612.16699](https://arxiv.org/abs/2612.16699)）**：在单次前向中重复完整 `(state, question, options)` 预填充可在**零输出 token** 下提升 29/32 项基准分；添加单个证据无关的 Decision Sink 选项可将证据不足时的高置信错答率从 **33–39% 压至 2–4%**。
 - **有限样本风险保障（`Learn-then-Test`，[arXiv:2610.36311](https://arxiv.org/abs/2610.36311)）与共享底座安全（[arXiv:2612.11370](https://arxiv.org/abs/2612.11370)）**：点估计置信阈值在 147/190 项评测中违约而 Learn-then-Test 全部达标；与主力对话 LLM 共享底座的决策模型会被利用为廉价越狱与蒸馏代理。
+- **双速自蒸馏（[arXiv:2612.31084](https://arxiv.org/abs/2612.31084)）、2 号槽偏置（[arXiv:2612.34397](https://arxiv.org/abs/2612.34397)）与动作级水印（`PACT`，[arXiv:2612.34308](https://arxiv.org/abs/2612.34308)）**：单一模型可将自身推理边缘分布自蒸馏为校准单次前向模式；判官审计揭示传统首尾检验漏检的 2 号槽偏好（约 1/5 样本翻转，双序平均可缓解）；`PACT` 首次实现仅凭下游应用动作检验决策模型版权归属。
 
 ---
 

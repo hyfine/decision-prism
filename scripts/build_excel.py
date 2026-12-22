@@ -140,8 +140,12 @@ def build_workbook(data, lang="en"):
     di_date = text_lb["snapshot_utc"][:10]
     vis_date = vis_lb["snapshot_utc"][:10]
     aw_src = meta["sources"]["awesome_list"]
-    top_text_name = st.get("top_text_model", "REAX 1.4")
-    top_vis_name = st.get("top_vision_model", "Piccolo 27B VL")
+    top_text_name = st.get("top_text_model", "Duumvir Decider (31B)")
+    top_vis_name = st.get("top_vision_model", "JDI Decision 1.6 (27B)")
+    jev_ref_name = (text_lb.get("jev_reference") or {}).get("name", "Jev 1.16")
+    cal_rows = [r for r in text_lb["rows"] if r.get("ece_pct") is not None]
+    cal_rows.sort(key=lambda r: (r["ece_pct"], r["rank"]))
+    best_ece_note = " / ".join(f"{r['name']} {r['ece_pct']}%" for r in cal_rows[:2]) if cal_rows else "Lower is better"
 
     # 1. README
     ws = wb.active
@@ -155,7 +159,7 @@ def build_workbook(data, lang="en"):
     readme_rows = [
         ("快照日期 / Snapshot Date", f"{snap_date} (UTC)"),
         ("核心定位 / Scope", "系统梳理非自回归/类型化概率决策模型（Choice / Noul / Score / Null）的架构、训练、校准、推理、评测与生态。" if zh else f"Evidence-grounded synthesis of non-autoregressive & typed probabilistic decision models (Choice, Noul, Score, Null): architectures, RLCD/CORA training, calibration, runtimes, leaderboards, and {st['awesome_total']} ecosystem resources."),
-        ("主榜来源 / Primary Leaderboard", f"{text_lb['edition']} (commit {di_commit}, {di_date}, {text_lb['total_models']} Text + Jev ref) & {vis_lb['edition']} ({vis_lb['total_models']} Vision models, {vis_date}); Artificial Analysis Decision Index v2.1 ({aa_date})."),
+        ("主榜来源 / Primary Leaderboard", f"{text_lb['edition']} (commit {di_commit}, {di_date}, {text_lb['total_models']} Text + {jev_ref_name} ref) & {vis_lb['edition']} ({vis_lb['total_models']} Vision models, {vis_date}); Artificial Analysis Decision Index v2.1 ({aa_date})."),
         ("生态清单来源 / Ecosystem Index", f"{aw_src} ({st['awesome_total']} items) + system-one-models.com/new/ + local E1 audits of Jeva, Kev, Laya, OpenJev-RLCD, vLLM-SR."),
         ("证据分级 / Evidence Grades", "E1 = 本地代码/配置/CPU实证核查；E2 = 官方论文/模型卡/发布文档；E3 = 独立基准/第三方复现审计；H = 黑盒推断假说；U = 未公开/证据不足。" if zh else "E1 = Local source/config/CPU check; E2 = Official paper/model card/docs; E3 = Independent benchmark/audit; H = Black-box hypothesis; U = Undisclosed."),
         ("工作表导航 / Sheets (12)", " | ".join(S.values())),
@@ -188,7 +192,7 @@ def build_workbook(data, lang="en"):
         ("本表收录文本榜单精选行" if zh else "Text Leaderboard Rows Included Here", f"=COUNTA({t_text}!B5:B500)", "含 Top 85 + 关键开源/轻量模型 + Jev" if zh else "Top 85 + notable small/open models + Jev", f"Sheet: {S['text']}"),
         ("文本榜最高 Full 分数" if zh else "Top Text Full Score (DI 0.4.1)", f"=MAX({t_text}!D5:D500)", f"{top_text_name} (60% Priv Same + 40% Priv New)" if zh else f"{top_text_name} (100% private Full formula)", "0.60×PrivSame + 0.40×PrivNew"),
         ("文本榜入选均值 Full 分数" if zh else "Average Text Full Score (Included)", f"=ROUND(AVERAGE({t_text}!D5:D500),2)", "入选模型平均分" if zh else "Mean Full score across included rows", "Public weight = 0% in v0.4.1"),
-        ("文本榜最低 ECE (%)" if zh else "Best (Lowest) Text ECE (%)", f"=MIN({t_text}!G5:G500)", "百分比，越低越校准" if zh else "Lower is better calibrated", "Copernicus-57B 1.43% / Kestrel 1.77%"),
+        ("文本榜最低 ECE (%)" if zh else "Best (Lowest) Text ECE (%)", f"=MIN({t_text}!G5:G500)", "百分比，越低越校准" if zh else "Lower is better calibrated", best_ece_note),
         (f"视觉榜单模型数 ({vis_lb['edition']})" if zh else f"{vis_lb['edition']} Models", f"=COUNTA({t_vis}!B5:B500)", f"全量 {vis_lb['total_models']} 款视觉决策模型" if zh else f"All {vis_lb['total_models']} evaluated vision models", f"Snapshot {vis_date}"),
         ("视觉榜最高 Full 分数" if zh else "Top Vision Full Score", f"=MAX({t_vis}!D5:D500)", top_vis_name, vis_lb["edition"]),
         ("商用托管 API 厂商/产品数" if zh else "Hosted Commercial Decision APIs", f"=COUNTA({t_api}!A5:A100)", "覆盖 Gemini 2 / Jev / OpenAI / MS / Pplx / Liquid / Clef 2 等" if zh else "Gemini 2, Jev, OpenAI Luna, MS 1.1, Pplx, Liquid, Clef 2, etc.", "All major vendors bill input only ($0 output)"),

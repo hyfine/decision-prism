@@ -6,8 +6,8 @@ authors:
   - alias: hyfine
 repository-code: "https://github.com/hyfine/decision-prism"
 url: "https://hyfine.github.io/decision-prism/"
-date-released: "2026-12-17"
-version: "2026.12.17"
+date-released: "2026-12-22"
+version: "2026.12.22"
 license: MIT
 keywords:
   - decision-models

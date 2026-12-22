@@ -46,6 +46,8 @@ check(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", snap)), f"Valid snapshot_date form
 check(len(data["families"]) == 8, f"8 canonical families present ({len(data['families'])})")
 check(st["di_text_models"] == data["decision_index_text"]["total_models"], f"stats.di_text_models matches ({st['di_text_models']})")
 check(st["di_vision_models"] == data["decision_index_vision"]["total_models"], f"stats.di_vision_models matches ({st['di_vision_models']})")
+check(st["top_text_model"] == data["decision_index_text"]["rows"][0]["name"], f"stats.top_text_model matches live #1 ({st['top_text_model']})")
+check(st["top_vision_model"] == data["decision_index_vision"]["rows"][0]["name"], f"stats.top_vision_model matches live Vision #1 ({st['top_vision_model']})")
 check(st["hosted_apis"] == len(data["hosted_apis"]) and len(data["hosted_apis"]) >= 18, f"Hosted APIs parity ({len(data['hosted_apis'])})")
 check(st["deep_open_models"] == len(data["open_models"]) and len(data["open_models"]) >= 40, f"Deep open models parity ({len(data['open_models'])})")
 check(st["inference_techniques"] == len(data["inference_techniques"]) and len(data["inference_techniques"]) >= 14, f"Inference techniques parity ({len(data['inference_techniques'])})")
@@ -113,6 +115,11 @@ for s in expected_svgs:
 for stamped in ("hero-prism.en.svg", "hero-prism.zh.svg", "trajectory-pareto.svg"):
     svg_txt = (ROOT / "assets" / stamped).read_text(encoding="utf-8")
     check(snap in svg_txt, f"SVG {stamped} carries current snapshot_date ({snap})")
+
+tp_svg = (ROOT / "assets" / "trajectory-pareto.svg").read_text(encoding="utf-8")
+jev_ref_name = data["decision_index_text"]["jev_reference"]["name"]
+check(jev_ref_name in tp_svg, f"trajectory-pareto.svg plots live Jev reference ({jev_ref_name})")
+check(st["top_text_model"].split(" (")[0] in tp_svg, f"trajectory-pareto.svg plots live Text #1 ({st['top_text_model']})")
 
 # 5. Check snapshot date alignment across key docs & metadata
 snap_files = [

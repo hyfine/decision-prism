@@ -3,35 +3,35 @@
     "project": "Decision Prism",
     "subtitle_en": "Frontier Decision Models Observatory & Bilingual Field Guide",
     "subtitle_zh": "前沿决策模型（System One）全景观测站与双语技术图谱",
-    "snapshot_date": "2026-12-17",
-    "days_elapsed": 93,
+    "snapshot_date": "2026-12-22",
+    "days_elapsed": 98,
     "sota_delta_pts": 14.54,
-    "aa_snapshot_date": "2026-12-15",
-    "generated_utc": "2026-12-17T07:23:39Z",
+    "aa_snapshot_date": "2026-12-18",
+    "generated_utc": "2026-12-22T11:02:30Z",
     "repo_url": "https://github.com/hyfine/decision-prism",
     "pages_url": "https://hyfine.github.io/decision-prism/",
     "stats": {
-      "di_text_models": 383,
-      "di_vision_models": 104,
-      "hosted_apis": 18,
-      "deep_open_models": 40,
+      "di_text_models": 406,
+      "di_vision_models": 107,
+      "hosted_apis": 20,
+      "deep_open_models": 44,
       "inference_techniques": 14,
-      "papers_curated": 48,
-      "awesome_total": 322,
+      "papers_curated": 58,
+      "awesome_total": 328,
       "method_families": 8,
       "trends_count": 12,
-      "top_text_score": 74.78,
-      "top_text_model": "REAX 1.4",
-      "top_vision_score": 76.77,
-      "top_vision_model": "Piccolo 27B VL (1124)",
-      "top_aa_score": 79.0,
-      "top_aa_model": "Gemini Decision 2"
+      "top_text_score": 74.31,
+      "top_text_model": "Duumvir Decider (31B)",
+      "top_vision_score": 78.39,
+      "top_vision_model": "JDI Decision 1.6 (27B)",
+      "top_aa_score": 79.1,
+      "top_aa_model": "GLiDE v1.3 / Gemini 2"
     },
     "sources": {
-      "decision_index": "https://huggingface.co/spaces/multimodalart/jev-decision-index (commit bc93d1d519, 2026-12-15)",
-      "awesome_list": "https://github.com/AnotiaWang/awesome-decision-models (commit 528922b7d2, 2026-12-17)",
-      "aa_index": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index (v2.1, verified 2026-12-15)",
-      "system_one_new": "https://system-one-models.com/new/ (crawled 2026-12-17)",
+      "decision_index": "https://huggingface.co/spaces/multimodalart/jev-decision-index (commit 3c7e6c3ed7, 2026-12-21)",
+      "awesome_list": "https://github.com/AnotiaWang/awesome-decision-models (commit fdde282b90, 2026-12-21)",
+      "aa_index": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index (v2.1, verified 2026-12-18)",
+      "system_one_new": "https://system-one-models.com/new/ + live arXiv API (checked 2026-12-22)",
       "local_audit": "Local E1 source audits of Jeva, kev, laya, openjev-rlcd, vllm-project/semantic-router"
     }
   },
@@ -233,32 +233,64 @@
       "model": "Gemini Decision 2 (gemini-decision-2)",
       "status": "GA in AI Studio & Preview in Gemini for Business (2026-12-15)",
       "status_zh": "正式发布（2026-12-15，AI Studio GA / 企业版预览）",
-      "input_price": "$0.10 / 1M tok (free tier in AI Studio)",
+      "input_price": "$0.10 / 1M tok ($341/1M AA tasks; no caching/batch yet)",
       "output_price": "Free ($0)",
-      "context": "256K–262K tokens (shared input billed once)",
-      "primitives": "yes/no / choice / score",
+      "context": "262K tokens (up to 1,000 Qs/call; shared input billed once)",
+      "primitives": "yes/no / choice (2–255) / score",
       "modalities": "Text, Image, Audio, Video, PDF",
-      "base_open": "Closed (native multimodal Gemini)",
-      "latency_note": "120–170 ms E2E API; scans 100 PDFs in <1s; direct audio Call Router",
-      "di_score": "Tied #1 AA DI v2.1 (79, +13 pts over v1)",
+      "base_open": "Closed (native multimodal Gemini; removed v1 0.01–0.99 clamp)",
+      "latency_note": "123 ms/task on AA (120–170 ms E2E; fastest frontier model)",
+      "di_score": "Tied #1 AA DI v2.1 (78.63 → 79, Brier 0.14, +13 pts over v1)",
       "evidence": "E2/E3",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
     },
     {
-      "vendor": "TypeSafe AI",
-      "model": "Jev 1.14 (jev-1.14.0)",
-      "status": "GA (launched 2026-09-15; v1.14 on 2026-10-14)",
-      "status_zh": "正式商用 GA（2026-09-15 首发；10-14 发布 v1.14）",
-      "input_price": "$0.042 / 1M tok",
+      "vendor": "Fastino AI",
+      "model": "GLiDE v1.3 (Hosted) & GLiDE 27B (Open Preview)",
+      "status": "GA Hosted (v1.3 Dec 2026; 5.5× cheaper than v1.2) + arXiv:2611.26509",
+      "status_zh": "正式商用（v1.3 较 v1.2 降价 5.5 倍）+ 公开架构论文（2611.26509）",
+      "input_price": "$142 / 1M AA tasks (down from $780 in v1.2)",
       "output_price": "Free ($0)",
-      "context": "64K req / 32K Q",
+      "context": "66K tokens (text + image)",
+      "primitives": "noul / choice / score",
+      "modalities": "Text, JSON, Image",
+      "base_open": "Qwen3.8-27B partial non-causal + 24L recurrent loop (v1.3 hosted closed; 27B open)",
+      "latency_note": "351 ms/task on AA (v1.3); 122.4 ms med on DI 0.4.1 (27B)",
+      "di_score": "#1 Overall AA DI v2.1 (79.14 → 79); #5 DI 0.4.1 (73.37, 2.09% ECE)",
+      "evidence": "E2/E3",
+      "url": "https://arxiv.org/abs/2611.26509"
+    },
+    {
+      "vendor": "Subquadratic",
+      "model": "SubQ Snap 1.3 (Long-Context SSA)",
+      "status": "GA Hosted (SubQ Snap 1.2 Nov 11; 1.3 Dec 2026)",
+      "status_zh": "正式商用（线性稀疏注意力 SSA，超长上下文）",
+      "input_price": "$137 / 1M AA tasks",
+      "output_price": "Free ($0)",
+      "context": "393K tokens (linear-complexity Sparse Attention)",
+      "primitives": "noul / choice / score (order-invariant inference arch)",
+      "modalities": "Text, JSON, Image",
+      "base_open": "Closed (Subquadratic Sparse Attention)",
+      "latency_note": "138 ms/task on AA; <1s at 100K tokens",
+      "di_score": "#3 AA DI v2.1 (76.9, 138 ms, $137/1M tasks)",
+      "evidence": "E2/E3",
+      "url": "https://subq.ai/subq-snap-1-2"
+    },
+    {
+      "vendor": "TypeSafe AI",
+      "model": "Jev 1.16 (jev-1.16.0 · First LTSafe) & Jev 1.14",
+      "status": "GA (v1.16 LTSafe launched 2026-12-16: 24-month guarantee + 12-month notice)",
+      "status_zh": "正式商用（v1.16 于 12-16 发布，首个 24 个月长周期 LTSafe 版本）",
+      "input_price": "$0.042 / 1M tok ($156/1M AA tasks)",
+      "output_price": "Free ($0)",
+      "context": "64K req / opt-in long-context & images via Danger Zone headers",
       "primitives": "noul / choice / score / locate (bbox)",
       "modalities": "Text, JSON, Image (PNG/JPEG)",
-      "base_open": "Closed (Base/Loss U; branded RLCD)",
-      "latency_note": "70–270 ms typical; 196 ms median RTT on DI 0.4.1",
-      "di_score": "60.24 (DI 0.4.1 ref)",
+      "base_open": "Closed (Base/Loss U; branded RLCD; re-verify thresholds on 1.14→1.16)",
+      "latency_note": "189.5 ms med RTT on DI 0.4.1 (v1.16); 92 ms on AA (v1.14)",
+      "di_score": "66.25 Full / 8.77% ECE (DI 0.4.1 v1.16 ref, +6.01 vs v1.14's 60.24)",
       "evidence": "E2/E3",
-      "url": "https://docs.typesafe.ai/models"
+      "url": "https://docs.typesafe.ai/changelog"
     },
     {
       "vendor": "OpenAI",
@@ -327,18 +359,18 @@
     {
       "vendor": "Liquid AI",
       "model": "Liquid d1.2 / d1.3-ultra & d1-2B",
-      "status": "GA (d1 2026-09-30; vision 10-05; d1.3-ultra Nov 2026)",
-      "status_zh": "正式商用 + 开源小模型（d1.3-ultra 11月发布）",
-      "input_price": "$0.02 (d1.1) – $0.042 (d1.3-ultra) / 1M tok",
+      "status": "Active GA (d1.2 & d1.3-ultra active; legacy d1/d1.1/d1-ultra deprecated)",
+      "status_zh": "正式商用（d1.2 与 d1.3-ultra 活跃推荐；初代 d1/d1.1/d1-ultra 已弃用）",
+      "input_price": "$0.02 (d1.2) – $0.042 (d1.3-ultra) / 1M tok",
       "output_price": "Free ($0)",
-      "context": "Multimodal shared context",
+      "context": "65,536 tokens (multimodal shared context)",
       "primitives": "noul / choice / score / extract",
       "modalities": "Text, Image, Audio (hosted); Video (d1-2B)",
       "base_open": "Hosted ultra + Open d1-2B (LFM Open License)",
       "latency_note": "191 ms/task ($133 per 1M tasks on AA DI v2.1)",
-      "di_score": "#1 on AA DI v2.1 (76.4, Brier 0.148)",
+      "di_score": "AA DI v2.1: 76.4 (Brier 0.148); ClaimBench 99.85%",
       "evidence": "E2/E3",
-      "url": "https://docs.liquid.ai/lfm/models/decision-models"
+      "url": "https://docs.liquid.ai/api/models"
     },
     {
       "vendor": "Cloudflare",
@@ -374,35 +406,35 @@
     },
     {
       "vendor": "Base Labs / Baseten",
-      "model": "Mammoth 1 (27B) / Bison 31B / Elephant 1",
-      "status": "GA Hosted on Baseten (zero data retention)",
-      "status_zh": "Baseten 托管商用（零数据保留）",
-      "input_price": "$0.04 (Elephant) – $0.10 (Mammoth) / 1M tok",
+      "model": "Bison-1 (31B) / Mammoth 1 (27B) / Elephant 1 (9B)",
+      "status": "GA Hosted on Baseten (zero data retention) + Open Weights",
+      "status_zh": "Baseten 托管商用（零数据保留）+ 开源权重",
+      "input_price": "$0.035 (Elephant) – $0.10 (Mammoth/Bison) / 1M tok",
       "output_price": "Free ($0)",
       "context": "Long context",
       "primitives": "noul / choice / score (/v1/systemone)",
       "modalities": "Text, JSON",
-      "base_open": "Hosted (Qwen3.5-27B / 31B class)",
-      "latency_note": "114–220 ms median",
-      "di_score": "68.44 (DI 0.4.1); Bison 31B best Brier 0.141 on AA",
+      "base_open": "Hosted + Open Weights (Qwen3.5-9B/27B & 31B class)",
+      "latency_note": "79–220 ms median",
+      "di_score": "Bison-1: 75.9 AA (top open-weights AA, Brier 0.141); Mammoth 68.44 DI",
       "evidence": "E2/E3",
       "url": "https://www.baseten.co/library/mammoth-1/"
     },
     {
-      "vendor": "Fastino AI",
-      "model": "GLiDE 27B (adaptive thinking & no-thinking)",
-      "status": "Hosted + HF preview (v1.2.1-loop)",
-      "status_zh": "托管服务 + HF 发布（v1.2.1-loop）",
-      "input_price": "$0.15 / 1M tok (hosted tracker)",
+      "vendor": "Nace AI",
+      "model": "Drex Max v2 (drex-max-v2)",
+      "status": "GA (launched 2026-12-11; supersedes v1.2 & Finance) + MCP / Claude Code Gate",
+      "status_zh": "正式商用（12-11 发布，取代 v1.2）+ 官方 MCP 与 Claude Code 命令门控",
+      "input_price": "$0.04 / 1M tok",
       "output_price": "Free ($0)",
-      "context": "Long context",
-      "primitives": "noul / choice / score",
-      "modalities": "Text, JSON",
-      "base_open": "Qwen3.8-27B full fine-tune (looped/adaptive)",
-      "latency_note": "122.4 ms med / 1545 ms p95 on DI 0.4.1",
-      "di_score": "#5 Overall on DI 0.4.1 (73.37, ECE 2.09%)",
-      "evidence": "E2/E3",
-      "url": "https://huggingface.co/fastino/GLiDE-27B"
+      "context": "262,144 tokens (whole-request shared budget)",
+      "primitives": "noul / choice / score (/v1/systemone)",
+      "modalities": "Text, JSON, Image",
+      "base_open": "Closed hosted API + open-source MCP & agent plugins",
+      "latency_note": "Single-pass low latency; remote & local uvx MCP",
+      "di_score": "Production agent-gate focus (Claude Code, Codex, OpenCode, Pi)",
+      "evidence": "E2",
+      "url": "https://console.nace.ai/docs/drex/reference/models"
     },
     {
       "vendor": "OpenRouter",
@@ -486,17 +518,17 @@
     },
     {
       "vendor": "Decision Models",
-      "model": "Decision Models API (REAX 1.4 / s1-pro / s1-fast / s1-vision)",
+      "model": "Decision Models API (REAX 1.5 / s1-pro / s1-fast / s1-vision)",
       "status": "GA Hosted Jev-compatible /v1/systemone (EU & Global tiers)",
-      "status_zh": "托管 Jev 兼容 API（含 REAX 1.4 与 EU/Global 双区）",
+      "status_zh": "托管 Jev 兼容 API（含 REAX 系列与 EU/Global 双区）",
       "input_price": "Model-tiered (/v1/models)",
       "output_price": "Free ($0)",
       "context": "Text + single-image s1-vision",
       "primitives": "noul / choice / score (/v1/systemone)",
       "modalities": "Text, Image (s1-vision)",
-      "base_open": "Hosts open-weight models incl. REAX 1.4",
-      "latency_note": "155 ms GPU median on REAX 1.4",
-      "di_score": "Serves DI 0.4.1 #1 REAX 1.4 (74.78)",
+      "base_open": "Hosts open-weight models incl. Apache-2.0 REAX 1.5",
+      "latency_note": "62.0 ms GPU median on REAX 1.5 (2.5× faster than REAX 1.4)",
+      "di_score": "Serves DI 0.4.1 #2 REAX 1.5 (74.03, 2.06% ECE)",
       "evidence": "E2/E3",
       "url": "https://decisionmodels.io"
     },
@@ -519,26 +551,9 @@
   ],
   "open_models": [
     {
-      "name": "REAX 1.4",
-      "org": "Bittensor Subnet-92 / decisionmodels",
-      "date": "2026-11-29",
-      "family": "F6",
-      "base": "Multi-model ensemble (fine-tune + karpo-31B + d3-ultra)",
-      "params": "88.63B served",
-      "readout": "Ensemble probability averaging (1 GPU)",
-      "training": "Miner-trained FT + multi-family ensemble",
-      "modalities": "Text",
-      "license": "Open weights (HF)",
-      "benchmark": "DI 0.4.1 #1: 74.78 Full | 1.86% ECE | 155 ms med",
-      "evidence": "E2/E3",
-      "caveat_en": "Serves 88.6B total params across 3 models; latency & VRAM reflect ensemble overhead.",
-      "caveat_zh": "单卡集成三模型共 88.6B 参数，显存与部署成本显著高于单模型。",
-      "url": "https://huggingface.co/decisionmodels/REAX-1.4"
-    },
-    {
       "name": "Duumvir Decider (31B)",
       "org": "tardellirs",
-      "date": "2026-11-28",
+      "date": "2026-11-28 (DI #1 as of 2026-12-21)",
       "family": "F6",
       "base": "google/gemma-4-31B-it",
       "params": "35.68B served",
@@ -546,11 +561,28 @@
       "training": "Gemma-4-31B decision adaptation",
       "modalities": "Text",
       "license": "Open weights (HF)",
-      "benchmark": "DI 0.4.1 #2: 74.31 Full | 3.94% ECE | 155.7 ms med",
+      "benchmark": "DI 0.4.1 #1: 74.31 Full | 3.94% ECE | 155.7 ms med",
       "evidence": "E2/E3",
-      "caveat_en": "Within 0.47 pts of #1 (statistically tied under 0.9 pt tie band).",
-      "caveat_zh": "距第一名仅差 0.47 分（处于 0.9 分并列带内）。",
+      "caveat_en": "Current #1 on DI 0.4.1 (406-model pool); statistically tied with #2 REAX 1.5 (74.03) under 0.9 pt band.",
+      "caveat_zh": "当前 DI 0.4.1（406 模型池）文本榜第一，与第二名 REAX 1.5（74.03）处于 0.9 分统计并列带内。",
       "url": "https://huggingface.co/tardellirs/duumvir-decider"
+    },
+    {
+      "name": "REAX 1.5 (supersedes REAX 1.4)",
+      "org": "Bittensor Subnet-92 / decisionmodels",
+      "date": "2026-12-19",
+      "family": "F6",
+      "base": "Multi-model ensemble (karpo-31B + rustic-tundra + hogwarts + utopia + d3-ultra)",
+      "params": "Open ensemble (Apache-2.0)",
+      "readout": "Fast ensemble probability averaging (62.0 ms med)",
+      "training": "Miner-trained multi-family ensemble",
+      "modalities": "Text",
+      "license": "Apache-2.0",
+      "benchmark": "DI 0.4.1 #2: 74.03 Full | 2.06% ECE | 62.0 ms med (2.5× faster than REAX 1.4's 155 ms)",
+      "evidence": "E2/E3",
+      "caveat_en": "Dominates the DI 0.4.1 Score–Latency Pareto frontier at 62 ms median while cutting latency 60% vs REAX 1.4 (74.78 peak).",
+      "caveat_zh": "以 62 ms 中位延迟领跑精度-延迟帕累托前沿，较前代 REAX 1.4（峰值 74.78 @ 155 ms）提速 2.5 倍且采用 Apache-2.0。",
+      "url": "https://huggingface.co/decisionmodels/REAX-1.5"
     },
     {
       "name": "karpo-decision-31B",
@@ -1197,6 +1229,74 @@
       "caveat_en": "Gyra correctly pairs its 421M model with a deterministic rule layer — never rely on a 421M model alone for shell security.",
       "caveat_zh": "TinyDecide 将决策模型下探至 8 MB 嵌入式单片机；Gyra 采用“421M 模型 + 确定性规则层”双保险守护命令行代理。",
       "url": "https://github.com/Gowtham-R-2002/gyra"
+    },
+    {
+      "name": "Fastino GLiDE 27B (arXiv:2611.26509 · 0.4B–27B)",
+      "org": "Fastino AI",
+      "date": "2026-11-19 (v1.3 hosted Dec 2026)",
+      "family": "F4",
+      "base": "Qwen/Qwen3.8-27B (48 causal Gated DeltaNet + 16 non-causal full-attn)",
+      "params": "0.4B–27B (26.09B served)",
+      "readout": "255-way readout + recurrent-depth loop (24 of 64 layers evaluated twice)",
+      "training": "Distilled from reasoning teachers + checkpoint weight averaging",
+      "modalities": "Text (27B open) / Text+Image (v1.3 hosted)",
+      "license": "Open preview (27B HF) / Hosted (v1.3)",
+      "benchmark": "DI 0.4.1 #5: 73.37 Full | 2.09% ECE | 122.4 ms med (v1.3 hosted #1 AA DI v2.1 @ 79.14)",
+      "evidence": "E2/E3",
+      "caveat_en": "Demonstrates 58% of predictions >0.9 confidence are 97.3% accurate; v1.3 weights are not public yet.",
+      "caveat_zh": "实证 58% 超 0.9 置信预测准确率达 97.3%；v1.3 权重尚未公开，开源预览为 27B 文本版。",
+      "url": "https://huggingface.co/fastino/GLiDE-27B"
+    },
+    {
+      "name": "JDI Decision 1.6 (27B) & sleabhac (Vision DI #1 & #2)",
+      "org": "JoyIndustrial / plantwaterer",
+      "date": "2026-12-15 – 12-21",
+      "family": "F4",
+      "base": "27B Multimodal VL / Qwen3.8-27B",
+      "params": "27B",
+      "readout": "Calibrated multimodal decision readout",
+      "training": "Multimodal decision post-training",
+      "modalities": "Text, Image",
+      "license": "Open weights (HF) / Apache-2.0 (sleabhac)",
+      "benchmark": "Vision DI 0.4 #1 JDI 1.6: 78.39 Full (0.99% ECE — first sub-1% Vision leader!); #2 sleabhac: 77.08 (also #21 Text @ 71.10)",
+      "evidence": "E2/E3",
+      "caveat_en": "JDI 1.6 shows a 13.4-pt Public (85.10) vs Private (71.68) spread despite leading overall and achieving 0.99% ECE.",
+      "caveat_zh": "JDI 1.6 以 0.99% ECE 成为首个跌破 1% 校准误差的视觉榜首，但公开（85.10）与私有（71.68）仍存 13.4 分落差。",
+      "url": "https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6"
+    },
+    {
+      "name": "OmniJev Seligo2-31B & H2O Lightning 27B v2.0 (Best Top-35 ECE)",
+      "org": "OmniJev / H2O.ai",
+      "date": "2026-12-08 – 12-17",
+      "family": "F5",
+      "base": "google/gemma-4-31B-it (Seligo2) / Qwen/Qwen3.8-27B (H2O v2.0)",
+      "params": "31.27B / 26.09B",
+      "readout": "Highly calibrated single-pass option readout",
+      "training": "Calibration-focused full fine-tuning",
+      "modalities": "Text (Seligo2) / Text + Vision (H2O v2.0)",
+      "license": "Apache-2.0 (Seligo2) / H2O Open License",
+      "benchmark": "DI 0.4.1 #27 Seligo2: 70.21 Full @ 78.2 ms & #32 H2O v2.0: 69.96 Full @ 107.7 ms — tied best top-35 ECE at 1.34%!",
+      "evidence": "E2/E3",
+      "caveat_en": "Ideal self-hosted starting points when calibration reliability (1.34% ECE) outweighs 2–3 pts of raw headline score.",
+      "caveat_zh": "当生产门控优先追求低 ECE（1.34%）而非极限榜首分时，极具实用价值的自托管候选。",
+      "url": "https://huggingface.co/OmniJev/Seligo2-31B"
+    },
+    {
+      "name": "BridgeJEV (PathoBridge + Equivariant Set Head)",
+      "org": "Yonghuang Wu et al. (arXiv:2612.34670)",
+      "date": "2026-12-21",
+      "family": "F4",
+      "base": "MedGemma-4B + frozen Virchow2 pathology encoder",
+      "params": "4B + zero-init residual PathoBridge",
+      "readout": "Isolated candidate spans under shared positional origins + equivariant set head",
+      "training": "Unified 4-organ / 37-class histopathology single-pass decision tuning",
+      "modalities": "Medical Histopathology Vision + Text",
+      "license": "Research paper",
+      "benchmark": "67.93% MBA across 6 benchmarks (matches 6 Virchow2 specialists, +3.9–5.3 pp over AR VLMs); cuts reversal flips to 0.21%",
+      "evidence": "E2",
+      "caveat_en": "Proves injecting specialist vision encoders under causal attention amplifies order bias unless paired with candidate span isolation.",
+      "caveat_zh": "实证在因果注意力下直接注入视觉编码器会放大顺序偏置，必须配合候选隔离与等变集合头方可将翻转率压至 0.21%。",
+      "url": "https://arxiv.org/abs/2612.34670"
     }
   ],
   "inference_techniques": [
@@ -1662,6 +1762,18 @@
     },
     {
       "id": "P31",
+      "date": "2026-11-19",
+      "category": "Architecture & Distillation",
+      "cat_zh": "架构与推理蒸馏",
+      "title": "GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers",
+      "authors": "Sahibzada Allahyar et al. (Fastino)",
+      "arxiv": "arXiv:2611.26509",
+      "finding_en": "Removes causal masks on 16 full-attn layers (keeping 48 DeltaNet causal) + 255-way readout + 24-layer recurrent depth loop, reaching 73.37 DI 0.4.1 at 2.09% ECE (97.3% acc when conf >0.9).",
+      "finding_zh": "提出 GLiDE（0.4B–27B）：解除 16 层全注意力因果掩码+255 槽位读出+24 层循环深度并从推理教师蒸馏，DI 0.4.1 达 73.37（ECE 2.09%，高置信段准确率 97.3%）。",
+      "url": "https://arxiv.org/abs/2611.26509"
+    },
+    {
+      "id": "P32",
       "date": "2026-11-20",
       "category": "RL Process Rewards",
       "cat_zh": "过程奖励模型",
@@ -1673,7 +1785,7 @@
       "url": "https://arxiv.org/abs/2611.27068"
     },
     {
-      "id": "P32",
+      "id": "P33",
       "date": "2026-11-21",
       "category": "Safety & Adversarial",
       "cat_zh": "安全与对抗",
@@ -1685,7 +1797,7 @@
       "url": "https://arxiv.org/abs/2611.27679"
     },
     {
-      "id": "P33",
+      "id": "P34",
       "date": "2026-11-22",
       "category": "Multimodal Coherence",
       "cat_zh": "视觉位置与一致性",
@@ -1697,7 +1809,7 @@
       "url": "https://arxiv.org/abs/2611.28535"
     },
     {
-      "id": "P34",
+      "id": "P35",
       "date": "2026-11-24",
       "category": "Architecture & Coherence",
       "cat_zh": "架构与变形测试",
@@ -1709,7 +1821,7 @@
       "url": "https://arxiv.org/abs/2611.31174"
     },
     {
-      "id": "P35",
+      "id": "P36",
       "date": "2026-11-26",
       "category": "Multilingual & Replay",
       "cat_zh": "多语种与错误相关",
@@ -1721,7 +1833,7 @@
       "url": "https://arxiv.org/abs/2611.34627"
     },
     {
-      "id": "P36",
+      "id": "P37",
       "date": "2026-11-27",
       "category": "Applications & Control",
       "cat_zh": "检索重排与 AI 控制",
@@ -1733,7 +1845,7 @@
       "url": "https://arxiv.org/abs/2611.35121"
     },
     {
-      "id": "P37",
+      "id": "P38",
       "date": "2026-11-28",
       "category": "Security & Empirical",
       "cat_zh": "安全漏洞与工程经验",
@@ -1745,7 +1857,7 @@
       "url": "https://arxiv.org/abs/2611.38709"
     },
     {
-      "id": "P38",
+      "id": "P39",
       "date": "2026-11-29",
       "category": "Mechanistic & Robustness",
       "cat_zh": "机理审计与克隆鲁棒",
@@ -1757,7 +1869,7 @@
       "url": "https://arxiv.org/abs/2611.39674"
     },
     {
-      "id": "P39",
+      "id": "P40",
       "date": "2026-12-01",
       "category": "Calibration & Data",
       "cat_zh": "校准审计与语义查询",
@@ -1769,7 +1881,7 @@
       "url": "https://arxiv.org/abs/2612.00949"
     },
     {
-      "id": "P40",
+      "id": "P41",
       "date": "2026-12-02",
       "category": "Agent Routing",
       "cat_zh": "智能体技能路由",
@@ -1781,7 +1893,7 @@
       "url": "https://arxiv.org/abs/2612.10543"
     },
     {
-      "id": "P41",
+      "id": "P42",
       "date": "2026-12-03",
       "category": "Audio & Option Scaling",
       "cat_zh": "音频与大候选扩展",
@@ -1793,7 +1905,7 @@
       "url": "https://arxiv.org/abs/2612.04027"
     },
     {
-      "id": "P42",
+      "id": "P43",
       "date": "2026-12-04",
       "category": "Calibration & Measurement",
       "cat_zh": "概率测量理论",
@@ -1805,7 +1917,19 @@
       "url": "https://arxiv.org/abs/2612.07552"
     },
     {
-      "id": "P43",
+      "id": "P44",
+      "date": "2026-12-05",
+      "category": "Clinical & Rubric Grading",
+      "cat_zh": "临床评分与评审",
+      "title": "System One Decision Models Match or Outperform Large Language Model Judges in Physician-Validated Rubric Grading at a Fraction of the Cost",
+      "authors": "Anirudh Gangadharan et al.",
+      "arxiv": "arXiv:2612.09244",
+      "finding_en": "Across 8,496 physician-graded clinical rubric evaluations (180 conversations, 10 rare diseases), Jev 1.14 hits 98.0% agreement vs Gemini 3.8 Flash 94.0% at $0.21 vs $15.00 (71× cheaper, 12× faster).",
+      "finding_zh": "在 8,496 项医生核验临床量表评审中，Jev 1.14 达成 98.0% 一致率（优于 Gemini 3.8 Flash 的 94.0%），成本仅 $0.21 vs $15.00（便宜 71 倍、快 12 倍）。",
+      "url": "https://arxiv.org/abs/2612.09244"
+    },
+    {
+      "id": "P45",
       "date": "2026-12-07",
       "category": "Security & Surrogate Attacks",
       "cat_zh": "安全与跨模型攻击",
@@ -1817,7 +1941,7 @@
       "url": "https://arxiv.org/abs/2612.11370"
     },
     {
-      "id": "P44",
+      "id": "P46",
       "date": "2026-12-07",
       "category": "Agent Control",
       "cat_zh": "智能体流程控制",
@@ -1829,7 +1953,7 @@
       "url": "https://arxiv.org/abs/2612.12067"
     },
     {
-      "id": "P45",
+      "id": "P47",
       "date": "2026-12-07",
       "category": "Judge & Verification Audits",
       "cat_zh": "判官审计",
@@ -1841,7 +1965,7 @@
       "url": "https://arxiv.org/abs/2612.12159"
     },
     {
-      "id": "P46",
+      "id": "P48",
       "date": "2026-12-09",
       "category": "Test-Time Scaling",
       "cat_zh": "预填充时扩展",
@@ -1853,7 +1977,7 @@
       "url": "https://arxiv.org/abs/2612.15110"
     },
     {
-      "id": "P47",
+      "id": "P49",
       "date": "2026-12-09",
       "category": "Production Fintech",
       "cat_zh": "金融风控落地",
@@ -1865,7 +1989,7 @@
       "url": "https://arxiv.org/abs/2612.15884"
     },
     {
-      "id": "P48",
+      "id": "P50",
       "date": "2026-12-10",
       "category": "Open-Set & Abstention",
       "cat_zh": "证据不足与拒答",
@@ -1875,6 +1999,102 @@
       "finding_en": "When context lacks sufficient evidence, closed-set decision models turn confidently wrong 33–39% of the time; appending one evidence-independent Decision Sink option cuts this to 2–4%.",
       "finding_zh": "上下文证据不足时，决策模型高置信错答率高达 33–39%；添加一个与证据无关的“Decision Sink”吸收选项即可免训练降至 2–4%。",
       "url": "https://arxiv.org/abs/2612.16699"
+    },
+    {
+      "id": "P51",
+      "date": "2026-12-17",
+      "category": "Audio Benchmarks",
+      "cat_zh": "音频评测基准",
+      "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+      "authors": "Harsh Pare et al.",
+      "arxiv": "arXiv:2612.28106",
+      "finding_en": "Introduces 4,867 audio decision questions across 570 production AI-human calls (3–25s clips) evaluating direct acoustic intent routing, tool selection, turn-taking, and prosody without ASR cascades.",
+      "finding_zh": "基于 570 段真实人机通话构建 4,867 道音频决策题，系统评测无 ASR 级联下直接基于声学韵律的意图路由、工具选择与话轮切换。",
+      "url": "https://arxiv.org/abs/2612.28106"
+    },
+    {
+      "id": "P52",
+      "date": "2026-12-18",
+      "category": "System 1.5 & Distillation",
+      "cat_zh": "双速模型与自蒸馏",
+      "title": "One Model, Two Speeds: Self-Distilling Reasoning Marginals into Calibrated Decision Modes",
+      "authors": "Wenliang Zhong et al.",
+      "arxiv": "arXiv:2612.31084",
+      "finding_en": "Unifies reasoning and calibrated decision modes inside ONE LM via multi-view self-consistency distillation of reasoning marginals, preserving residual uncertainty while eliminating CoT overhead.",
+      "finding_zh": "通过多视角自洽理论将推理轨迹边缘分布自蒸馏入同一模型的决策模式，在保留残余不确定性结构的同时兼得高准确率、低 ECE 与零解码速度。",
+      "url": "https://arxiv.org/abs/2612.31084"
+    },
+    {
+      "id": "P53",
+      "date": "2026-12-20",
+      "category": "Retrieval & Reranking",
+      "cat_zh": "检索重排范式",
+      "title": "JevRerank: Typed Decision Models as Reranking Agents in Information Retrieval",
+      "authors": "Yifan Simon Liu et al.",
+      "arxiv": "arXiv:2612.33328",
+      "finding_en": "Systematically evaluates pointwise, pairwise, and windowed listwise reranking with typed decision models; pointwise Jev outperforms proprietary LLMs on reasoning-intensive retrieval at far lower API cost.",
+      "finding_zh": "系统比较点式、对式与窗口列表式三种决策重排范式，证实点式 Jev 在高推理检索任务上以远低成本优于闭源 LLM 重排器。",
+      "url": "https://arxiv.org/abs/2612.33328"
+    },
+    {
+      "id": "P54",
+      "date": "2026-12-21",
+      "category": "Judge Bias Audits",
+      "cat_zh": "判官偏置受控审计",
+      "title": "Is a Decision Model a Less Biased Judge Than Its Backbone?",
+      "authors": "Mohammed Samiuddin et al.",
+      "arxiv": "arXiv:2612.33819",
+      "finding_en": "Across 3,646 pairs (267K judgments), Clef/Clef-flash beat 1-token Qwen backbones on swap stability (12.9% vs 23.5% at 27B) and cue resistance, but CoT backbones reverse accuracy (90.1% vs 77.5%) and popularity bias.",
+      "finding_zh": "在 3,646 组对照（26.7 万条日志）中，Clef 相比单 token 底座显著降低互换与诱导偏置，但一旦底座开启 CoT，27B CoT 在准确率（90.1% vs 77.5%）与从众偏置上反超。",
+      "url": "https://arxiv.org/abs/2612.33819"
+    },
+    {
+      "id": "P55",
+      "date": "2026-12-21",
+      "category": "Agent Routing",
+      "cat_zh": "大规模技能路由",
+      "title": "S1Skills: Selecting Agent Skills with LLM-Judge Accuracy at Retrieval Speed",
+      "authors": "Lang Lin et al.",
+      "arxiv": "arXiv:2612.33864",
+      "finding_en": "On SkillsBench with a noisy 10,000-skill library, System-1 selection matches LLM-judge accuracy 31× faster (1.4× faster than trained retrievers, +15 pts over BM25) and raises end-to-end agent reward by +18–23%.",
+      "finding_zh": "在 10,000 个噪声技能库的 SkillsBench 上，S1Skills 达到 LLM Judge 精度且快 31 倍（较 BM25 高 15 分），端到端智能体奖励提升 18–23%。",
+      "url": "https://arxiv.org/abs/2612.33864"
+    },
+    {
+      "id": "P56",
+      "date": "2026-12-21",
+      "category": "IP & Watermarking",
+      "cat_zh": "模型水印与版权",
+      "title": "PACT: Watermarking Jev-like Decision Models via Private Semantic Conventions",
+      "authors": "Xin Guo et al.",
+      "arxiv": "arXiv:2612.34308",
+      "finding_en": "First watermarking framework for System One models: embeds secret pseudo-word affirm/negate markers during RLCD so ownership is statistically verifiable purely from downstream app actions.",
+      "finding_zh": "首个 System One 决策模型水印框架：在 RLCD 中植入秘密伪词肯定/否定标记，仅凭下游应用外显动作即可通过随机化检验完成版权溯源。",
+      "url": "https://arxiv.org/abs/2612.34308"
+    },
+    {
+      "id": "P57",
+      "date": "2026-12-21",
+      "category": "Position Bias Audits",
+      "cat_zh": "位置偏置三模式审计",
+      "title": "Order-Blind, or Just Blind to the Test? Three Patterns of Position Bias in Decision-Model Judges",
+      "authors": "Yusuke Takahashi et al.",
+      "arxiv": "arXiv:2612.34397",
+      "finding_en": "Auditing 7 decision models on RewardBench 2 uncovers slot-2 preference missed by primacy/recency tests (~1 in 5 items flip despite flat mean accuracy); prompt instructions fail while 2-order averaging helps.",
+      "finding_zh": "在 RewardBench 2 揭示首槽、前槽与“2 号槽偏好”三类位置偏置（传统首尾检验漏检，约 1/5 样本翻转）；提示词无效而双序概率平均普遍有效。",
+      "url": "https://arxiv.org/abs/2612.34397"
+    },
+    {
+      "id": "P58",
+      "date": "2026-12-21",
+      "category": "Medical & Structural Invariance",
+      "cat_zh": "医学多模态与等变头",
+      "title": "BridgeJEV: Decoupling Causal Bias and Bridging Pathology Vision for Unified Histopathology Classification",
+      "authors": "Yonghuang Wu et al.",
+      "arxiv": "arXiv:2612.34670",
+      "finding_en": "Bridges frozen Virchow2 pathology features into MedGemma-4B with isolated candidate spans and an equivariant set head: 67.93% MBA across 4 organs/37 classes while cutting reversal flips to 0.21%.",
+      "finding_zh": "通过 PathoBridge 融合 Virchow2 与 MedGemma-4B 并叠加候选隔离等变集合头，跨 4 器官 37 类达 67.93% MBA，并将选项反转翻转率压至 0.21%。",
+      "url": "https://arxiv.org/abs/2612.34670"
     }
   ],
   "timeline": [
@@ -2036,12 +2256,23 @@
       "date": "2026-12-15",
       "era": "Second-Gen Frontier Wave",
       "lane": "Hosted APIs",
-      "title_en": "Gemini Decision 2 (#1 AA @ 79), NVIDIA Nemotron-3.5-8B & Cloudflare Clef 2",
-      "title_zh": "Gemini Decision 2（AA 并列第一 79）、NVIDIA Nemotron-3.5-8B 与 Cloudflare Clef 2",
-      "desc_en": "Google launches Gemini Decision 2 (+13 pts to 79 on AA DI v2.1, 120–170 ms, $0.10/M); NVIDIA releases 8.49B bidirectional Nemotron-3.5-Decision (18.3 ms NVFP4); Cloudflare ships Apache-2.0 Clef 2 (Qwen4-35B-A3B, 32 images); DI 0.4.1 grows to 383 text + 104 vision models.",
-      "desc_zh": "Google 发布 Gemini Decision 2（AA 跃升 +13 分至 79，120–170 ms）；NVIDIA 开源 8.49B 双向 Nemotron-3.5-Decision（NVFP4 18.3 ms）；Cloudflare 开源 Clef 2（Qwen4 MoE，32 图）；DI 0.4.1 增至 383 文本 + 104 视觉模型。",
+      "title_en": "Gemini Decision 2 (78.6 AA), NVIDIA Nemotron-3.5-8B & Cloudflare Clef 2",
+      "title_zh": "Gemini Decision 2（AA 78.6）、NVIDIA Nemotron-3.5-8B 与 Cloudflare Clef 2",
+      "desc_en": "Google launches Gemini Decision 2 (+13 pts to 78.6/79 on AA DI v2.1, 123 ms, $0.10/M); NVIDIA releases 8.49B bidirectional Nemotron-3.5-Decision (18.3 ms NVFP4); Cloudflare ships Apache-2.0 Clef 2 (Qwen4-35B-A3B, 32 images).",
+      "desc_zh": "Google 发布 Gemini Decision 2（AA 跃升 +13 分至 78.6/79，123 ms）；NVIDIA 开源 8.49B 双向 Nemotron-3.5-Decision（NVFP4 18.3 ms）；Cloudflare 开源 Clef 2（Qwen4 MoE，32 图）。",
       "score": 74.78,
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    {
+      "date": "2026-12-21",
+      "era": "LTS & Two-Speed Maturation",
+      "lane": "Benchmarks & Audits",
+      "title_en": "Jev 1.16 LTSafe, GLiDE v1.3 (#1 AA 79.1), JDI 1.6 (0.99% Vision ECE) & Dec-21 Audits",
+      "title_zh": "Jev 1.16 首个 LTSafe、GLiDE v1.3（AA #1 79.1）、JDI 1.6 视觉首破 1% ECE 与 12 月末深度论文潮",
+      "desc_en": "TypeSafe ships 24-month LTSafe Jev 1.16 (+6.01 pts to 66.25 DI ref); DI 0.4.1 surpasses 406 text + 107 vision models (Duumvir #1, Apache-2.0 REAX 1.5 @ 62 ms, JDI 1.6 Vision #1 @ 78.39 / 0.99% ECE); Fastino GLiDE v1.3 leads AA at 79.14; arXiv wave delivers One Model Two Speeds, S1Skills (31×), PACT watermarking & slot-2 bias audits.",
+      "desc_zh": "TypeSafe 发布 24 个月长周期 Jev 1.16（DI 参考分跃升 +6.01 至 66.25）；DI 0.4.1 突破 406 文本 + 107 视觉模型（REAX 1.5 62ms、JDI 1.6 视觉 78.39 / 0.99% ECE）；Fastino GLiDE v1.3 登顶 AA（79.14）；arXiv 密集发表双速自蒸馏、S1Skills（31×）、PACT 水印与 2 号槽偏置审计。",
+      "score": 74.31,
+      "url": "https://docs.typesafe.ai/changelog"
     }
   ],
   "sota_trajectory": [
@@ -2083,20 +2314,38 @@
     },
     {
       "date": "2026-12-04",
-      "label": "REAX 1.4 (Ensemble)",
+      "label": "REAX 1.4 (Peak)",
       "score": 74.78,
-      "note": "DI 0.4.1 #1 (1.86% ECE, 88.6B)"
+      "note": "DI 0.4.1 peak (superseded by 62ms REAX 1.5; active #1 Duumvir 74.31)"
     }
   ],
   "aa_highlights": [
     {
-      "model": "Gemini Decision 2 (Tied #1)",
-      "maker": "Google DeepMind",
-      "score": 79.0,
+      "model": "GLiDE v1.3 (#1 Unrounded · 79)",
+      "maker": "Fastino AI",
+      "score": 79.1,
       "brier": null,
-      "cost_1m_tasks": "$0.10/M in",
-      "latency": "120–170 ms",
-      "note": "+13 pts over v1; 5 modalities (100 PDFs <1s, direct audio)"
+      "cost_1m_tasks": "$142",
+      "latency": "351 ms",
+      "note": "79.14 unrounded; 5.5× cheaper than v1.2 ($780), text+image 66K ctx"
+    },
+    {
+      "model": "Gemini Decision 2 (Tied #1 · 79)",
+      "maker": "Google DeepMind",
+      "score": 78.6,
+      "brier": 0.14,
+      "cost_1m_tasks": "$341 ($0.10/M)",
+      "latency": "123 ms",
+      "note": "78.63 (+13 vs v1); fastest frontier model, 5 modalities, clamp removed"
+    },
+    {
+      "model": "SubQ Snap 1.3 (#3 · 393K Ctx)",
+      "maker": "Subquadratic",
+      "score": 76.9,
+      "brier": null,
+      "cost_1m_tasks": "$137",
+      "latency": "138 ms",
+      "note": "Largest context (393K via linear SSA); order-invariant inference"
     },
     {
       "model": "Claude Haiku 5.5 (max effort, LLM ref)",
@@ -2105,61 +2354,43 @@
       "brier": 0.205,
       "cost_1m_tasks": "$6,218",
       "latency": "32,000 ms",
-      "note": "47× cost & 169× slower than d1.3-ultra"
+      "note": "45× cost & 260× slower than Gemini Decision 2 / SubQ Snap 1.3"
     },
     {
-      "model": "d1.3-ultra (Top Value)",
+      "model": "d1.3-ultra (Active Top Value)",
       "maker": "Liquid AI",
       "score": 76.4,
       "brier": 0.148,
       "cost_1m_tasks": "$133",
       "latency": "191 ms",
-      "note": "Matches max-effort LLM at 2.1% cost; 99.85% ClaimBench"
+      "note": "Active GA (legacy d1/d1.1 deprecated); 99.85% ClaimBench"
     },
     {
-      "model": "Bison 31B (Best Calibrated)",
+      "model": "Bison-1 (Top Open-Weights AA)",
       "maker": "Base Labs",
-      "score": 73.3,
+      "score": 75.9,
       "brier": 0.141,
-      "cost_1m_tasks": "Hosted",
+      "cost_1m_tasks": "Hosted / Open",
       "latency": "—",
-      "note": "Best Brier (0.141) & #1 When2Call (98.4)"
+      "note": "Best open-weights AA score & best Brier (0.141); #1 When2Call (98.4)"
     },
     {
       "model": "Perplexity Decider v1.3 (Apache-2.0)",
       "maker": "Perplexity AI",
-      "score": 70.0,
+      "score": 70.4,
       "brier": null,
-      "cost_1m_tasks": "$0.02/M in",
+      "cost_1m_tasks": "$68 ($0.02/M)",
       "latency": "139 ms GPU",
-      "note": "Open Qwen3.8-27B weights + $0.02/M hosted API"
+      "note": "99.80% ClaimBench (#3/35); open Qwen3.8-27B weights"
     },
     {
-      "model": "Microsoft-Decision-1.1",
-      "maker": "Microsoft",
+      "model": "Microsoft-Decision-1.1 / Nemotron-3.5 / Jev",
+      "maker": "MS / NVIDIA / TypeSafe",
       "score": 68.0,
       "brier": null,
-      "cost_1m_tasks": "$140 ($0.042/M)",
-      "latency": ">2× v1",
-      "note": "Gemma-4-26B-A4B MoE, up +6 vs v1"
-    },
-    {
-      "model": "Nemotron-3.5-Decision-8B (NVFP4)",
-      "maker": "NVIDIA",
-      "score": 66.0,
-      "brier": null,
-      "cost_1m_tasks": "$0.042/M (DI)",
-      "latency": "18.3 ms GPU",
-      "note": "8.49B bidirectional open weights; scores uncalibrated (recalibrate!)"
-    },
-    {
-      "model": "Jev 1.14 (Fastest Hosted Ref)",
-      "maker": "TypeSafe AI",
-      "score": 66.0,
-      "brier": null,
-      "cost_1m_tasks": "$156 ($0.042/M)",
-      "latency": "92 ms",
-      "note": "Fastest per-task hosted API on AA DI v2.1 (Dec 9)"
+      "cost_1m_tasks": "$140–$156",
+      "latency": "92–98 ms",
+      "note": "MS 1.1: 68; Nemotron-3.5-8B: 66 (98 ms DeepInfra); Jev 1.14: 66 (92 ms)"
     }
   ],
   "architecture_plates": [
@@ -2312,36 +2543,36 @@
     {
       "id": "T01",
       "title_en": "From 'Zero-Decode Hype' to Architectural Convergence (Gemma-4-31B & Qwen3.8-27B vs. Bidirectional 8B)",
-      "title_zh": "从“零解码热潮”走向骨干收敛：31B/27B 统治精度前沿，8B 双向底座冲击毫秒极限",
-      "evidence": "In DI 0.4.1 (383 models), Gemma-4-31B-it and Qwen3.8-27B dominate the top-20 (REAX 1.4 @ 74.78, Kestrel 27B @ 71.40 / 1.77% ECE), while NVIDIA's bidirectional Nemotron-3.5-Decision-8B hits 18.3 ms NVFP4 (56.53 Full / 66 AA).",
-      "evidence_zh": "在 DI 0.4.1（383 模型）中，Gemma-4-31B 与 Qwen3.8-27B 主导前 20（REAX 1.4 74.78，Kestrel 27B 71.40 / 1.77% ECE），同时 NVIDIA 双向 8.49B Nemotron-3.5 在 NVFP4 下跑出 18.3 ms。",
+      "title_zh": "从“零解码热潮”走向骨干收敛：31B/27B 统治精度前沿，8B 双向与 62ms 集成重塑效率",
+      "evidence": "In DI 0.4.1 (406 models), Gemma-4-31B-it and Qwen3.8-27B dominate the top-20 (Duumvir #1 @ 74.31, Apache-2.0 REAX 1.5 @ 74.03 / 62 ms, Seligo2 & H2O v2.0 @ 1.34% ECE), while NVIDIA's bidirectional Nemotron-3.5-8B hits 18.3 ms.",
+      "evidence_zh": "在 DI 0.4.1（406 模型）中，Gemma-4-31B 与 Qwen3.8-27B 主导前 20（Duumvir 74.31，REAX 1.5 74.03 @ 62 ms，Seligo2 与 H2O v2.0 均达 1.34% ECE），NVIDIA 8.49B 双向底座达 18.3 ms。",
       "falsifier_en": "Falsified if a native <2B encoder exceeds 70+ Full on private unseen domains without distillation from 30B+ decoders.",
       "falsifier_zh": "若 <2B 原生双向编码器在无大模型蒸馏下于私有新域突破 70+ Full，则该判断被证伪。"
     },
     {
       "id": "T02",
-      "title_en": "The Commoditization of Hosted Decision Pricing ($0.01–$0.24/M Input, Free Output)",
-      "title_zh": "托管决策 API 价格全面商品化（$0.01–$0.24/M 输入，输出全免）",
-      "evidence": "Perplexity Flash ($0.01), Perplexity/Liquid ($0.02), TypeSafe/Microsoft/DeepInfra Nemotron ($0.042), OpenAI/Google Gemini Decision 2 ($0.10, AA #1 @ 79), and Cloudflare Clef 2 ($0.24) all bill input only.",
-      "evidence_zh": "Perplexity Flash（$0.01）、Perplexity/Liquid（$0.02）、TypeSafe/微软/DeepInfra（$0.042）、OpenAI 与 Google Gemini Decision 2（$0.10，AA 并列第一 79）及 Cloudflare Clef 2（$0.24）全面仅按输入计费。",
+      "title_en": "The Commoditization of Hosted Decision Pricing ($0.01–$0.24/M Input, Free Output & LTSafe SLAs)",
+      "title_zh": "托管决策 API 定价商品化与企业级长周期支持（LTSafe 24 个月保障）",
+      "evidence": "Perplexity ($68/1M tasks), Liquid ($133), SubQ Snap 1.3 ($137), Fastino GLiDE v1.3 ($142 — down 5.5× from v1.2, #1 AA @ 79.1), Nace Drex v2 ($0.04/M), and Gemini Decision 2 ($341, 78.6 AA) all bill input only; Jev 1.16 adds 24-month LTSafe.",
+      "evidence_zh": "Perplexity（$68/百万任务）、Liquid（$133）、SubQ Snap 1.3（$137）、Fastino GLiDE v1.3（$142，降价 5.5 倍登顶 AA 79.1）与 Gemini Decision 2 全部仅按输入计费；Jev 1.16 率先推出 24 个月 LTSafe 周期。",
       "falsifier_en": "Falsified if major vendors re-introduce output/reasoning token surcharges for default single-pass decision endpoints.",
       "falsifier_zh": "若主流厂商在默认单次前向决策接口重新引入输出或思考 token 计费，则被证伪。"
     },
     {
       "id": "T03",
-      "title_en": "Standardization of the Control Plane: /v1/systemone, Procedural Graphs & OpenTelemetry",
-      "title_zh": "控制面与代理编排标准化：/v1/systemone、流程图（DeciderGraph）与技能路由",
-      "evidence": "Native support in HF pipeline('decision'), SGLang, Ollama, llama.cpp, MediaPipe, NVIDIA Switchyard, decision-cascade, and OpenInference; DeciderGraph (2612.12067) cuts agent cost 9–170× and gwskills (2612.10543) lifts skill loading 8%→96%.",
-      "evidence_zh": "HF pipeline、SGLang、llama.cpp、Switchyard 与 decision-cascade 全面支持；DeciderGraph（2612.12067）将智能体成本直降 9–170×，gwskills（2612.10543）将技能加载从 8% 恢复至 96%。",
+      "title_en": "Standardization of the Control Plane: /v1/systemone, MCP Gates & 10K-Skill Routers",
+      "title_zh": "控制面与代理编排标准化：/v1/systemone、MCP 命令门控与万级技能路由",
+      "evidence": "Native support in HF pipeline('decision'), SGLang, llama.cpp, Nace MCP + Claude Code/OpenCode/Pi gates, and JevOss; S1Skills (2612.33864) picks from 10,000 skills 31× faster than LLM judges (+18–23% reward) and DeciderGraph cuts cost 9–170×.",
+      "evidence_zh": "HF pipeline、SGLang、Nace MCP 与 Claude Code/OpenCode 门控全面落地；S1Skills（2612.33864）在万级技能库快于 LLM Judge 31 倍（端到端奖励 +18–23%），DeciderGraph 降本 9–170×。",
       "falsifier_en": "Falsified if vendor schema fragmentation (noul vs predicate vs uncalibrated confidence) breaks portable multi-provider routers.",
       "falsifier_zh": "若厂商原语与置信语义分裂导致跨厂商路由无法保持行为可移植，则被证伪。"
     },
     {
       "id": "T04",
-      "title_en": "The Mechanistic Reckoning: Constant Offsets, Lenient Judges & Fair Baselines",
-      "title_zh": "机理清算深化：常量偏移、宽容判官（37% 误放）与公平基线成为硬门槛",
-      "evidence": "arXiv:2611.39674 found one prompt-independent offset explains most gains across 31 open releases; Scale AI (2612.12159) found Jev accepts 37% of wrong answers it solves itself; 2610.32318 showed reranker FT beats decision FT by 5–29 nDCG up to 9B.",
-      "evidence_zh": "2611.39674 揭示单个常量偏移解释大部分开源微调收益；Scale AI（2612.12159）测出 Jev 误放 37% 自身能解对的错答；2610.32318 证明 9B 以下重排微调大幅领先决策微调。",
+      "title_en": "The Mechanistic Reckoning: Constant Offsets, Slot-2 Bias & CoT Judge Reversals",
+      "title_zh": "机理清算深化：常量偏移、2 号槽隐蔽偏置与 CoT 判官反超边界",
+      "evidence": "2611.39674 found one offset explains open FT gains; 2612.34397 uncovered slot-2 bias invisible to primacy/recency tests (~20% item flips); 2612.33819 showed Clef beats 1-token Qwen on bias, but CoT 27B reverses accuracy (90.1% vs 77.5%) and popularity bias.",
+      "evidence_zh": "2611.39674 揭示单常量偏移；2612.34397 发现传统首尾检验漏检的“2 号槽偏好”（约 1/5 样本翻转）；2612.33819 证实 Clef 虽优于单 token 底座，但 27B CoT 底座在准确率与抗从众偏置上反超。",
       "falsifier_en": "Falsified if controlled ablations consistently demonstrate >5 pt gains over matched-backbone option readout after removing constant logit offsets.",
       "falsifier_zh": "若剔除常量 logit 偏移后，决策专用微调在同等底座对照下仍普遍领先纯读出 >5 分，则被证伪。"
     },
@@ -2374,37 +2605,37 @@
     },
     {
       "id": "T08",
-      "title_en": "Prefill-Time Scaling (JevPTS) & 'System 1.5' Adaptive Escalation",
-      "title_zh": "预填充时扩展（JevPTS）与“System 1.5”自适应升级合流",
-      "evidence": "JevPTS (2612.15110) scales accuracy inside ONE forward pass (+29/32 scores, 0 output tokens); Granite Switch (shared-KV aLoRA) and inkling-2-mini (looped conformal gating) unify fast/slow paths to defeat 81.2% prompt injection.",
-      "evidence_zh": "JevPTS（2612.15110）实现零输出 token 的单次前向扩展（32 项升 29 项）；Granite Switch 与 inkling-2 打通共享 KV 与循环共形升级闭环。",
-      "falsifier_en": "Falsified if single-copy zero-decode models match JevPTS + System 1.5 CoT fallback on adversarial injection & multi-step verification.",
-      "falsifier_zh": "若单份零解码模型在对抗注入与多步核验上追平 JevPTS + System 1.5，则被证伪。"
+      "title_en": "Two-Speed Self-Distillation, Prefill Scaling (JevPTS) & 'System 1.5' Escalation",
+      "title_zh": "一模型双速自蒸馏、预填充扩展（JevPTS）与“System 1.5”升级合流",
+      "evidence": "One Model, Two Speeds (2612.31084) self-distills reasoning marginals into calibrated single-pass modes; GLiDE (2611.26509) loops 24/64 layers; JevPTS (2612.15110) lifts 29/32 scores at 0 output tokens; Granite Switch & inkling-2 unify fast/slow escalation.",
+      "evidence_zh": "2612.31084 将推理边缘分布自蒸馏为同一模型的校准快模式；GLiDE 循环 24/64 层；JevPTS 零输出 token 提升 29/32 项；Granite Switch 与 inkling-2 打通快慢思考升级闭环。",
+      "falsifier_en": "Falsified if single-copy zero-decode models match two-speed / System 1.5 CoT fallback on adversarial injection & multi-step verification.",
+      "falsifier_zh": "若单份零解码模型在对抗注入与多步核验上追平双速与 System 1.5，则被证伪。"
     },
     {
       "id": "T09",
-      "title_en": "Omni-Modal Decisions Across Vision, Live Audio, Video, PDFs & Grounded GUI",
-      "title_zh": "全模态全面开花：视觉、实时通话音频、视频、PDF 与 GUI 接地",
-      "evidence": "Vision DI 0.4 tracks 104 models (top 76.77); Gemini Decision 2 scans 100 PDFs in <1s and routes raw audio (AA 79); Decibel-30B & PolyAI Dialog-DCN-1 bring Apache-2.0 live-call audio decisions; VLX-Decide grounds boxes/GUI/video spans.",
-      "evidence_zh": "视觉榜达 104 模型（榜首 76.77）；Gemini Decision 2 <1s 扫 100 份 PDF 且原生音频路由；Decibel 与 Dialog-DCN-1 开源实时通话音频决策；VLX-Decide 接地框选/GUI/视频片段。",
+      "title_en": "Omni-Modal Decisions Across Vision (0.99% ECE), Calls (DECIDE), Pathology & PDFs",
+      "title_zh": "全模态全面成熟：视觉首破 1% ECE、真实通话基准（DECIDE）、数字病理与 PDF",
+      "evidence": "Vision DI 0.4 tracks 107 models (JDI 1.6 #1 @ 78.39 / 0.99% ECE); Gemini Decision 2 hits 78.6 AA in 123 ms; DECIDE (2612.28106) benchmarks 4,867 live-call audio questions; BridgeJEV (2612.34670) hits 0.21% flip rate on pathology.",
+      "evidence_zh": "视觉榜达 107 模型（JDI 1.6 以 78.39 / 0.99% ECE 登顶）；Gemini Decision 2 123ms 跑出 AA 78.6；DECIDE（2612.28106）评测 4,867 道通话决策；BridgeJEV 病理翻转率降至 0.21%。",
       "falsifier_en": "Falsified if vision/audio suffix-flip and under-additivity flaws (2611.28535, 2611.30096) prevent production adoption outside narrow demos.",
       "falsifier_zh": "若视觉位置翻转（41%）与欠可加性缺陷长期无法修复导致生产落地受阻，则被证伪。"
     },
     {
       "id": "T10",
-      "title_en": "Security Realism: Type Safety ≠ Permission Boundary & Shared-Backbone Risk",
-      "title_zh": "安全现实主义：类型安全非权限边界，警惕“共享底座代理攻击”",
-      "evidence": "2611.38709 found 1,359 flaws across 523 apps; 2611.09264 showed 97.5–99.9% default steering; 2612.11370 proved shared-backbone decision models act as cheap surrogates to jailbreak & distill flagship LLMs.",
-      "evidence_zh": "2611.38709 发现 1,359 处应用漏洞；默认选项可 97.5–99.9% 操纵决策；2612.11370 证实共享底座决策模型可成为攻击主力 LLM 的廉价代理。",
+      "title_en": "Security & IP Realism: Permission Sandboxes, Surrogate Attacks & PACT Watermarking",
+      "title_zh": "安全与版权现实主义：硬权限沙箱、共享底座代理攻击与 PACT 水印溯源",
+      "evidence": "2611.38709 found 1,359 flaws across 523 apps; 2612.11370 proved shared-backbone decision models act as cheap surrogates to jailbreak/distill LLMs; PACT (2612.34308) introduces the first action-level watermarking for System One IP protection.",
+      "evidence_zh": "2611.38709 发现 1,359 处应用漏洞；2612.11370 证实共享底座代理攻击风险；PACT（2612.34308）率先推出仅凭下游动作即可检验的 System One 版权水印。",
       "falsifier_en": "Falsified if adversarial training, backbone separation, and Provenance Gates push unseen injection/surrogate transfer below 1%.",
       "falsifier_zh": "若对抗训练、底座隔离与 Provenance Gate 能将未知注入与代理迁移率稳定压至 1% 以下，则被证伪。"
     },
     {
       "id": "T11",
-      "title_en": "Vertical Specialists & Edge Micro-Models Win Production TCO",
-      "title_zh": "垂直专精模型与端侧微模型赢下生产 TCO",
-      "evidence": "Telecom OTel-2.0 (>1.8M DL), clinical MANTA, SWE aiXdecision-4B, fintech Question-Bottleneck Scoring (2612.15884), Gyra (421M CLI guard), and TinyDecide (10M on 8 MB ESP32-S3 MCU) prove domain-fitted compactness wins.",
-      "evidence_zh": "电信 OTel-2.0、医疗 MANTA、编程 aiXdecision-4B、金融问题瓶颈打分（2612.15884）、Gyra 命令行护栏与 10M 单片机 TinyDecide 印证垂直紧凑路线的成本优势。",
+      "title_en": "Vertical Specialists & Physician-Validated Judges Win Production TCO",
+      "title_zh": "垂直专精模型与临床级评审员赢下生产 TCO（降本 71 倍）",
+      "evidence": "2612.09244 validated Jev 1.14 on 8,496 physician-graded clinical rubrics (98.0% vs Gemini 3.8 Flash 94.0%, $0.21 vs $15.00); OTel-2.0, MANTA, BridgeJEV, aiXdecision-4B, fintech QBS (2612.15884) & TinyDecide prove vertical TCO wins.",
+      "evidence_zh": "2612.09244 在 8,496 项医生验证评审中测出 Jev 达 98.0% 一致率（优于 LLM 判官 94.0%，成本降 71 倍）；电信、医疗、病理、编程与金融垂直落地全面开花。",
       "falsifier_en": "Falsified if zero-shot hosted frontier APIs close the domain-specific calibration gap to <1% ECE without customer fine-tuning.",
       "falsifier_zh": "若零样本商用 API 无需领域微调即可在垂直业务达到 <1% ECE，则被证伪。"
     },
@@ -2420,29 +2651,29 @@
   ],
   "decision_index_text": {
     "edition": "Decision Index 0.4.1",
-    "commit": "bc93d1d519daa7151ea620382197a748a0c63481",
-    "snapshot_utc": "2026-12-15T16:03:45Z",
-    "total_models": 383,
+    "commit": "3c7e6c3ed710f9995345da20ad86d1b8a20a3299",
+    "snapshot_utc": "2026-12-21T21:32:54Z",
+    "total_models": 406,
     "requests": 110201,
     "panel_benchmarks": 37,
     "formula": "0.60 × Private Same-Skills + 0.40 × Private New-Domains (equated to public scale via untuned stock models; public benchmarks shown alongside with 0% weight in Full).",
     "hardware": "1 x NVIDIA RTX PRO 6000",
-    "median_score": 47,
-    "top_score": 74.78,
-    "top_model": "REAX 1.4",
+    "median_score": 47.69,
+    "top_score": 74.31,
+    "top_model": "Duumvir Decider (31B)",
     "jev_reference": {
       "rank": null,
       "is_reference": true,
-      "engine": "jev-1.14.0",
-      "name": "Jev 1.14",
+      "engine": "jev-1.16.0",
+      "name": "Jev 1.16",
       "org": "TypeSafe AI",
-      "full_score": 60.24,
-      "public_score": 60.7,
-      "raw_score": 69.98,
-      "ece_pct": 7.99,
-      "brier": 0.3567,
-      "median_ms": 196,
-      "p95_ms": 296.8,
+      "full_score": 66.25,
+      "public_score": 64.57,
+      "raw_score": 73.08,
+      "ece_pct": 8.77,
+      "brier": 0.3431,
+      "median_ms": 189.5,
+      "p95_ms": 322.4,
       "kind": "hosted API",
       "technique": "undisclosed (hosted)",
       "base_model": "Undisclosed",
@@ -2454,19 +2685,19 @@
     "base_distribution": [
       {
         "base": "Qwen/Qwen3.8-27B",
-        "count": 46
+        "count": 52
       },
       {
         "base": "Qwen/Qwen3.5-4B",
-        "count": 45
+        "count": 47
       },
       {
         "base": "google/gemma-4-31B-it",
-        "count": 40
+        "count": 41
       },
       {
         "base": "Qwen/Qwen3.5-9B",
-        "count": 28
+        "count": 29
       },
       {
         "base": "Qwen/Qwen3.5-0.8B",
@@ -2474,19 +2705,19 @@
       },
       {
         "base": "Qwen/Qwen3.5-2B",
-        "count": 18
+        "count": 20
+      },
+      {
+        "base": "Other/Multi",
+        "count": 19
       },
       {
         "base": "Qwen/Qwen3.5-4B-Base",
         "count": 15
       },
       {
-        "base": "Other/Multi",
-        "count": 15
-      },
-      {
         "base": "google/gemma-4-26B-A4B-it",
-        "count": 12
+        "count": 13
       },
       {
         "base": "google/gemma-4-E4B-it",
@@ -2496,19 +2727,19 @@
     "kind_distribution": [
       {
         "kind": "full fine-tune",
-        "count": 231
+        "count": 239
       },
       {
         "kind": "LoRA",
-        "count": 69
+        "count": 73
       },
       {
         "kind": "inference technique",
-        "count": 40
+        "count": 48
       },
       {
         "kind": "LoRA + head",
-        "count": 38
+        "count": 40
       },
       {
         "kind": "head / adapter",
@@ -2516,7 +2747,7 @@
       },
       {
         "kind": "hosted API",
-        "count": 1
+        "count": 2
       },
       {
         "kind": "unknown",
@@ -2526,11 +2757,11 @@
     "technique_distribution": [
       {
         "technique": "autoregressive",
-        "count": 325
+        "count": 344
       },
       {
         "technique": "encoder",
-        "count": 49
+        "count": 52
       },
       {
         "technique": "diffusion",
@@ -2538,7 +2769,7 @@
       },
       {
         "technique": "unknown",
-        "count": 2
+        "count": 3
       },
       {
         "technique": "GLiNER2",
@@ -2557,26 +2788,6 @@
       {
         "rank": 1,
         "is_reference": false,
-        "engine": "reax-1.4",
-        "name": "REAX 1.4",
-        "org": "Community",
-        "full_score": 74.78,
-        "public_score": 75.63,
-        "raw_score": 81.33,
-        "ece_pct": 1.86,
-        "brier": 0.2299,
-        "median_ms": 155,
-        "p95_ms": 922.4,
-        "kind": "inference technique",
-        "technique": "autoregressive",
-        "base_model": "Multi / Undisclosed",
-        "served_params": 88631507912,
-        "params_label": "88.63B",
-        "url": "https://huggingface.co/decisionmodels/REAX-1.4"
-      },
-      {
-        "rank": 2,
-        "is_reference": false,
         "engine": "duumvir-decider",
         "name": "Duumvir Decider (31B)",
         "org": "Community",
@@ -2593,6 +2804,26 @@
         "served_params": 35683088876,
         "params_label": "35.68B",
         "url": "https://huggingface.co/tardellirs/duumvir-decider"
+      },
+      {
+        "rank": 2,
+        "is_reference": false,
+        "engine": "reax-1.5",
+        "name": "REAX 1.5",
+        "org": "Community",
+        "full_score": 74.03,
+        "public_score": 75.48,
+        "raw_score": 81.19,
+        "ece_pct": 2.06,
+        "brier": 0.2341,
+        "median_ms": 62,
+        "p95_ms": 612,
+        "kind": "inference technique",
+        "technique": "autoregressive",
+        "base_model": "Multi / Undisclosed",
+        "served_params": 88627460552,
+        "params_label": "88.63B",
+        "url": "https://huggingface.co/decisionmodels/REAX-1.5"
       },
       {
         "rank": 3,
@@ -2797,6 +3028,26 @@
       {
         "rank": 13,
         "is_reference": false,
+        "engine": "if-yfxj-27b-v4",
+        "name": "IF-YFXJ-27B v4",
+        "org": "Community",
+        "full_score": 71.79,
+        "public_score": 74.33,
+        "raw_score": 80.42,
+        "ece_pct": 2.46,
+        "brier": 0.2259,
+        "median_ms": 77.4,
+        "p95_ms": 842.9,
+        "kind": "inference technique",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 27356728560,
+        "params_label": "27.36B",
+        "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v4"
+      },
+      {
+        "rank": 14,
+        "is_reference": false,
         "engine": "flexdm-lora-2.1-gemma-4-31b",
         "name": "FlexDM-LoRA 2.1 · Gemma-4-31B",
         "org": "Community",
@@ -2815,27 +3066,27 @@
         "url": "https://huggingface.co/1000luca/FlexDM-LoRA-v2.1"
       },
       {
-        "rank": 14,
+        "rank": 15,
         "is_reference": false,
-        "engine": "apus-reflex2.2-jd400",
-        "name": "APUS Reflex 2.2 (27B)",
+        "engine": "apus-reflex2.2-think",
+        "name": "APUS Reflex 2.2 Think (27B)",
         "org": "Community",
-        "full_score": 71.55,
-        "public_score": 73.91,
-        "raw_score": 80.15,
-        "ece_pct": 4.21,
+        "full_score": 71.61,
+        "public_score": 74.45,
+        "raw_score": 80.55,
+        "ece_pct": 4.3,
         "brier": 0.2425,
-        "median_ms": 114,
-        "p95_ms": 1260.3,
+        "median_ms": 96.4,
+        "p95_ms": 2749.2,
         "kind": "inference technique",
         "technique": "autoregressive",
         "base_model": "Qwen/Qwen3.8-27B",
         "served_params": 26895998464,
         "params_label": "26.90B",
-        "url": "https://huggingface.co/gump2049/APUS_Reflex2.2"
+        "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Think"
       },
       {
-        "rank": 15,
+        "rank": 16,
         "is_reference": false,
         "engine": "sieve-31b-v4",
         "name": "Sieve 31B v4",
@@ -2855,7 +3106,27 @@
         "url": "https://huggingface.co/sthanika-ai/Sieve-31B-v4"
       },
       {
-        "rank": 16,
+        "rank": 17,
+        "is_reference": false,
+        "engine": "apus-reflex2.2-loop",
+        "name": "APUS Reflex 2.2 Loop (27B)",
+        "org": "Community",
+        "full_score": 71.41,
+        "public_score": 74.01,
+        "raw_score": 80.23,
+        "ece_pct": 4.42,
+        "brier": 0.2428,
+        "median_ms": 111.7,
+        "p95_ms": 1306.2,
+        "kind": "inference technique",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 26968785024,
+        "params_label": "26.97B",
+        "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Loop"
+      },
+      {
+        "rank": 18,
         "is_reference": false,
         "engine": "kestrel-27b-v1",
         "name": "Kestrel 27B v1",
@@ -2875,7 +3146,7 @@
         "url": "https://huggingface.co/xiaodu24/Kestrel-27B-v1"
       },
       {
-        "rank": 17,
+        "rank": 19,
         "is_reference": false,
         "engine": "cerno-31b-v1",
         "name": "Cerno 31B v1",
@@ -2895,7 +3166,7 @@
         "url": "https://huggingface.co/apertixai/cerno-31b-v1"
       },
       {
-        "rank": 18,
+        "rank": 20,
         "is_reference": false,
         "engine": "munku",
         "name": "munku (Gemma 4 31B)",
@@ -2915,27 +3186,47 @@
         "url": "https://huggingface.co/plantwaterer/munku"
       },
       {
-        "rank": 19,
+        "rank": 21,
         "is_reference": false,
-        "engine": "onejev1.6g-31b",
-        "name": "OneJev1.6g-31B",
-        "org": "OmniJev",
-        "full_score": 70.86,
-        "public_score": 69.82,
-        "raw_score": 76.93,
-        "ece_pct": 7.26,
-        "brier": 0.2699,
-        "median_ms": 94.5,
-        "p95_ms": 629.3,
+        "engine": "sleabhac",
+        "name": "sleabhac (Qwen3.8 27B)",
+        "org": "Community",
+        "full_score": 71.1,
+        "public_score": 71.97,
+        "raw_score": 78.61,
+        "ece_pct": 5.19,
+        "brier": 0.2668,
+        "median_ms": 372.8,
+        "p95_ms": 3091.9,
         "kind": "full fine-tune",
         "technique": "autoregressive",
-        "base_model": "google/gemma-4-31B-it",
-        "served_params": 31273088876,
-        "params_label": "31.27B",
-        "url": "https://huggingface.co/OmniJev/OneJev1.6g-31B"
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 27356728560,
+        "params_label": "27.36B",
+        "url": "https://huggingface.co/plantwaterer/sleabhac"
       },
       {
-        "rank": 20,
+        "rank": 22,
+        "is_reference": false,
+        "engine": "if-yfxj-32b-v2",
+        "name": "IF-YFXJ-32B v2",
+        "org": "Community",
+        "full_score": 70.95,
+        "public_score": 73.32,
+        "raw_score": 79.61,
+        "ece_pct": 2.65,
+        "brier": 0.2602,
+        "median_ms": 115.5,
+        "p95_ms": 756,
+        "kind": "inference technique",
+        "technique": "autoregressive",
+        "base_model": "google/gemma-4-31B-it",
+        "served_params": 31273086512,
+        "params_label": "31.27B",
+        "url": "https://huggingface.co/peng12345/IF-YFXJ-32B-v2"
+      },
+      {
+        "rank": 23,
         "is_reference": false,
         "engine": "turion-jev-31b",
         "name": "Turion Jev 31B",
@@ -2955,7 +3246,7 @@
         "url": "https://huggingface.co/turion-ai/turion-jev-31b"
       },
       {
-        "rank": 21,
+        "rank": 24,
         "is_reference": false,
         "engine": "pku-kcl-meteor-27b-v1.5",
         "name": "PKU-KCL-Meteor-27B v1.5",
@@ -2975,7 +3266,7 @@
         "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-27B"
       },
       {
-        "rank": 22,
+        "rank": 25,
         "is_reference": false,
         "engine": "eshbar-lulilla",
         "name": "eshbar-lulilla (Gemma 4 31B)",
@@ -2995,7 +3286,7 @@
         "url": "https://huggingface.co/plantwaterer/eshbar-lulilla"
       },
       {
-        "rank": 23,
+        "rank": 26,
         "is_reference": false,
         "engine": "jeffan-27b-1211",
         "name": "Jeffan-27B-1211",
@@ -3015,7 +3306,27 @@
         "url": "https://huggingface.co/tattrongvu/Jeffan-27B-1211"
       },
       {
-        "rank": 24,
+        "rank": 27,
+        "is_reference": false,
+        "engine": "seligo2-31b",
+        "name": "Seligo2-31B",
+        "org": "OmniJev",
+        "full_score": 70.21,
+        "public_score": 73.58,
+        "raw_score": 79.73,
+        "ece_pct": 1.34,
+        "brier": 0.2354,
+        "median_ms": 78.2,
+        "p95_ms": 549.5,
+        "kind": "full fine-tune",
+        "technique": "autoregressive",
+        "base_model": "google/gemma-4-31B-it",
+        "served_params": 31273086512,
+        "params_label": "31.27B",
+        "url": "https://huggingface.co/OmniJev/Seligo2-31B"
+      },
+      {
+        "rank": 28,
         "is_reference": false,
         "engine": "vllm-sr-d3-ultra",
         "name": "vLLM-SR d3-ultra (Decision 3.0, 27B)",
@@ -3035,7 +3346,27 @@
         "url": "https://huggingface.co/vllm-sr/d3-ultra"
       },
       {
-        "rank": 25,
+        "rank": 29,
+        "is_reference": false,
+        "engine": "saif-27b-r3",
+        "name": "Saif 27B r3",
+        "org": "Community",
+        "full_score": 70.17,
+        "public_score": 78.25,
+        "raw_score": 83.21,
+        "ece_pct": 4.35,
+        "brier": 0.2101,
+        "median_ms": 126.6,
+        "p95_ms": 1364.2,
+        "kind": "inference technique",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 26895998464,
+        "params_label": "26.90B",
+        "url": "https://huggingface.co/GyrTech/saif-27b-r3"
+      },
+      {
+        "rank": 30,
         "is_reference": false,
         "engine": "stealth-sheep-27b",
         "name": "Stealth Sheep 27B",
@@ -3055,7 +3386,7 @@
         "url": "https://huggingface.co/yabel/stealth-sheep-27b"
       },
       {
-        "rank": 26,
+        "rank": 31,
         "is_reference": false,
         "engine": "nimble-v4-max-v4.1",
         "name": "Bespoke Nimble v4.1 Max (27B)",
@@ -3075,7 +3406,27 @@
         "url": "https://huggingface.co/bespokelabs/Nimble-v4-max"
       },
       {
-        "rank": 27,
+        "rank": 32,
+        "is_reference": false,
+        "engine": "h2o-lightning-27b-v2.0",
+        "name": "H2O Lightning 27B v2.0",
+        "org": "H2O.ai",
+        "full_score": 69.96,
+        "public_score": 70.92,
+        "raw_score": 78.25,
+        "ece_pct": 1.34,
+        "brier": 0.255,
+        "median_ms": 107.7,
+        "p95_ms": 735.8,
+        "kind": "full fine-tune",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 27781427952,
+        "params_label": "27.78B",
+        "url": "https://huggingface.co/h2oai/h2o-lightning-27b"
+      },
+      {
+        "rank": 33,
         "is_reference": false,
         "engine": "h2o-lightning-31b-v1.3.0",
         "name": "H2O Lightning 31B v1.3.0",
@@ -3095,7 +3446,7 @@
         "url": "https://huggingface.co/h2oai/h2o-lightning-31b"
       },
       {
-        "rank": 28,
+        "rank": 34,
         "is_reference": false,
         "engine": "jeffan-31b-1710",
         "name": "Jeffan-31b-1710",
@@ -3115,7 +3466,7 @@
         "url": "https://huggingface.co/tattrongvu/Jeffan-31b-1710"
       },
       {
-        "rank": 29,
+        "rank": 35,
         "is_reference": false,
         "engine": "logits-sigma-1",
         "name": "Logits Sigma-1",
@@ -3135,7 +3486,7 @@
         "url": "https://huggingface.co/logitshq/Logits-Sigma-1"
       },
       {
-        "rank": 30,
+        "rank": 36,
         "is_reference": false,
         "engine": "wemm-decision",
         "name": "WeMM-Decision",
@@ -3155,7 +3506,7 @@
         "url": "https://huggingface.co/Rover00/WeMM-Decision"
       },
       {
-        "rank": 31,
+        "rank": 37,
         "is_reference": false,
         "engine": "liquamen",
         "name": "liquamen (Gemma 4 31B)",
@@ -3175,7 +3526,7 @@
         "url": "https://huggingface.co/plantwaterer/liquamen"
       },
       {
-        "rank": 32,
+        "rank": 38,
         "is_reference": false,
         "engine": "cerno-27b-v1.1",
         "name": "Cerno 27B v1.1",
@@ -3195,7 +3546,27 @@
         "url": "https://huggingface.co/apertixai/cerno-27b-v1.1"
       },
       {
-        "rank": 33,
+        "rank": 39,
+        "is_reference": false,
+        "engine": "starlord-27b-v2.2-evod-preview",
+        "name": "Starlord 27B v2.2 EVoD Preview",
+        "org": "Community",
+        "full_score": 68.91,
+        "public_score": 81.06,
+        "raw_score": 85.38,
+        "ece_pct": 2.33,
+        "brier": 0.1879,
+        "median_ms": 78.1,
+        "p95_ms": 506.3,
+        "kind": "full fine-tune",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 27356728560,
+        "params_label": "27.36B",
+        "url": "https://huggingface.co/vincentjinchuan/Starlord-27B-v2.2-EVoD-preview"
+      },
+      {
+        "rank": 40,
         "is_reference": false,
         "engine": "starlord-27b-v2.1-preview",
         "name": "Starlord 27B v2.1 Preview",
@@ -3215,7 +3586,7 @@
         "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.1-preview"
       },
       {
-        "rank": 34,
+        "rank": 41,
         "is_reference": false,
         "engine": "mammoth-1",
         "name": "baselabs mammoth-1 (27B)",
@@ -3235,7 +3606,7 @@
         "url": "https://huggingface.co/baselabs/mammoth-1"
       },
       {
-        "rank": 35,
+        "rank": 42,
         "is_reference": false,
         "engine": "if-yfxj-27b-v1",
         "name": "IF-YFXJ-27B v1",
@@ -3255,7 +3626,7 @@
         "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v1"
       },
       {
-        "rank": 36,
+        "rank": 43,
         "is_reference": false,
         "engine": "piccolo-27b",
         "name": "Piccolo 27B",
@@ -3275,7 +3646,7 @@
         "url": "https://huggingface.co/agentscope-ai/Piccolo-27B"
       },
       {
-        "rank": 37,
+        "rank": 44,
         "is_reference": false,
         "engine": "ainvest-decision-27b-v1.0",
         "name": "Ainvest-Decision-27B v1.0",
@@ -3295,7 +3666,7 @@
         "url": "https://huggingface.co/Ainvest-World/Ainvest-Decision-27b-v1.0"
       },
       {
-        "rank": 38,
+        "rank": 45,
         "is_reference": false,
         "engine": "oenogarum",
         "name": "oenogarum (Gemma 4 31B)",
@@ -3315,7 +3686,7 @@
         "url": "https://huggingface.co/plantwaterer/oenogarum"
       },
       {
-        "rank": 39,
+        "rank": 46,
         "is_reference": false,
         "engine": "aleria-judge-1.1.2",
         "name": "Aleria Judge 1.1.2 (Gemma 4 31B)",
@@ -3335,7 +3706,7 @@
         "url": "https://github.com/ALERIA-ML/aleria-judge/tree/v1.1.2"
       },
       {
-        "rank": 40,
+        "rank": 47,
         "is_reference": false,
         "engine": "pplx-decider-v1.2",
         "name": "Perplexity Decider v1.2 (27B)",
@@ -3355,7 +3726,7 @@
         "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2"
       },
       {
-        "rank": 41,
+        "rank": 48,
         "is_reference": false,
         "engine": "autotrust-jev-27b-v11",
         "name": "AutoTrust-JEV-27B v1.1",
@@ -3375,7 +3746,7 @@
         "url": "https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1"
       },
       {
-        "rank": 42,
+        "rank": 49,
         "is_reference": false,
         "engine": "startlux-decision-v1.1-27b-instant",
         "name": "StartLux-Decision v1.1 27B",
@@ -3395,7 +3766,7 @@
         "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant"
       },
       {
-        "rank": 43,
+        "rank": 50,
         "is_reference": false,
         "engine": "wildcat-d3-ultra-bf16",
         "name": "Wildcat (d3-ultra)",
@@ -3415,7 +3786,7 @@
         "url": "https://huggingface.co/BoldingBuilds/Wildcat-d3-ultra-bf16"
       },
       {
-        "rank": 44,
+        "rank": 51,
         "is_reference": false,
         "engine": "pplx-decider-v1.3",
         "name": "Perplexity Decider v1.3 (27B)",
@@ -3435,7 +3806,27 @@
         "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
       },
       {
-        "rank": 45,
+        "rank": 52,
+        "is_reference": false,
+        "engine": "searchone-27b-v2",
+        "name": "SearchOne-27b v2",
+        "org": "Community",
+        "full_score": 67.67,
+        "public_score": 71.7,
+        "raw_score": 78.23,
+        "ece_pct": 3.14,
+        "brier": 0.2701,
+        "median_ms": 141.1,
+        "p95_ms": 1617.3,
+        "kind": "full fine-tune",
+        "technique": "autoregressive",
+        "base_model": "Qwen/Qwen3.8-27B",
+        "served_params": 27356728560,
+        "params_label": "27.36B",
+        "url": "https://huggingface.co/jun-axi-2024/SearchOne-27b-v2"
+      },
+      {
+        "rank": 53,
         "is_reference": false,
         "engine": "oak-1.1",
         "name": "MISA AI 2.0 Decision Plus · oak 1.1 (31B)",
@@ -3455,7 +3846,7 @@
         "url": "https://huggingface.co/PNPM244/oak1.1"
       },
       {
-        "rank": 46,
+        "rank": 54,
         "is_reference": false,
         "engine": "ajev-lm6q",
         "name": "AJev lm6q (Gemma 4 31B)",
@@ -3475,7 +3866,7 @@
         "url": "https://huggingface.co/andyzhang232/ajev-gemma4-31b-lm6q"
       },
       {
-        "rank": 47,
+        "rank": 55,
         "is_reference": false,
         "engine": "flexdm-gemma-4-31b",
         "name": "FlexDM · Gemma-4-31B",
@@ -3495,7 +3886,7 @@
         "url": "https://github.com/1000luca/FlexDM/tree/v1.0"
       },
       {
-        "rank": 48,
+        "rank": 56,
         "is_reference": false,
         "engine": "chon-1.1-31b",
         "name": "Chon-1.1-31B",
@@ -3515,7 +3906,7 @@
         "url": "https://huggingface.co/ninhnv/chon-1.1-31b"
       },
       {
-        "rank": 49,
+        "rank": 57,
         "is_reference": false,
         "engine": "decy-preview",
         "name": "decy-preview (31B)",
@@ -3535,7 +3926,7 @@
         "url": "https://huggingface.co/PNPM244/decy-preview"
       },
       {
-        "rank": 50,
+        "rank": 58,
         "is_reference": false,
         "engine": "lychee-27b",
         "name": "Lychee-27B",
@@ -3555,7 +3946,7 @@
         "url": "https://huggingface.co/LycheeAI/Lychee-27B"
       },
       {
-        "rank": 51,
+        "rank": 59,
         "is_reference": false,
         "engine": "vllm-sr-d3-turbo-v11",
         "name": "vLLM-SR d3-turbo v1.1 (27B)",
@@ -3575,7 +3966,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-turbo"
       },
       {
-        "rank": 52,
+        "rank": 60,
         "is_reference": false,
         "engine": "vllm-sr-d3-v310",
         "name": "vLLM-SR d3 (27B)",
@@ -3595,7 +3986,7 @@
         "url": "https://huggingface.co/vllm-sr/d3/tree/v3.1.0"
       },
       {
-        "rank": 53,
+        "rank": 61,
         "is_reference": false,
         "engine": "allec-oavg",
         "name": "allec-oavg (Gemma 4 31B)",
@@ -3615,7 +4006,7 @@
         "url": "https://huggingface.co/plantwaterer/allec"
       },
       {
-        "rank": 54,
+        "rank": 62,
         "is_reference": false,
         "engine": "visionjev-1.0.0",
         "name": "VisionJEV 1.0.0 (27B)",
@@ -3635,7 +4026,7 @@
         "url": "https://huggingface.co/taoszhang/VisionJEV"
       },
       {
-        "rank": 55,
+        "rank": 63,
         "is_reference": false,
         "engine": "drex-max-v1",
         "name": "Nace.AI Drex Max v1 (27B)",
@@ -3655,7 +4046,7 @@
         "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
       },
       {
-        "rank": 56,
+        "rank": 64,
         "is_reference": false,
         "engine": "strands-decider-v2-26b-a4b",
         "name": "Strands Decider v2 26B-A4B",
@@ -3675,7 +4066,7 @@
         "url": "https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611"
       },
       {
-        "rank": 57,
+        "rank": 65,
         "is_reference": false,
         "engine": "anyjev-tacitus-31b",
         "name": "AnyJev Tacitus 31B",
@@ -3695,7 +4086,7 @@
         "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B"
       },
       {
-        "rank": 58,
+        "rank": 66,
         "is_reference": false,
         "engine": "vera-large-2o",
         "name": "vera-large-2o",
@@ -3715,7 +4106,7 @@
         "url": "https://huggingface.co/scar-ai/vera-large-2o"
       },
       {
-        "rank": 59,
+        "rank": 67,
         "is_reference": false,
         "engine": "sloth-27b-v1",
         "name": "Sloth-27B v1",
@@ -3735,7 +4126,7 @@
         "url": "https://huggingface.co/cjqhhh/Sloth-27B-v1"
       },
       {
-        "rank": 60,
+        "rank": 68,
         "is_reference": false,
         "engine": "decider-31b",
         "name": "Decider 31B (NVFP4)",
@@ -3755,7 +4146,7 @@
         "url": "https://huggingface.co/Mapika/decider-31b"
       },
       {
-        "rank": 61,
+        "rank": 69,
         "is_reference": false,
         "engine": "diorite-g4-31b-v1.0",
         "name": "Diorite G4 31B v1.0",
@@ -3775,7 +4166,7 @@
         "url": "https://huggingface.co/Leucodiorite/Diorite-G4-31B-v1.0"
       },
       {
-        "rank": 62,
+        "rank": 70,
         "is_reference": false,
         "engine": "knowline-35b-a3b-gen1.5",
         "name": "KnowLine 35B-A3B Gen1.5",
@@ -3795,7 +4186,7 @@
         "url": "https://huggingface.co/PelaAI/KnowLine-35B-A3B-Gen1.5"
       },
       {
-        "rank": 63,
+        "rank": 71,
         "is_reference": false,
         "engine": "oneshot-27b",
         "name": "OneShot 27B",
@@ -3815,27 +4206,7 @@
         "url": "https://huggingface.co/OneShotOrg/OneShot"
       },
       {
-        "rank": 64,
-        "is_reference": false,
-        "engine": "celia-27b-v1",
-        "name": "Celia 27B v1",
-        "org": "Community",
-        "full_score": 65.44,
-        "public_score": 70.24,
-        "raw_score": 77.18,
-        "ece_pct": 5.69,
-        "brier": 0.2813,
-        "median_ms": 107.4,
-        "p95_ms": 1187.9,
-        "kind": "full fine-tune",
-        "technique": "autoregressive",
-        "base_model": "Qwen/Qwen3.8-27B",
-        "served_params": 27356728560,
-        "params_label": "27.36B",
-        "url": "https://huggingface.co/jun-axi-2024/Celia-27B-v1"
-      },
-      {
-        "rank": 65,
+        "rank": 72,
         "is_reference": false,
         "engine": "valen-1.5-27b",
         "name": "Valen-Decision 1.5 27B",
@@ -3855,7 +4226,7 @@
         "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B"
       },
       {
-        "rank": 66,
+        "rank": 73,
         "is_reference": false,
         "engine": "searchjev-27b",
         "name": "SearchJev-27B",
@@ -3875,7 +4246,7 @@
         "url": "https://huggingface.co/SearchJev/SearchJev-27B"
       },
       {
-        "rank": 67,
+        "rank": 74,
         "is_reference": false,
         "engine": "bobcat-1.3",
         "name": "Bobcat 1.3 (31B)",
@@ -3895,7 +4266,7 @@
         "url": "https://huggingface.co/sanghwa-na/bobcat-1.3"
       },
       {
-        "rank": 68,
+        "rank": 75,
         "is_reference": false,
         "engine": "amos-1-large",
         "name": "Amos 1 Large (27B)",
@@ -3915,7 +4286,7 @@
         "url": "https://huggingface.co/mukaddamzaid/amos-1-large"
       },
       {
-        "rank": 69,
+        "rank": 76,
         "is_reference": false,
         "engine": "matilda-decision-v1",
         "name": "Matilda Decision v1",
@@ -3935,7 +4306,7 @@
         "url": "https://huggingface.co/Maincode/matilda-decision-v1"
       },
       {
-        "rank": 70,
+        "rank": 77,
         "is_reference": false,
         "engine": "jev-brain-gemma-4-31b",
         "name": "jev-brain · Gemma-4-31B",
@@ -3955,7 +4326,7 @@
         "url": "https://github.com/wcole3/jev-brain/tree/di-0.3-gemma-4-31b-r2"
       },
       {
-        "rank": 71,
+        "rank": 78,
         "is_reference": false,
         "engine": "knowline-26b-a4b-gen2.5",
         "name": "KnowLine 26B-A4B Gen2.5",
@@ -3975,7 +4346,7 @@
         "url": "https://huggingface.co/PelaAI/KnowLine-26B-A4B-Gen2.5"
       },
       {
-        "rank": 72,
+        "rank": 79,
         "is_reference": false,
         "engine": "jebadiah-27b-v2.1-t1e",
         "name": "frontier-infra Jebadiah 27B v2.1 (t1e)",
@@ -3995,7 +4366,7 @@
         "url": "https://huggingface.co/frontier-infra/jebadiah-27b-v2-1"
       },
       {
-        "rank": 73,
+        "rank": 80,
         "is_reference": false,
         "engine": "flyai-decision-27b",
         "name": "FlyAI-Decision-27B",
@@ -4015,7 +4386,7 @@
         "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B"
       },
       {
-        "rank": 74,
+        "rank": 81,
         "is_reference": false,
         "engine": "darwin-27b-rsi-decision",
         "name": "Darwin-27B-RSI-Decision",
@@ -4035,7 +4406,7 @@
         "url": "https://huggingface.co/FINAL-Bench/Darwin-27B-RSI-Decision"
       },
       {
-        "rank": 75,
+        "rank": 82,
         "is_reference": false,
         "engine": "nirnaya-turbo-1.0",
         "name": "Nirnaya Turbo 1.0",
@@ -4055,7 +4426,7 @@
         "url": "https://huggingface.co/Darkrider/nirnaya-turbo-1.0"
       },
       {
-        "rank": 76,
+        "rank": 83,
         "is_reference": false,
         "engine": "anyjev-l0-gemma-4-31b",
         "name": "AnyJev L0 · Gemma-4-31B",
@@ -4075,7 +4446,7 @@
         "url": "https://github.com/MorrisZJ/anyjev-l0-gemma"
       },
       {
-        "rank": 77,
+        "rank": 84,
         "is_reference": false,
         "engine": "kai-decider-31b-gemma4",
         "name": "Kai Decider 31B (Gemma 4)",
@@ -4095,7 +4466,7 @@
         "url": "https://huggingface.co/kroonen-ai/kai-decider-31b-gemma4"
       },
       {
-        "rank": 78,
+        "rank": 85,
         "is_reference": false,
         "engine": "pku-kcl-meteor-9b-v1.5",
         "name": "PKU-KCL-Meteor-9B v1.5",
@@ -4115,127 +4486,7 @@
         "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-9B"
       },
       {
-        "rank": 79,
-        "is_reference": false,
-        "engine": "quyet-1.2-large",
-        "name": "Quyet-1.2-Large",
-        "org": "Community",
-        "full_score": 63.06,
-        "public_score": 62.73,
-        "raw_score": 71.55,
-        "ece_pct": 9.86,
-        "brier": 0.3527,
-        "median_ms": 90.5,
-        "p95_ms": 1369.5,
-        "kind": "full fine-tune",
-        "technique": "autoregressive",
-        "base_model": "google/gemma-4-31B-it",
-        "served_params": 31273088876,
-        "params_label": "31.27B",
-        "url": "https://huggingface.co/chinhnc/Quyet-1.2-Large"
-      },
-      {
-        "rank": 80,
-        "is_reference": false,
-        "engine": "deck31b",
-        "name": "deck31b (Gemma 4 31B)",
-        "org": "Community",
-        "full_score": 63.05,
-        "public_score": 58.19,
-        "raw_score": 68.16,
-        "ece_pct": 20.43,
-        "brier": 0.4691,
-        "median_ms": 218.5,
-        "p95_ms": 2027.3,
-        "kind": "inference technique",
-        "technique": "autoregressive",
-        "base_model": "google/gemma-4-31B-it",
-        "served_params": 32680000000,
-        "params_label": "32.68B",
-        "url": "https://github.com/krishna-gogineni-765/deck31b"
-      },
-      {
-        "rank": 81,
-        "is_reference": false,
-        "engine": "decisio-0.6.0-gemma-4-31b",
-        "name": "decisio 0.6.0 (Gemma 4 31B)",
-        "org": "Community",
-        "full_score": 62.68,
-        "public_score": 58.09,
-        "raw_score": 68.18,
-        "ece_pct": 14.23,
-        "brier": 0.4354,
-        "median_ms": 53.9,
-        "p95_ms": 475.2,
-        "kind": "inference technique",
-        "technique": "autoregressive",
-        "base_model": "google/gemma-4-31B-it",
-        "served_params": 31273088876,
-        "params_label": "31.27B",
-        "url": "https://github.com/aminry/decisio"
-      },
-      {
-        "rank": 82,
-        "is_reference": false,
-        "engine": "glide-9b",
-        "name": "GLiDE 9B",
-        "org": "Fastino",
-        "full_score": 62.48,
-        "public_score": 68.77,
-        "raw_score": 76.59,
-        "ece_pct": 1.69,
-        "brier": 0.2821,
-        "median_ms": 86,
-        "p95_ms": 975.6,
-        "kind": "full fine-tune",
-        "technique": "autoregressive",
-        "base_model": "Qwen/Qwen3.5-9B",
-        "served_params": 7936684544,
-        "params_label": "7.94B",
-        "url": "https://huggingface.co/fastino/GLiDE-9B"
-      },
-      {
-        "rank": 83,
-        "is_reference": false,
-        "engine": "knowline-12b-gen1",
-        "name": "KnowLine 12B Gen1",
-        "org": "PelaAI",
-        "full_score": 62.33,
-        "public_score": 69.37,
-        "raw_score": 76.56,
-        "ece_pct": 1.43,
-        "brier": 0.2628,
-        "median_ms": 84.6,
-        "p95_ms": 767,
-        "kind": "LoRA",
-        "technique": "autoregressive",
-        "base_model": "google/gemma-4-12B-it",
-        "served_params": 11959730224,
-        "params_label": "11.96B",
-        "url": "https://huggingface.co/PelaAI/KnowLine-12B-Gen1"
-      },
-      {
-        "rank": 84,
-        "is_reference": false,
-        "engine": "strands-decider-v2-12b",
-        "name": "Strands Decider v2 12B",
-        "org": "Strands Agents",
-        "full_score": 61.96,
-        "public_score": 64.1,
-        "raw_score": 72.82,
-        "ece_pct": 1.36,
-        "brier": 0.2984,
-        "median_ms": 55.4,
-        "p95_ms": 355.7,
-        "kind": "full fine-tune",
-        "technique": "autoregressive",
-        "base_model": "google/gemma-4-12B-it",
-        "served_params": 11959730224,
-        "params_label": "11.96B",
-        "url": "https://huggingface.co/StrandsAgents/strands-decider-12B-gemma4-v2-2611"
-      },
-      {
-        "rank": 85,
+        "rank": 95,
         "is_reference": false,
         "engine": "clef-2",
         "name": "clef-2",
@@ -4255,7 +4506,7 @@
         "url": "https://huggingface.co/Cloudflare/clef-2/tree/0fe0dd34811ce7402715d7f37ea48ae3147394df"
       },
       {
-        "rank": 95,
+        "rank": 104,
         "is_reference": false,
         "engine": "elephant-1-baselabs",
         "name": "baselabs elephant-1 (9B)",
@@ -4275,7 +4526,27 @@
         "url": "https://huggingface.co/baselabs/elephant-1"
       },
       {
-        "rank": 103,
+        "rank": 105,
+        "is_reference": false,
+        "engine": "jev-1.14.0",
+        "name": "Jev 1.14",
+        "org": "typesafe.ai",
+        "full_score": 60.24,
+        "public_score": 60.7,
+        "raw_score": 69.98,
+        "ece_pct": 7.99,
+        "brier": 0.3567,
+        "median_ms": 196,
+        "p95_ms": 296.8,
+        "kind": "hosted API",
+        "technique": "unknown",
+        "base_model": "Multi / Undisclosed",
+        "served_params": null,
+        "params_label": "Undisclosed",
+        "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+      },
+      {
+        "rank": 113,
         "is_reference": false,
         "engine": "kev-27b",
         "name": "Kev 27B",
@@ -4295,7 +4566,7 @@
         "url": "https://huggingface.co/jaredpalmer/kev-27b"
       },
       {
-        "rank": 107,
+        "rank": 117,
         "is_reference": false,
         "engine": "jev-1.13.0",
         "name": "Jev 1.13",
@@ -4315,7 +4586,7 @@
         "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
       },
       {
-        "rank": 115,
+        "rank": 126,
         "is_reference": false,
         "engine": "rsi-jev-v6.1-vl-27b-auto",
         "name": "RSI-Jev v6.1 VL 27B (effort auto)",
@@ -4335,7 +4606,7 @@
         "url": "https://huggingface.co/shgao/rsi-jev-v6.1-vl-27b"
       },
       {
-        "rank": 122,
+        "rank": 135,
         "is_reference": false,
         "engine": "jev-35b",
         "name": "JEV-35B",
@@ -4355,7 +4626,7 @@
         "url": "https://huggingface.co/autotrust/JEV-35B"
       },
       {
-        "rank": 123,
+        "rank": 136,
         "is_reference": false,
         "engine": "jev-27b",
         "name": "JEV-27B",
@@ -4375,7 +4646,7 @@
         "url": "https://huggingface.co/autotrust/JEV-27B"
       },
       {
-        "rank": 128,
+        "rank": 141,
         "is_reference": false,
         "engine": "simple-jev-qwen3.8-27b",
         "name": "simple-jev · Qwen3.8-27B (featherless)",
@@ -4395,11 +4666,11 @@
         "url": "https://github.com/featherless-ai/simple-jev"
       },
       {
-        "rank": 130,
+        "rank": 143,
         "is_reference": false,
         "engine": "lemon-onion",
         "name": "Nemotron-3.5-Decision-8B",
-        "org": "Community",
+        "org": "NVIDIA",
         "full_score": 56.53,
         "public_score": 70.61,
         "raw_score": 77.68,
@@ -4415,7 +4686,7 @@
         "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
       },
       {
-        "rank": 142,
+        "rank": 156,
         "is_reference": false,
         "engine": "ajev-gemma26-lora1",
         "name": "AJev lora1 (Gemma 4 26B-A4B)",
@@ -4435,7 +4706,7 @@
         "url": "https://huggingface.co/andyzhang232/ajev-gemma4-26b-a4b-lora1"
       },
       {
-        "rank": 143,
+        "rank": 157,
         "is_reference": false,
         "engine": "pplx-decider-flash-v1.3",
         "name": "Perplexity Decider Flash v1.3 (4B)",
@@ -4455,7 +4726,7 @@
         "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
       },
       {
-        "rank": 144,
+        "rank": 158,
         "is_reference": false,
         "engine": "clef",
         "name": "Cloudflare clef",
@@ -4475,7 +4746,7 @@
         "url": "https://huggingface.co/Cloudflare/clef"
       },
       {
-        "rank": 145,
+        "rank": 159,
         "is_reference": false,
         "engine": "gs1-9b",
         "name": "GS1 9B",
@@ -4495,7 +4766,7 @@
         "url": "https://huggingface.co/bigai/GS1-9B"
       },
       {
-        "rank": 149,
+        "rank": 163,
         "is_reference": false,
         "engine": "vllm-sr-d3-flash",
         "name": "vLLM-SR d3-flash (9B)",
@@ -4515,7 +4786,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-flash"
       },
       {
-        "rank": 155,
+        "rank": 170,
         "is_reference": false,
         "engine": "jev-gemma4-26b-a4b",
         "name": "GEV-26B-Decide",
@@ -4535,7 +4806,7 @@
         "url": "https://huggingface.co/autotrust/GEV-26B-Decide"
       },
       {
-        "rank": 173,
+        "rank": 188,
         "is_reference": false,
         "engine": "gs1-4b",
         "name": "GS1 4B",
@@ -4555,7 +4826,7 @@
         "url": "https://huggingface.co/bigai/GS1-4B"
       },
       {
-        "rank": 175,
+        "rank": 189,
         "is_reference": false,
         "engine": "vllm-sr-d3-mini",
         "name": "vLLM-SR d3-mini (4B)",
@@ -4575,7 +4846,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-mini"
       },
       {
-        "rank": 176,
+        "rank": 190,
         "is_reference": false,
         "engine": "rsi-jev-v7.0-vl-4b",
         "name": "RSI-Jev v7.0 VL 4B",
@@ -4595,7 +4866,7 @@
         "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-4b"
       },
       {
-        "rank": 179,
+        "rank": 193,
         "is_reference": false,
         "engine": "rsi-jev-v7.0-vl-3b",
         "name": "RSI-Jev v7.0 VL 3B",
@@ -4615,7 +4886,7 @@
         "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-3b"
       },
       {
-        "rank": 183,
+        "rank": 197,
         "is_reference": false,
         "engine": "ajev-lora7",
         "name": "AJev lora7 (Gemma 4 12B)",
@@ -4635,7 +4906,7 @@
         "url": "https://huggingface.co/andyzhang232/ajev-gemma4-12b-lora7"
       },
       {
-        "rank": 187,
+        "rank": 201,
         "is_reference": false,
         "engine": "h2o-lightning-e4b-v1.0.1",
         "name": "H2O Lightning E4B v1.0.1",
@@ -4655,7 +4926,7 @@
         "url": "https://huggingface.co/h2oai/h2o-lightning-e4b"
       },
       {
-        "rank": 208,
+        "rank": 223,
         "is_reference": false,
         "engine": "clef-omni",
         "name": "Cloudflare clef-omni (30B-A3B)",
@@ -4675,7 +4946,7 @@
         "url": "https://huggingface.co/Cloudflare/clef-omni"
       },
       {
-        "rank": 210,
+        "rank": 225,
         "is_reference": false,
         "engine": "vlx-decide-1.0-2b",
         "name": "VLX-Decide 1.0 (2B)",
@@ -4695,7 +4966,7 @@
         "url": "https://huggingface.co/omlab/VLX-Decide-1.0-2B"
       },
       {
-        "rank": 211,
+        "rank": 226,
         "is_reference": false,
         "engine": "clef-flash",
         "name": "Cloudflare clef-flash",
@@ -4715,7 +4986,7 @@
         "url": "https://huggingface.co/Cloudflare/clef-flash"
       },
       {
-        "rank": 216,
+        "rank": 231,
         "is_reference": false,
         "engine": "ezjev-4b-s2",
         "name": "ezjev 4B s2",
@@ -4735,7 +5006,7 @@
         "url": "https://huggingface.co/everettjf/ezjev-4b-s2"
       },
       {
-        "rank": 217,
+        "rank": 232,
         "is_reference": false,
         "engine": "jev-omni",
         "name": "Jev-Omni",
@@ -4755,7 +5026,7 @@
         "url": "https://huggingface.co/akhilaaa3/Jev-Omni"
       },
       {
-        "rank": 225,
+        "rank": 240,
         "is_reference": false,
         "engine": "jev-9b",
         "name": "JEV-9B",
@@ -4775,7 +5046,7 @@
         "url": "https://huggingface.co/autotrust/JEV-9B"
       },
       {
-        "rank": 231,
+        "rank": 246,
         "is_reference": false,
         "engine": "kev-9b-v2",
         "name": "Kev 9B v2",
@@ -4795,7 +5066,7 @@
         "url": "https://huggingface.co/jaredpalmer/kev-9b"
       },
       {
-        "rank": 238,
+        "rank": 253,
         "is_reference": false,
         "engine": "gs1-2b",
         "name": "GS1 2B",
@@ -4815,7 +5086,7 @@
         "url": "https://huggingface.co/bigai/GS1-2B"
       },
       {
-        "rank": 247,
+        "rank": 262,
         "is_reference": false,
         "engine": "neohorse-jev-4b",
         "name": "NeoHorse-Jev-4B",
@@ -4835,7 +5106,7 @@
         "url": "https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B"
       },
       {
-        "rank": 255,
+        "rank": 273,
         "is_reference": false,
         "engine": "jev-style-2b-v4.2",
         "name": "Jev-Style 2B v4.2",
@@ -4855,7 +5126,7 @@
         "url": "https://huggingface.co/chaoliangUNSW/Jev-Style-2B-Decision-v4.2"
       },
       {
-        "rank": 256,
+        "rank": 274,
         "is_reference": false,
         "engine": "kev-4b-r10",
         "name": "Kev 4B r10",
@@ -4875,7 +5146,7 @@
         "url": "https://huggingface.co/jaredpalmer/kev-4b"
       },
       {
-        "rank": 262,
+        "rank": 281,
         "is_reference": false,
         "engine": "vllm-sr-d3-nano",
         "name": "vLLM-SR d3-nano (2B)",
@@ -4895,7 +5166,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-nano"
       },
       {
-        "rank": 274,
+        "rank": 293,
         "is_reference": false,
         "engine": "metask-jev-4b",
         "name": "Metask-Jev-4B",
@@ -4915,7 +5186,7 @@
         "url": "https://huggingface.co/wayfind/metask-jev-4b-policy-mix"
       },
       {
-        "rank": 279,
+        "rank": 298,
         "is_reference": false,
         "engine": "gs1-0.8b",
         "name": "GS1 0.8B",
@@ -4935,7 +5206,7 @@
         "url": "https://huggingface.co/bigai/GS1-0.8B"
       },
       {
-        "rank": 281,
+        "rank": 300,
         "is_reference": false,
         "engine": "searchjev-0.8b",
         "name": "SearchJev-0.8B v2",
@@ -4955,7 +5226,7 @@
         "url": "https://huggingface.co/SearchJev/SearchJev-0.8B-v2"
       },
       {
-        "rank": 305,
+        "rank": 325,
         "is_reference": false,
         "engine": "vllm-sr-d3-lite",
         "name": "vLLM-SR d3-lite (0.8B)",
@@ -4975,7 +5246,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-lite"
       },
       {
-        "rank": 326,
+        "rank": 348,
         "is_reference": false,
         "engine": "exaone-4.0-1.2b-jev-v0.3",
         "name": "EXAONE-4.0-1.2B-JEV v0.3",
@@ -4995,7 +5266,7 @@
         "url": "https://huggingface.co/carrtesy/EXAONE-4.0-1.2B-JEV"
       },
       {
-        "rank": 332,
+        "rank": 354,
         "is_reference": false,
         "engine": "jev-ettin-150m",
         "name": "JEV Ettin 150M",
@@ -5015,7 +5286,7 @@
         "url": "https://huggingface.co/Elfsong/jev-ettin-150m-v16"
       },
       {
-        "rank": 337,
+        "rank": 359,
         "is_reference": false,
         "engine": "vllm-sr-d3-edge",
         "name": "vLLM-SR d3-edge (0.6B)",
@@ -5035,7 +5306,7 @@
         "url": "https://huggingface.co/vllm-sr/d3-edge"
       },
       {
-        "rank": 339,
+        "rank": 361,
         "is_reference": false,
         "engine": "jev-t5-342m-public-v2",
         "name": "JEV FLAN-T5 Large public v2 (342M)",
@@ -5055,7 +5326,7 @@
         "url": "https://huggingface.co/Elfsong/jev-flan-t5-large-20261017-public-v2"
       },
       {
-        "rank": 345,
+        "rank": 367,
         "is_reference": false,
         "engine": "kev-0.8b-r15",
         "name": "Kev 0.8B r15",
@@ -5075,7 +5346,7 @@
         "url": "https://huggingface.co/jaredpalmer/kev-0.8b"
       },
       {
-        "rank": 350,
+        "rank": 373,
         "is_reference": false,
         "engine": "jev-ettin-400m",
         "name": "JEV Ettin 400M",
@@ -5095,7 +5366,7 @@
         "url": "https://huggingface.co/Elfsong/jev-ettin-400m-20261013-v0"
       },
       {
-        "rank": 358,
+        "rank": 381,
         "is_reference": false,
         "engine": "jev-style-0.8b-v3",
         "name": "Jev-Style 0.8B v3",
@@ -5115,7 +5386,7 @@
         "url": "https://huggingface.co/chaoliangUNSW/Jev-Style-0.8B-Decision-v3"
       },
       {
-        "rank": 369,
+        "rank": 392,
         "is_reference": false,
         "engine": "laya-1e28ac20",
         "name": "Laya",
@@ -5138,13 +5409,45 @@
   },
   "decision_index_vision": {
     "edition": "Vision Decision Index 0.4",
-    "snapshot_utc": "2026-12-12T11:17:16Z",
-    "total_models": 104,
-    "top_score": 76.77,
-    "top_model": "Piccolo 27B VL (1124)",
+    "snapshot_utc": "2026-12-21T21:31:41Z",
+    "total_models": 107,
+    "top_score": 78.39,
+    "top_model": "JDI Decision 1.6 (27B)",
     "rows": [
       {
         "rank": 1,
+        "engine": "jdi-decision-1.6",
+        "name": "JDI Decision 1.6 (27B)",
+        "org": "Community",
+        "full_score": 78.39,
+        "public_score": 85.1,
+        "private_score": 71.68,
+        "ece_pct": 0.99,
+        "ms_row": 480.9,
+        "kind": "full fine-tune",
+        "base_model": "Undisclosed",
+        "params_label": "27.78B",
+        "url": "https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6/tree/e35ed697fb61d75a7b0b96607e69c66575711670",
+        "caveat": "Replaces JDI-Decision-V1. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request. Base model, method and training data not disclosed."
+      },
+      {
+        "rank": 2,
+        "engine": "sleabhac",
+        "name": "sleabhac (Qwen3.8 27B)",
+        "org": "Community",
+        "full_score": 77.08,
+        "public_score": 82.39,
+        "private_score": 71.77,
+        "ece_pct": 2.36,
+        "ms_row": 533.9,
+        "kind": "full fine-tune",
+        "base_model": "Undisclosed",
+        "params_label": "27.36B",
+        "url": "https://huggingface.co/plantwaterer/sleabhac",
+        "caveat": "Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
+      },
+      {
+        "rank": 3,
         "engine": "piccolo-27b-vl-v3",
         "name": "Piccolo 27B VL (1124)",
         "org": "Community",
@@ -5160,7 +5463,7 @@
         "caveat": "Replaces Piccolo 27B VL (1108). Requests with more than four images or outside 2 to 12 options are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 2,
+        "rank": 4,
         "engine": "peshigigunu",
         "name": "peshigigunu",
         "org": "Community",
@@ -5176,7 +5479,7 @@
         "caveat": "Merge of WeMM-Decision with half of peshashaga's fine-tune update. Each request also gets text read from its images by a frozen PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 3,
+        "rank": 5,
         "engine": "wemm-decision",
         "name": "WeMM-Decision",
         "org": "Community",
@@ -5192,23 +5495,7 @@
         "caveat": ""
       },
       {
-        "rank": 4,
-        "engine": "jdi-decision-v1",
-        "name": "JDI-Decision-V1",
-        "org": "Community",
-        "full_score": 75.05,
-        "public_score": 79.58,
-        "private_score": 70.52,
-        "ece_pct": 1.45,
-        "ms_row": 414.7,
-        "kind": "full fine-tune",
-        "base_model": "Undisclosed",
-        "params_label": "26.09B",
-        "url": "https://huggingface.co/stupid-zwl/JDI-Decision-V1",
-        "caveat": "Each request also gets text read from its images by a frozen PaddleOCR v5 model, run inside the timed request."
-      },
-      {
-        "rank": 5,
+        "rank": 6,
         "engine": "peshashaga",
         "name": "peshashaga",
         "org": "Community",
@@ -5224,7 +5511,7 @@
         "caveat": "Weighted average of eight LoRA fine-tunes of Qwen3.8-27B with an answer head; replaces peshgi from the same author. Each request also gets text read from its images by a frozen PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 6,
+        "rank": 7,
         "engine": "trio-spark-vision-0.3",
         "name": "Trio-Spark-Vision 0.3 (27B)",
         "org": "Community",
@@ -5240,7 +5527,7 @@
         "caveat": "Weighted soup of seven LoRA fine-tunes of Qwen3.8-27B with a 26-way answer head; non-commercial licence, gated repository. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 7,
+        "rank": 8,
         "engine": "rbdash-decision-v0.2",
         "name": "RBDash-Decision v0.2",
         "org": "RBDash-Team",
@@ -5256,7 +5543,7 @@
         "caveat": "Takes at most 4 images per question; larger questions count as failures."
       },
       {
-        "rank": 8,
+        "rank": 9,
         "engine": "valen-1.5-27b",
         "name": "Valen-Decision 1.5 27B",
         "org": "Valen",
@@ -5272,7 +5559,7 @@
         "caveat": ""
       },
       {
-        "rank": 9,
+        "rank": 10,
         "engine": "visionjev-1.0.0",
         "name": "VisionJEV 1.0.0 (27B)",
         "org": "Community",
@@ -5288,7 +5575,7 @@
         "caveat": ""
       },
       {
-        "rank": 10,
+        "rank": 11,
         "engine": "h2o-lightning-31b-v1.3.0",
         "name": "H2O Lightning 31B v1.3.0",
         "org": "H2O.ai",
@@ -5304,7 +5591,7 @@
         "caveat": "Takes at most 4 images per question; larger questions count as failures."
       },
       {
-        "rank": 11,
+        "rank": 12,
         "engine": "pplx-decider-v1.3",
         "name": "Perplexity Decider v1.3 (27B)",
         "org": "Community",
@@ -5320,7 +5607,7 @@
         "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
       },
       {
-        "rank": 12,
+        "rank": 13,
         "engine": "vllm-sr-d3-turbo-v11",
         "name": "vLLM-SR d3-turbo v1.1 (27B)",
         "org": "vLLM Semantic Router",
@@ -5336,7 +5623,7 @@
         "caveat": ""
       },
       {
-        "rank": 13,
+        "rank": 14,
         "engine": "amos-1-large",
         "name": "Amos 1 Large (27B)",
         "org": "Community",
@@ -5352,7 +5639,7 @@
         "caveat": "26 requests over the author's 4 MiB body limit count as wrong (9 public, 17 private)."
       },
       {
-        "rank": 14,
+        "rank": 15,
         "engine": "sieve-31b-v3",
         "name": "Sieve 31B v3",
         "org": "Sthānika AI",
@@ -5368,7 +5655,7 @@
         "caveat": ""
       },
       {
-        "rank": 15,
+        "rank": 16,
         "engine": "autotrust-jev-27b-v11",
         "name": "AutoTrust-JEV-27B v1.1",
         "org": "AutoTrust AI Lab",
@@ -5384,7 +5671,23 @@
         "caveat": ""
       },
       {
-        "rank": 16,
+        "rank": 17,
+        "engine": "h2o-lightning-27b-v2.0",
+        "name": "H2O Lightning 27B v2.0",
+        "org": "H2O.ai",
+        "full_score": 71.89,
+        "public_score": 77.25,
+        "private_score": 66.52,
+        "ece_pct": 2.82,
+        "ms_row": 184.7,
+        "kind": "full fine-tune",
+        "base_model": "Undisclosed",
+        "params_label": "27.78B",
+        "url": "https://huggingface.co/h2oai/h2o-lightning-27b",
+        "caveat": "Image temperatures were fitted on the public vision set (author-declared)."
+      },
+      {
+        "rank": 18,
         "engine": "pplx-decider-v1.2",
         "name": "Perplexity Decider v1.2 (27B)",
         "org": "Perplexity",
@@ -5400,7 +5703,7 @@
         "caveat": "Ran through the checkpoint's own pplx_decider engine (the submitted text adapter), which accepts images."
       },
       {
-        "rank": 17,
+        "rank": 19,
         "engine": "startlux-decision-v1.1-27b-instant",
         "name": "StartLux-Decision v1.1 27B",
         "org": "StartLux",
@@ -5416,7 +5719,7 @@
         "caveat": ""
       },
       {
-        "rank": 18,
+        "rank": 20,
         "engine": "vera-large-2o",
         "name": "vera-large-2o",
         "org": "Community",
@@ -5432,7 +5735,7 @@
         "caveat": "Served with the model package's torch engine; the submitted run used its vLLM engine."
       },
       {
-        "rank": 19,
+        "rank": 21,
         "engine": "glide-v1.2",
         "name": "Fastino GLiDE 1.2",
         "org": "Fastino",
@@ -5448,7 +5751,7 @@
         "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
       },
       {
-        "rank": 20,
+        "rank": 22,
         "engine": "vllm-sr-d3-v310",
         "name": "vLLM-SR d3 (27B)",
         "org": "vLLM Semantic Router",
@@ -5464,7 +5767,7 @@
         "caveat": ""
       },
       {
-        "rank": 21,
+        "rank": 23,
         "engine": "drex-max-v1",
         "name": "Nace.AI Drex Max v1 (27B)",
         "org": "Nace-Deepinfra",
@@ -5480,7 +5783,7 @@
         "caveat": ""
       },
       {
-        "rank": 22,
+        "rank": 24,
         "engine": "singvl-4b-v2",
         "name": "SingVL S1 4B (v2)",
         "org": "inclusionAI",
@@ -5496,7 +5799,7 @@
         "caveat": ""
       },
       {
-        "rank": 23,
+        "rank": 25,
         "engine": "vllm-sr-d3-ultra",
         "name": "vLLM-SR d3-ultra (Decision 3.0, 27B)",
         "org": "vLLM Semantic Router",
@@ -5512,7 +5815,7 @@
         "caveat": ""
       },
       {
-        "rank": 24,
+        "rank": 26,
         "engine": "aleria-judge-1.1.0",
         "name": "Aleria Judge 1.1.0 (Gemma 4 31B)",
         "org": "Community",
@@ -5528,7 +5831,7 @@
         "caveat": ""
       },
       {
-        "rank": 25,
+        "rank": 27,
         "engine": "herbert-v0.5",
         "name": "Herbert v0.5",
         "org": "Community",
@@ -5544,7 +5847,7 @@
         "caveat": ""
       },
       {
-        "rank": 26,
+        "rank": 28,
         "engine": "valen-1.5-9b",
         "name": "Valen-Decision 1.5 9B",
         "org": "Valen",
@@ -5560,7 +5863,7 @@
         "caveat": ""
       },
       {
-        "rank": 27,
+        "rank": 29,
         "engine": "jev-27b-vl",
         "name": "JEV-27B-VL",
         "org": "AutoTrust AI Lab",
@@ -5580,7 +5883,7 @@
         "caveat": "Ran through the author's own server (vLLM + POST /v1/decide, System 1 only) with the context cap lifted to 256K; its base was read through a different (head-free autojev) path."
       },
       {
-        "rank": 28,
+        "rank": 30,
         "engine": "onejev1.5-27b",
         "name": "OneJev1.5-27B",
         "org": "OmniJev",
@@ -5596,7 +5899,7 @@
         "caveat": ""
       },
       {
-        "rank": 29,
+        "rank": 31,
         "engine": "jev-vision-27b-r2",
         "name": "jev-vision-27b",
         "org": "Community",
@@ -5612,7 +5915,7 @@
         "caveat": ""
       },
       {
-        "rank": 30,
+        "rank": 32,
         "engine": "piccolo-9b-vl",
         "name": "Piccolo 9B VL",
         "org": "agentscope-ai",
@@ -5628,7 +5931,7 @@
         "caveat": "Requests with more than four images are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 31,
+        "rank": 33,
         "engine": "wps-decision-1",
         "name": "wps-decision-1",
         "org": "Community",
@@ -5644,7 +5947,7 @@
         "caveat": "Full fine-tune of vLLM-SR d3-flash; part of the fine-tuning data comes from train splits of public benchmarks (author-declared)."
       },
       {
-        "rank": 32,
+        "rank": 34,
         "engine": "knowline-35b-a3b-gen1",
         "name": "KnowLine 35B-A3B Gen1",
         "org": "PelaAI",
@@ -5660,7 +5963,7 @@
         "caveat": ""
       },
       {
-        "rank": 33,
+        "rank": 35,
         "engine": "peshtur",
         "name": "peshtur",
         "org": "Community",
@@ -5676,7 +5979,7 @@
         "caveat": "Distilled into Qwen3.5-4B from three larger vision models (two of them on the board) as a merged LoRA with a 26-way readout; from the same author as peshashaga. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 34,
+        "rank": 36,
         "engine": "piccolo-4b-vl",
         "name": "Piccolo 4B VL",
         "org": "agentscope-ai",
@@ -5692,7 +5995,7 @@
         "caveat": "Requests with more than four images are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
       },
       {
-        "rank": 35,
+        "rank": 37,
         "engine": "vllm-sr-d3-flash",
         "name": "vLLM-SR d3-flash (9B)",
         "org": "vLLM Semantic Router",
@@ -5708,7 +6011,7 @@
         "caveat": ""
       },
       {
-        "rank": 36,
+        "rank": 38,
         "engine": "solomon-v11-bf16-encoding",
         "name": "Solomon v1.1 (27B)",
         "org": "Doccy Health",
@@ -5724,7 +6027,7 @@
         "caveat": "Answers up to 8 options: MMMU-Pro rows with more options count as failures."
       },
       {
-        "rank": 37,
+        "rank": 39,
         "engine": "valen-1.5-4b",
         "name": "Valen-Decision 1.5 4B",
         "org": "Valen",
@@ -5740,7 +6043,7 @@
         "caveat": ""
       },
       {
-        "rank": 38,
+        "rank": 40,
         "engine": "pplx-decider-flash-v1.2",
         "name": "Perplexity Decider Flash v1.2 (4B)",
         "org": "Perplexity",
@@ -5756,7 +6059,7 @@
         "caveat": "Ran through the checkpoint's own pplx_decider engine (the submitted text adapter), which accepts images."
       },
       {
-        "rank": 39,
+        "rank": 41,
         "engine": "lingeejevmulti-4b-v1",
         "name": "LingeeJevMulti-4B-v1",
         "org": "Community",
@@ -5772,7 +6075,7 @@
         "caveat": ""
       },
       {
-        "rank": 40,
+        "rank": 42,
         "engine": "span-02",
         "name": "span-02 (Gemma 4 26B-A4B)",
         "org": "Community",
@@ -5788,7 +6091,7 @@
         "caveat": ""
       },
       {
-        "rank": 41,
+        "rank": 43,
         "engine": "cerno-vl-4b-v1.0",
         "name": "Cerno-VL 4B v1.0",
         "org": "Community",
@@ -5804,7 +6107,7 @@
         "caveat": "Full fine-tune of Qwen3.5-4B with bidirectional full-attention layers and a 255-way readout; training data not described."
       },
       {
-        "rank": 42,
+        "rank": 44,
         "engine": "dexy-decision-9b-v2",
         "name": "Dexy-Decision-9B-V2",
         "org": "Community",
@@ -5820,7 +6123,7 @@
         "caveat": ""
       },
       {
-        "rank": 43,
+        "rank": 45,
         "engine": "ive-4b",
         "name": "IVE-4B",
         "org": "Illuin Technology",
@@ -5836,7 +6139,7 @@
         "caveat": ""
       },
       {
-        "rank": 44,
+        "rank": 46,
         "engine": "dawdun-4b-v1",
         "name": "DawDun-4B v1",
         "org": "Community",
@@ -5852,7 +6155,7 @@
         "caveat": ""
       },
       {
-        "rank": 45,
+        "rank": 47,
         "engine": "nirnaya-turbo-1.0",
         "name": "Nirnaya Turbo 1.0",
         "org": "Community",
@@ -5868,7 +6171,7 @@
         "caveat": "Requests with more than two images are refused by its server and count as wrong."
       },
       {
-        "rank": 46,
+        "rank": 48,
         "engine": "mentat-spice-4b",
         "name": "mentat-Spice-4B",
         "org": "Community",
@@ -5884,7 +6187,7 @@
         "caveat": ""
       },
       {
-        "rank": 47,
+        "rank": 49,
         "engine": "sieve-vision-27b",
         "name": "Sieve-Vision-27B",
         "org": "Sthānika AI",
@@ -5900,7 +6203,7 @@
         "caveat": ""
       },
       {
-        "rank": 48,
+        "rank": 50,
         "engine": "knowline-31b-gen1",
         "name": "KnowLine 31B Gen1",
         "org": "PelaAI",
@@ -5916,7 +6219,7 @@
         "caveat": "In the lab run images were preprocessed on the CPU (PIL resize): the serving stack's GPU preprocessing ran out of memory on the lab card."
       },
       {
-        "rank": 49,
+        "rank": 51,
         "engine": "pplx-decider-flash-v1.3",
         "name": "Perplexity Decider Flash v1.3 (4B)",
         "org": "Community",
@@ -5932,7 +6235,7 @@
         "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
       },
       {
-        "rank": 50,
+        "rank": 52,
         "engine": "vev-4b-v2",
         "name": "vev-4b-v2",
         "org": "Community",
@@ -5948,7 +6251,7 @@
         "caveat": ""
       },
       {
-        "rank": 51,
+        "rank": 53,
         "engine": "minirsi-jev-4b",
         "name": "miniRSI-jev-4b",
         "org": "Community",
@@ -5964,7 +6267,7 @@
         "caveat": "Full fine-tune of Qwen3.5-4B, including the vision encoder, with bidirectional full-attention layers and a 26-way decision head; non-commercial licence."
       },
       {
-        "rank": 52,
+        "rank": 54,
         "engine": "xor-1.2",
         "name": "Xor 1.2 (35B-A3B)",
         "org": "Juspay Technologies",
@@ -5984,7 +6287,7 @@
         "caveat": "Environment rebuilt from the reference image (no lane recipe existed); same model code."
       },
       {
-        "rank": 53,
+        "rank": 55,
         "engine": "evo-decision-vision-4b-v1",
         "name": "Evo Decision Vision 4B v1",
         "org": "Community",
@@ -6000,7 +6303,7 @@
         "caveat": "LoRA fine-tune of Qwen3.5-4B in stages, with block attention between the state and the question; one choice question per request with at most 12 options, other shapes are refused and count as wrong. Training includes distillation from an unnamed teacher."
       },
       {
-        "rank": 54,
+        "rank": 56,
         "engine": "rsi-jev-v6.1-vl-27b-auto",
         "name": "RSI-Jev v6.1 VL 27B (effort auto)",
         "org": "Community",
@@ -6016,7 +6319,7 @@
         "caveat": ""
       },
       {
-        "rank": 55,
+        "rank": 57,
         "engine": "jev-d3-46k",
         "name": "jev-d3-46k",
         "org": "Community",
@@ -6032,7 +6335,7 @@
         "caveat": ""
       },
       {
-        "rank": 56,
+        "rank": 58,
         "engine": "h2o-lightning-bolt-74b-v1.1",
         "name": "H2O Lightning Bolt 74B v1.1",
         "org": "H2O.ai",
@@ -6048,7 +6351,7 @@
         "caveat": "Takes at most 4 images per question; larger questions count as failures."
       },
       {
-        "rank": 57,
+        "rank": 59,
         "engine": "onejev1.5-9b",
         "name": "OneJev1.5-9B",
         "org": "OmniJev",
@@ -6064,7 +6367,7 @@
         "caveat": ""
       },
       {
-        "rank": 58,
+        "rank": 60,
         "engine": "vllm-sr-d3-mini",
         "name": "vLLM-SR d3-mini (4B)",
         "org": "vLLM Semantic Router",
@@ -6080,7 +6383,7 @@
         "caveat": ""
       },
       {
-        "rank": 59,
+        "rank": 61,
         "engine": "matilda-jev-v1.5",
         "name": "matilda-jev-v1.5 (27B)",
         "org": "Community",
@@ -6096,7 +6399,7 @@
         "caveat": "Ran through the packaged server.py: the in-process text engine takes no images."
       },
       {
-        "rank": 60,
+        "rank": 62,
         "engine": "vista-4b-a",
         "name": "VISTA-4B-A",
         "org": "Community",
@@ -6112,7 +6415,7 @@
         "caveat": ""
       },
       {
-        "rank": 61,
+        "rank": 63,
         "engine": "jpt-9b",
         "name": "JPT-9B",
         "org": "Community",
@@ -6132,7 +6435,23 @@
         "caveat": ""
       },
       {
-        "rank": 62,
+        "rank": 64,
+        "engine": "jev-clp-2b-v1.0",
+        "name": "Jev-CLP 2B v1.0",
+        "org": "Community",
+        "full_score": 60.78,
+        "public_score": 70.81,
+        "private_score": 50.75,
+        "ece_pct": 36.45,
+        "ms_row": 224.6,
+        "kind": "LoRA",
+        "base_model": "Undisclosed",
+        "params_label": "2.21B",
+        "url": "https://github.com/Nicholas-WKK/jev-clp-2b/tree/525a9b5d87fd1489a2aa4cde2efd44ce95842c50",
+        "caveat": "Model repository is private; the lab ran the weights shared for evaluation. Merge of three LoRA fine-tunes of an undisclosed 2B backbone, read by comparing candidate and decision embeddings; merge weights chosen on the public suite (author-declared)."
+      },
+      {
+        "rank": 65,
         "engine": "qwen3.8-27b-nvfp4",
         "name": "Qwen3.8-27B NVFP4 (RadixArk)",
         "org": "Community",
@@ -6148,7 +6467,7 @@
         "caveat": "Stock Qwen3.8-27B in a third-party NVFP4 quantization (RadixArk, ModelOpt), submitted by a third party; FP8 KV cache. Run as submitted with the kit decide engine, so R-Bench-M and MMMU-Pro were read without the suite's answer prompt."
       },
       {
-        "rank": 63,
+        "rank": 66,
         "engine": "swift-1.5-nvfp4",
         "name": "Swift 1.5 NVFP4 (27B)",
         "org": "Community",
@@ -6164,7 +6483,7 @@
         "caveat": "UkisAI's Swift 1.5 in a third-party NVFP4 quantization, submitted by a third party; run with an FP8 KV cache, which the model card advises against. Run as submitted with the kit decide engine, so R-Bench-M and MMMU-Pro were read without the suite's answer prompt."
       },
       {
-        "rank": 64,
+        "rank": 67,
         "engine": "valen-1.5-2b",
         "name": "Valen-Decision 1.5 2B",
         "org": "Valen",
@@ -6180,7 +6499,7 @@
         "caveat": ""
       },
       {
-        "rank": 65,
+        "rank": 68,
         "engine": "clef-omni",
         "name": "Cloudflare clef-omni (30B-A3B)",
         "org": "Cloudflare",
@@ -6196,7 +6515,7 @@
         "caveat": ""
       },
       {
-        "rank": 66,
+        "rank": 69,
         "engine": "jpt-4b",
         "name": "JPT-4B",
         "org": "Community",
@@ -6216,7 +6535,7 @@
         "caveat": ""
       },
       {
-        "rank": 67,
+        "rank": 70,
         "engine": "winnow-12b-q8",
         "name": "Winnow-12B",
         "org": "Community",
@@ -6236,7 +6555,7 @@
         "caveat": "Its base answers at chance through the converted projector, so the base comparison is not meaningful."
       },
       {
-        "rank": 68,
+        "rank": 71,
         "engine": "rune-26b-a4b-v3",
         "name": "Surogate Rune 26B-A4B v3",
         "org": "Surogate",
@@ -6256,7 +6575,7 @@
         "caveat": ""
       },
       {
-        "rank": 69,
+        "rank": 72,
         "engine": "sieve-vision-4b",
         "name": "Sieve-Vision-4B",
         "org": "Sthānika AI",
@@ -6272,7 +6591,7 @@
         "caveat": ""
       },
       {
-        "rank": 70,
+        "rank": 73,
         "engine": "xor-26b-a4b-v1.1",
         "name": "xor-26b-a4b-v1.1",
         "org": "Community",
@@ -6288,7 +6607,7 @@
         "caveat": "Non-RGB images are converted to RGB on the client: its SGLang Gemma-4 vision path crashes on them."
       },
       {
-        "rank": 71,
+        "rank": 74,
         "engine": "cerno-vl-2b-v1.0",
         "name": "Cerno-VL 2B v1.0",
         "org": "Community",
@@ -6304,7 +6623,7 @@
         "caveat": "Full fine-tune of Qwen3.5-2B with bidirectional full-attention layers and a 255-way readout; training data not described."
       },
       {
-        "rank": 72,
+        "rank": 75,
         "engine": "d1-2b",
         "name": "LiquidAI d1-2B",
         "org": "Liquid AI",
@@ -6320,7 +6639,7 @@
         "caveat": ""
       },
       {
-        "rank": 73,
+        "rank": 76,
         "engine": "rsi-jev-v6.1-vl-4b",
         "name": "RSI-Jev v6.1 VL 4B",
         "org": "Community",
@@ -6336,7 +6655,7 @@
         "caveat": ""
       },
       {
-        "rank": 74,
+        "rank": 77,
         "engine": "rsi-jev-v5.0-vl-3b",
         "name": "RSI-Jev v5.0 VL 3B",
         "org": "Community",
@@ -6356,7 +6675,7 @@
         "caveat": "Its base was read through the plain vision-language path, where a pretrained base answers letters poorly, so the gain over the base is overstated."
       },
       {
-        "rank": 75,
+        "rank": 78,
         "engine": "aplomb-1",
         "name": "Aplomb 1",
         "org": "EmpirioLabs AI",
@@ -6372,7 +6691,7 @@
         "caveat": ""
       },
       {
-        "rank": 76,
+        "rank": 79,
         "engine": "purplemist-mini-2.0",
         "name": "PurpleMIST-Mini-2.0",
         "org": "Olaverse Lab",
@@ -6388,7 +6707,7 @@
         "caveat": ""
       },
       {
-        "rank": 77,
+        "rank": 80,
         "engine": "intern-decision-4b",
         "name": "Intern-Decision-4B",
         "org": "Intern Large Models",
@@ -6408,7 +6727,7 @@
         "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
       },
       {
-        "rank": 78,
+        "rank": 81,
         "engine": "jev-omni",
         "name": "Jev-Omni (12B)",
         "org": "Community",
@@ -6424,7 +6743,7 @@
         "caveat": "Takes a single image only: multi-image rows (BLINK, Winoground) count as failures."
       },
       {
-        "rank": 79,
+        "rank": 82,
         "engine": "qev-2b",
         "name": "QEV-2B",
         "org": "Community",
@@ -6440,7 +6759,7 @@
         "caveat": "Takes at most 4 images and 8,192 input tokens per question; larger questions count as failures."
       },
       {
-        "rank": 80,
+        "rank": 83,
         "engine": "meta-encoder-v1",
         "name": "MetaEncoder v1",
         "org": "AI at Meta",
@@ -6456,7 +6775,7 @@
         "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run. Embedding model: each option is scored by its similarity to the request, at the shipped temperature. License not stated on the model card."
       },
       {
-        "rank": 81,
+        "rank": 84,
         "engine": "vllm-sr-d3-nano",
         "name": "vLLM-SR d3-nano (2B)",
         "org": "vLLM Semantic Router",
@@ -6472,7 +6791,7 @@
         "caveat": ""
       },
       {
-        "rank": 82,
+        "rank": 85,
         "engine": "nirnaya-flash-1.0",
         "name": "Nirnaya Flash 1.0",
         "org": "Community",
@@ -6488,7 +6807,7 @@
         "caveat": "Requests with more than two images are refused by its server and count as wrong."
       },
       {
-        "rank": 83,
+        "rank": 86,
         "engine": "shisa-de-2-repeat",
         "name": "Shisa DE-2 (repeat)",
         "org": "Shisa.AI",
@@ -6504,7 +6823,7 @@
         "caveat": "Takes a single image per question: 1,696 multi-image rows count as failures. Read with 512 logprobs (README setting); non-RGB images converted to RGB on the client."
       },
       {
-        "rank": 84,
+        "rank": 87,
         "engine": "d1-omni-2b",
         "name": "LiquidAI d1-Omni-2B",
         "org": "Liquid AI",
@@ -6520,7 +6839,7 @@
         "caveat": ""
       },
       {
-        "rank": 85,
+        "rank": 88,
         "engine": "h2o-lightning-e4b-v1.0.1",
         "name": "H2O Lightning E4B v1.0.1",
         "org": "H2O.ai",
@@ -6536,7 +6855,7 @@
         "caveat": "Takes at most 4 images per question; larger questions count as failures."
       },
       {
-        "rank": 86,
+        "rank": 89,
         "engine": "jev-style-2b-v4",
         "name": "Jev-Style 2B v4",
         "org": "Community",
@@ -6552,7 +6871,7 @@
         "caveat": ""
       },
       {
-        "rank": 87,
+        "rank": 90,
         "engine": "neohorse-jev-4b",
         "name": "NeoHorse-Jev-4B",
         "org": "TokenRhythm",
@@ -6568,7 +6887,7 @@
         "caveat": "Takes a single image only: multi-image rows (BLINK, Winoground) count as failures."
       },
       {
-        "rank": 88,
+        "rank": 91,
         "engine": "valen-1.5-0.8b",
         "name": "Valen-Decision 1.5 0.8B",
         "org": "Valen",
@@ -6584,7 +6903,7 @@
         "caveat": ""
       },
       {
-        "rank": 89,
+        "rank": 92,
         "engine": "nischay-1",
         "name": "Nischay-1",
         "org": "Community",
@@ -6600,7 +6919,7 @@
         "caveat": ""
       },
       {
-        "rank": 90,
+        "rank": 93,
         "engine": "intern-decision-2b",
         "name": "Intern-Decision-2B",
         "org": "Intern Large Models",
@@ -6620,7 +6939,7 @@
         "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
       },
       {
-        "rank": 91,
+        "rank": 94,
         "engine": "djev",
         "name": "djev (26B-A4B)",
         "org": "Community",
@@ -6636,7 +6955,7 @@
         "caveat": "Ran with its published canvas 128 and 32K context, since the long-context engine takes no images."
       },
       {
-        "rank": 92,
+        "rank": 95,
         "engine": "razorback-one-read-3e296f08",
         "name": "razorback16 diffgemma (26B-A4B)",
         "org": "Community",
@@ -6652,7 +6971,7 @@
         "caveat": ""
       },
       {
-        "rank": 93,
+        "rank": 96,
         "engine": "ivonnet-0.8b",
         "name": "Ivonnet-0.8B",
         "org": "Illuin Technology",
@@ -6668,7 +6987,7 @@
         "caveat": ""
       },
       {
-        "rank": 94,
+        "rank": 97,
         "engine": "vllm-pr57250",
         "name": "mmastrac diffgemma (26B-A4B)",
         "org": "Community",
@@ -6684,7 +7003,7 @@
         "caveat": ""
       },
       {
-        "rank": 95,
+        "rank": 98,
         "engine": "coco-decision-vision-0.8b",
         "name": "CoCo-Decision-Vision-0.8B",
         "org": "Community",
@@ -6700,7 +7019,7 @@
         "caveat": "Full fine-tune of Qwen3.5-0.8B with a label readout; trained on train splits of index source datasets (author-declared)."
       },
       {
-        "rank": 96,
+        "rank": 99,
         "engine": "qev-0.8b",
         "name": "QEV-0.8B",
         "org": "Community",
@@ -6716,7 +7035,7 @@
         "caveat": "Takes at most 4 images and 8,192 input tokens per question; larger questions count as failures."
       },
       {
-        "rank": 97,
+        "rank": 100,
         "engine": "onejev1.5-0.8b",
         "name": "OneJev1.5-0.8B",
         "org": "OmniJev",
@@ -6732,7 +7051,7 @@
         "caveat": ""
       },
       {
-        "rank": 98,
+        "rank": 101,
         "engine": "vllm-sr-d3-lite",
         "name": "vLLM-SR d3-lite (0.8B)",
         "org": "vLLM Semantic Router",
@@ -6748,7 +7067,7 @@
         "caveat": ""
       },
       {
-        "rank": 99,
+        "rank": 102,
         "engine": "jpt-0.8b",
         "name": "JPT-0.8B",
         "org": "Community",
@@ -6768,7 +7087,7 @@
         "caveat": ""
       },
       {
-        "rank": 100,
+        "rank": 103,
         "engine": "winnow-e4b-q8",
         "name": "Winnow-E4B",
         "org": "Community",
@@ -6788,7 +7107,7 @@
         "caveat": ""
       },
       {
-        "rank": 101,
+        "rank": 104,
         "engine": "saina-helm-2-omni",
         "name": "Saina Helm 2 Omni (0.8B)",
         "org": "Saina",
@@ -6804,7 +7123,7 @@
         "caveat": ""
       },
       {
-        "rank": 102,
+        "rank": 105,
         "engine": "intern-decision-0.8b",
         "name": "Intern-Decision-0.8B",
         "org": "Intern Large Models",
@@ -6824,7 +7143,7 @@
         "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
       },
       {
-        "rank": 103,
+        "rank": 106,
         "engine": "vllm-sr-d3-edge",
         "name": "vLLM-SR d3-edge (0.6B)",
         "org": "vLLM Semantic Router",
@@ -6840,7 +7159,7 @@
         "caveat": ""
       },
       {
-        "rank": 104,
+        "rank": 107,
         "engine": "embeddinggemma2-system-one",
         "name": "EmbeddingGemma 2 System-One",
         "org": "Community",
@@ -6941,9 +7260,9 @@
           "subsection": ""
         },
         {
-          "name": "Drex Max v1.2",
+          "name": "Drex Max v2",
           "url": "https://console.nace.ai/docs/drex/reference/models",
-          "desc": "Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API",
+          "desc": "Nace's hosted decision model for Choice, Score, and Noul over text, JSON, and images, available through its `/v1/systemone` API as `drex-max-v2` or `drex-latest`",
           "subsection": ""
         },
         {
@@ -8252,12 +8571,42 @@
     },
     {
       "section": "Agent Tools",
-      "count": 41,
+      "count": 46,
       "items": [
         {
           "name": "TypeSafe agent skill",
           "url": "https://github.com/typesafe-ai/skills",
           "desc": "Official skill: primitives, patterns, and how to structure evaluations. Claude Code: `claude plugin marketplace add typesafe-ai/skills` then `claude plugin install typesafe@typesafe-ai`. Other agents: `npx skills add typesafe-ai/skills --skill typesafe-ai`.",
+          "subsection": ""
+        },
+        {
+          "name": "Nace hosted MCP",
+          "url": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
+          "desc": "Official remote MCP server: its `decide` tool sends a state and Noul, Choice, or Score questions to Drex and returns a probability per answer. `https://console.nace.ai/mcp` serves `decide`, `route`, and `list_models`; `https://console.nace.ai/mcp/oauth` adds document parsing and extraction. `decide` needs a Nace API key or sign-in",
+          "subsection": ""
+        },
+        {
+          "name": "nace-mcp",
+          "url": "https://console.nace.ai/docs/developer-tools/mcp",
+          "desc": "Official local MCP server for Claude Code, Cursor, Codex, Hermes, and Pi, run with `uvx nace-mcp` and a `NACE_API_KEY`: Drex `decide` over text, JSON, or images, plus document jobs",
+          "subsection": ""
+        },
+        {
+          "name": "Drex command gate for Claude Code",
+          "url": "https://github.com/nace-ai/drex-agent-skills",
+          "desc": "Official Claude Code plugin (`claude plugin install drex --marketplace nace-ai/drex-agent-skills --config gate=true`): fixed rules deny the clearly dangerous, read-only calls pass, and one Drex request judges each remaining shell command, write, or edit, turning a risky call you did not ask for into a permission prompt and denying calls that break a `GUARDRAILS.md` rule. The same gate runs in Codex, OpenCode, and OpenHands. Write-up: [Claude Code command gate](https://console.nace.ai/docs/integrations/claude-code-command-gate)",
+          "subsection": ""
+        },
+        {
+          "name": "drex-opencode",
+          "url": "https://github.com/nace-ai/drex-opencode",
+          "desc": "Official OpenCode plugin: a `drex_decide` tool the model calls for typed Drex decisions mid-task, plus the same optional command gate for `bash`, `write`, `edit`, `read`, and `apply_patch` calls",
+          "subsection": ""
+        },
+        {
+          "name": "drex-pi",
+          "url": "https://github.com/nace-ai/drex-pi",
+          "desc": "Official Pi extension (`pi install npm:@nace-ai/drex-pi`) that gives the agent a `drex_decide` tool: a state plus Noul, Choice, or Score questions in, a probability per option back",
           "subsection": ""
         },
         {
@@ -8504,7 +8853,7 @@
     },
     {
       "section": "Benchmarks & Evaluations",
-      "count": 29,
+      "count": 30,
       "items": [
         {
           "name": "Jev Decision Index",
@@ -8678,6 +9027,12 @@
           "name": "s1kit",
           "url": "https://github.com/Eliot5566/s1kit",
           "desc": "Unofficial Python CLI that runs one YAML suite of labelled cases against any `/v1/systemone` server (Jev, Laya, Kev, llama.cpp, Ollama) side by side, picks a per-question confidence cutoff for a target precision, and routes cheapest-first with escalation below it.",
+          "subsection": "Tooling"
+        },
+        {
+          "name": "JevOss",
+          "url": "https://github.com/mertkayacs/jevoss",
+          "desc": "Unofficial evaluation toolkit for any `/v1/systemone` server (JevAlt, Kev, Laya, Intern-Decision or your own; `--endpoint` and `--api-key` for a remote one): accuracy and calibration on 16 suites, five probes that change a request in ways that should leave the answer alone, temperature and conformal calibration on your own labeled data, and paired bootstrap comparisons of two runs",
           "subsection": "Tooling"
         }
       ]

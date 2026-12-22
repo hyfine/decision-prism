@@ -1,6 +1,6 @@
 # Frontier Decision Models · Deep Technical Guide (English)
 
-> **Snapshot:** 2026-12-17 · [中文版技术指南](guide.zh-CN.md) · [Interactive Observatory ↗](https://hyfine.github.io/decision-prism/)
+> **Snapshot:** 2026-12-22 · [中文版技术指南](guide.zh-CN.md) · [Interactive Observatory ↗](https://hyfine.github.io/decision-prism/)
 
 ## 1. Formal Mathematical Interface
 
@@ -59,6 +59,7 @@ For true conditional distribution $q$, $\mathbb{E}_{y \sim q}[L_{\mathrm{Brier}}
 - **RLCDR ([arXiv:2611.25135](https://arxiv.org/abs/2611.25135)) & DM-PRM ([arXiv:2611.27068](https://arxiv.org/abs/2611.27068))**: Inverted the loop — calibrated single-pass decision models now serve as reference-free RL rewards (matching answer-key training on MATH) and zero-shot process reward models (**+20 pts** on ALFWorld GRPO for a 1.5B policy).
 - **Prefill-Time Scaling (`JevPTS`, [arXiv:2612.15110](https://arxiv.org/abs/2612.15110)) & Decision Sink ([arXiv:2612.16699](https://arxiv.org/abs/2612.16699))**: Repeating the complete `(state, question, options)` tuple inside a single forward pass lifts 29/32 scores with **zero generated tokens**; appending a single evidence-independent Decision Sink option cuts insufficient-evidence confident errors from **33–39% down to 2–4%**.
 - **Finite-Sample Risk Guarantees (`Learn-then-Test`, [arXiv:2610.36311](https://arxiv.org/abs/2610.36311)) & Shared-Backbone Security ([arXiv:2612.11370](https://arxiv.org/abs/2612.11370))**: Point-estimate confidence thresholds violated promised accuracy in 147/190 evaluations (whereas Learn-then-Test held in 190/190), and decision models sharing a backbone with a vendor's flagship LLM act as cheap surrogates for jailbreaking and distilling that LLM.
+- **Two-Speed Self-Distillation ([arXiv:2612.31084](https://arxiv.org/abs/2612.31084)), Slot-2 Bias ([arXiv:2612.34397](https://arxiv.org/abs/2612.34397)) & Action-Level Watermarking (`PACT`, [arXiv:2612.34308](https://arxiv.org/abs/2612.34308))**: A single LM can self-distill its own reasoning marginals into calibrated single-pass modes; judge audits uncover hidden slot-2 position bias (~20% item flips missed by primacy/recency checks, mitigated by 2-order averaging); and `PACT` enables ownership verification purely from downstream application actions.
 
 ---
 

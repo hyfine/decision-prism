@@ -1,12 +1,44 @@
 {
   "edition": "Vision Decision Index 0.4",
-  "snapshot_utc": "2026-12-12T11:17:16Z",
-  "total_models": 104,
-  "top_score": 76.77,
-  "top_model": "Piccolo 27B VL (1124)",
+  "snapshot_utc": "2026-12-21T21:31:41Z",
+  "total_models": 107,
+  "top_score": 78.39,
+  "top_model": "JDI Decision 1.6 (27B)",
   "rows": [
     {
       "rank": 1,
+      "engine": "jdi-decision-1.6",
+      "name": "JDI Decision 1.6 (27B)",
+      "org": "Community",
+      "full_score": 78.39,
+      "public_score": 85.1,
+      "private_score": 71.68,
+      "ece_pct": 0.99,
+      "ms_row": 480.9,
+      "kind": "full fine-tune",
+      "base_model": "Undisclosed",
+      "params_label": "27.78B",
+      "url": "https://huggingface.co/JoyIndustrial/JDI-Decision-V1.6/tree/e35ed697fb61d75a7b0b96607e69c66575711670",
+      "caveat": "Replaces JDI-Decision-V1. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request. Base model, method and training data not disclosed."
+    },
+    {
+      "rank": 2,
+      "engine": "sleabhac",
+      "name": "sleabhac (Qwen3.8 27B)",
+      "org": "Community",
+      "full_score": 77.08,
+      "public_score": 82.39,
+      "private_score": 71.77,
+      "ece_pct": 2.36,
+      "ms_row": 533.9,
+      "kind": "full fine-tune",
+      "base_model": "Undisclosed",
+      "params_label": "27.36B",
+      "url": "https://huggingface.co/plantwaterer/sleabhac",
+      "caveat": "Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
+    },
+    {
+      "rank": 3,
       "engine": "piccolo-27b-vl-v3",
       "name": "Piccolo 27B VL (1124)",
       "org": "Community",
@@ -22,7 +54,7 @@
       "caveat": "Replaces Piccolo 27B VL (1108). Requests with more than four images or outside 2 to 12 options are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 2,
+      "rank": 4,
       "engine": "peshigigunu",
       "name": "peshigigunu",
       "org": "Community",
@@ -38,7 +70,7 @@
       "caveat": "Merge of WeMM-Decision with half of peshashaga's fine-tune update. Each request also gets text read from its images by a frozen PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 3,
+      "rank": 5,
       "engine": "wemm-decision",
       "name": "WeMM-Decision",
       "org": "Community",
@@ -54,23 +86,7 @@
       "caveat": ""
     },
     {
-      "rank": 4,
-      "engine": "jdi-decision-v1",
-      "name": "JDI-Decision-V1",
-      "org": "Community",
-      "full_score": 75.05,
-      "public_score": 79.58,
-      "private_score": 70.52,
-      "ece_pct": 1.45,
-      "ms_row": 414.7,
-      "kind": "full fine-tune",
-      "base_model": "Undisclosed",
-      "params_label": "26.09B",
-      "url": "https://huggingface.co/stupid-zwl/JDI-Decision-V1",
-      "caveat": "Each request also gets text read from its images by a frozen PaddleOCR v5 model, run inside the timed request."
-    },
-    {
-      "rank": 5,
+      "rank": 6,
       "engine": "peshashaga",
       "name": "peshashaga",
       "org": "Community",
@@ -86,7 +102,7 @@
       "caveat": "Weighted average of eight LoRA fine-tunes of Qwen3.8-27B with an answer head; replaces peshgi from the same author. Each request also gets text read from its images by a frozen PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 6,
+      "rank": 7,
       "engine": "trio-spark-vision-0.3",
       "name": "Trio-Spark-Vision 0.3 (27B)",
       "org": "Community",
@@ -102,7 +118,7 @@
       "caveat": "Weighted soup of seven LoRA fine-tunes of Qwen3.8-27B with a 26-way answer head; non-commercial licence, gated repository. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 7,
+      "rank": 8,
       "engine": "rbdash-decision-v0.2",
       "name": "RBDash-Decision v0.2",
       "org": "RBDash-Team",
@@ -118,7 +134,7 @@
       "caveat": "Takes at most 4 images per question; larger questions count as failures."
     },
     {
-      "rank": 8,
+      "rank": 9,
       "engine": "valen-1.5-27b",
       "name": "Valen-Decision 1.5 27B",
       "org": "Valen",
@@ -134,7 +150,7 @@
       "caveat": ""
     },
     {
-      "rank": 9,
+      "rank": 10,
       "engine": "visionjev-1.0.0",
       "name": "VisionJEV 1.0.0 (27B)",
       "org": "Community",
@@ -150,7 +166,7 @@
       "caveat": ""
     },
     {
-      "rank": 10,
+      "rank": 11,
       "engine": "h2o-lightning-31b-v1.3.0",
       "name": "H2O Lightning 31B v1.3.0",
       "org": "H2O.ai",
@@ -166,7 +182,7 @@
       "caveat": "Takes at most 4 images per question; larger questions count as failures."
     },
     {
-      "rank": 11,
+      "rank": 12,
       "engine": "pplx-decider-v1.3",
       "name": "Perplexity Decider v1.3 (27B)",
       "org": "Community",
@@ -182,7 +198,7 @@
       "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
     },
     {
-      "rank": 12,
+      "rank": 13,
       "engine": "vllm-sr-d3-turbo-v11",
       "name": "vLLM-SR d3-turbo v1.1 (27B)",
       "org": "vLLM Semantic Router",
@@ -198,7 +214,7 @@
       "caveat": ""
     },
     {
-      "rank": 13,
+      "rank": 14,
       "engine": "amos-1-large",
       "name": "Amos 1 Large (27B)",
       "org": "Community",
@@ -214,7 +230,7 @@
       "caveat": "26 requests over the author's 4 MiB body limit count as wrong (9 public, 17 private)."
     },
     {
-      "rank": 14,
+      "rank": 15,
       "engine": "sieve-31b-v3",
       "name": "Sieve 31B v3",
       "org": "Sthānika AI",
@@ -230,7 +246,7 @@
       "caveat": ""
     },
     {
-      "rank": 15,
+      "rank": 16,
       "engine": "autotrust-jev-27b-v11",
       "name": "AutoTrust-JEV-27B v1.1",
       "org": "AutoTrust AI Lab",
@@ -246,7 +262,23 @@
       "caveat": ""
     },
     {
-      "rank": 16,
+      "rank": 17,
+      "engine": "h2o-lightning-27b-v2.0",
+      "name": "H2O Lightning 27B v2.0",
+      "org": "H2O.ai",
+      "full_score": 71.89,
+      "public_score": 77.25,
+      "private_score": 66.52,
+      "ece_pct": 2.82,
+      "ms_row": 184.7,
+      "kind": "full fine-tune",
+      "base_model": "Undisclosed",
+      "params_label": "27.78B",
+      "url": "https://huggingface.co/h2oai/h2o-lightning-27b",
+      "caveat": "Image temperatures were fitted on the public vision set (author-declared)."
+    },
+    {
+      "rank": 18,
       "engine": "pplx-decider-v1.2",
       "name": "Perplexity Decider v1.2 (27B)",
       "org": "Perplexity",
@@ -262,7 +294,7 @@
       "caveat": "Ran through the checkpoint's own pplx_decider engine (the submitted text adapter), which accepts images."
     },
     {
-      "rank": 17,
+      "rank": 19,
       "engine": "startlux-decision-v1.1-27b-instant",
       "name": "StartLux-Decision v1.1 27B",
       "org": "StartLux",
@@ -278,7 +310,7 @@
       "caveat": ""
     },
     {
-      "rank": 18,
+      "rank": 20,
       "engine": "vera-large-2o",
       "name": "vera-large-2o",
       "org": "Community",
@@ -294,7 +326,7 @@
       "caveat": "Served with the model package's torch engine; the submitted run used its vLLM engine."
     },
     {
-      "rank": 19,
+      "rank": 21,
       "engine": "glide-v1.2",
       "name": "Fastino GLiDE 1.2",
       "org": "Fastino",
@@ -310,7 +342,7 @@
       "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
     },
     {
-      "rank": 20,
+      "rank": 22,
       "engine": "vllm-sr-d3-v310",
       "name": "vLLM-SR d3 (27B)",
       "org": "vLLM Semantic Router",
@@ -326,7 +358,7 @@
       "caveat": ""
     },
     {
-      "rank": 21,
+      "rank": 23,
       "engine": "drex-max-v1",
       "name": "Nace.AI Drex Max v1 (27B)",
       "org": "Nace-Deepinfra",
@@ -342,7 +374,7 @@
       "caveat": ""
     },
     {
-      "rank": 22,
+      "rank": 24,
       "engine": "singvl-4b-v2",
       "name": "SingVL S1 4B (v2)",
       "org": "inclusionAI",
@@ -358,7 +390,7 @@
       "caveat": ""
     },
     {
-      "rank": 23,
+      "rank": 25,
       "engine": "vllm-sr-d3-ultra",
       "name": "vLLM-SR d3-ultra (Decision 3.0, 27B)",
       "org": "vLLM Semantic Router",
@@ -374,7 +406,7 @@
       "caveat": ""
     },
     {
-      "rank": 24,
+      "rank": 26,
       "engine": "aleria-judge-1.1.0",
       "name": "Aleria Judge 1.1.0 (Gemma 4 31B)",
       "org": "Community",
@@ -390,7 +422,7 @@
       "caveat": ""
     },
     {
-      "rank": 25,
+      "rank": 27,
       "engine": "herbert-v0.5",
       "name": "Herbert v0.5",
       "org": "Community",
@@ -406,7 +438,7 @@
       "caveat": ""
     },
     {
-      "rank": 26,
+      "rank": 28,
       "engine": "valen-1.5-9b",
       "name": "Valen-Decision 1.5 9B",
       "org": "Valen",
@@ -422,7 +454,7 @@
       "caveat": ""
     },
     {
-      "rank": 27,
+      "rank": 29,
       "engine": "jev-27b-vl",
       "name": "JEV-27B-VL",
       "org": "AutoTrust AI Lab",
@@ -442,7 +474,7 @@
       "caveat": "Ran through the author's own server (vLLM + POST /v1/decide, System 1 only) with the context cap lifted to 256K; its base was read through a different (head-free autojev) path."
     },
     {
-      "rank": 28,
+      "rank": 30,
       "engine": "onejev1.5-27b",
       "name": "OneJev1.5-27B",
       "org": "OmniJev",
@@ -458,7 +490,7 @@
       "caveat": ""
     },
     {
-      "rank": 29,
+      "rank": 31,
       "engine": "jev-vision-27b-r2",
       "name": "jev-vision-27b",
       "org": "Community",
@@ -474,7 +506,7 @@
       "caveat": ""
     },
     {
-      "rank": 30,
+      "rank": 32,
       "engine": "piccolo-9b-vl",
       "name": "Piccolo 9B VL",
       "org": "agentscope-ai",
@@ -490,7 +522,7 @@
       "caveat": "Requests with more than four images are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 31,
+      "rank": 33,
       "engine": "wps-decision-1",
       "name": "wps-decision-1",
       "org": "Community",
@@ -506,7 +538,7 @@
       "caveat": "Full fine-tune of vLLM-SR d3-flash; part of the fine-tuning data comes from train splits of public benchmarks (author-declared)."
     },
     {
-      "rank": 32,
+      "rank": 34,
       "engine": "knowline-35b-a3b-gen1",
       "name": "KnowLine 35B-A3B Gen1",
       "org": "PelaAI",
@@ -522,7 +554,7 @@
       "caveat": ""
     },
     {
-      "rank": 33,
+      "rank": 35,
       "engine": "peshtur",
       "name": "peshtur",
       "org": "Community",
@@ -538,7 +570,7 @@
       "caveat": "Distilled into Qwen3.5-4B from three larger vision models (two of them on the board) as a merged LoRA with a 26-way readout; from the same author as peshashaga. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 34,
+      "rank": 36,
       "engine": "piccolo-4b-vl",
       "name": "Piccolo 4B VL",
       "org": "agentscope-ai",
@@ -554,7 +586,7 @@
       "caveat": "Requests with more than four images are refused by the serving plugin and count as wrong. Each request also gets text read from its images by a PaddleOCR model, run inside the timed request."
     },
     {
-      "rank": 35,
+      "rank": 37,
       "engine": "vllm-sr-d3-flash",
       "name": "vLLM-SR d3-flash (9B)",
       "org": "vLLM Semantic Router",
@@ -570,7 +602,7 @@
       "caveat": ""
     },
     {
-      "rank": 36,
+      "rank": 38,
       "engine": "solomon-v11-bf16-encoding",
       "name": "Solomon v1.1 (27B)",
       "org": "Doccy Health",
@@ -586,7 +618,7 @@
       "caveat": "Answers up to 8 options: MMMU-Pro rows with more options count as failures."
     },
     {
-      "rank": 37,
+      "rank": 39,
       "engine": "valen-1.5-4b",
       "name": "Valen-Decision 1.5 4B",
       "org": "Valen",
@@ -602,7 +634,7 @@
       "caveat": ""
     },
     {
-      "rank": 38,
+      "rank": 40,
       "engine": "pplx-decider-flash-v1.2",
       "name": "Perplexity Decider Flash v1.2 (4B)",
       "org": "Perplexity",
@@ -618,7 +650,7 @@
       "caveat": "Ran through the checkpoint's own pplx_decider engine (the submitted text adapter), which accepts images."
     },
     {
-      "rank": 39,
+      "rank": 41,
       "engine": "lingeejevmulti-4b-v1",
       "name": "LingeeJevMulti-4B-v1",
       "org": "Community",
@@ -634,7 +666,7 @@
       "caveat": ""
     },
     {
-      "rank": 40,
+      "rank": 42,
       "engine": "span-02",
       "name": "span-02 (Gemma 4 26B-A4B)",
       "org": "Community",
@@ -650,7 +682,7 @@
       "caveat": ""
     },
     {
-      "rank": 41,
+      "rank": 43,
       "engine": "cerno-vl-4b-v1.0",
       "name": "Cerno-VL 4B v1.0",
       "org": "Community",
@@ -666,7 +698,7 @@
       "caveat": "Full fine-tune of Qwen3.5-4B with bidirectional full-attention layers and a 255-way readout; training data not described."
     },
     {
-      "rank": 42,
+      "rank": 44,
       "engine": "dexy-decision-9b-v2",
       "name": "Dexy-Decision-9B-V2",
       "org": "Community",
@@ -682,7 +714,7 @@
       "caveat": ""
     },
     {
-      "rank": 43,
+      "rank": 45,
       "engine": "ive-4b",
       "name": "IVE-4B",
       "org": "Illuin Technology",
@@ -698,7 +730,7 @@
       "caveat": ""
     },
     {
-      "rank": 44,
+      "rank": 46,
       "engine": "dawdun-4b-v1",
       "name": "DawDun-4B v1",
       "org": "Community",
@@ -714,7 +746,7 @@
       "caveat": ""
     },
     {
-      "rank": 45,
+      "rank": 47,
       "engine": "nirnaya-turbo-1.0",
       "name": "Nirnaya Turbo 1.0",
       "org": "Community",
@@ -730,7 +762,7 @@
       "caveat": "Requests with more than two images are refused by its server and count as wrong."
     },
     {
-      "rank": 46,
+      "rank": 48,
       "engine": "mentat-spice-4b",
       "name": "mentat-Spice-4B",
       "org": "Community",
@@ -746,7 +778,7 @@
       "caveat": ""
     },
     {
-      "rank": 47,
+      "rank": 49,
       "engine": "sieve-vision-27b",
       "name": "Sieve-Vision-27B",
       "org": "Sthānika AI",
@@ -762,7 +794,7 @@
       "caveat": ""
     },
     {
-      "rank": 48,
+      "rank": 50,
       "engine": "knowline-31b-gen1",
       "name": "KnowLine 31B Gen1",
       "org": "PelaAI",
@@ -778,7 +810,7 @@
       "caveat": "In the lab run images were preprocessed on the CPU (PIL resize): the serving stack's GPU preprocessing ran out of memory on the lab card."
     },
     {
-      "rank": 49,
+      "rank": 51,
       "engine": "pplx-decider-flash-v1.3",
       "name": "Perplexity Decider Flash v1.3 (4B)",
       "org": "Community",
@@ -794,7 +826,7 @@
       "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run."
     },
     {
-      "rank": 50,
+      "rank": 52,
       "engine": "vev-4b-v2",
       "name": "vev-4b-v2",
       "org": "Community",
@@ -810,7 +842,7 @@
       "caveat": ""
     },
     {
-      "rank": 51,
+      "rank": 53,
       "engine": "minirsi-jev-4b",
       "name": "miniRSI-jev-4b",
       "org": "Community",
@@ -826,7 +858,7 @@
       "caveat": "Full fine-tune of Qwen3.5-4B, including the vision encoder, with bidirectional full-attention layers and a 26-way decision head; non-commercial licence."
     },
     {
-      "rank": 52,
+      "rank": 54,
       "engine": "xor-1.2",
       "name": "Xor 1.2 (35B-A3B)",
       "org": "Juspay Technologies",
@@ -846,7 +878,7 @@
       "caveat": "Environment rebuilt from the reference image (no lane recipe existed); same model code."
     },
     {
-      "rank": 53,
+      "rank": 55,
       "engine": "evo-decision-vision-4b-v1",
       "name": "Evo Decision Vision 4B v1",
       "org": "Community",
@@ -862,7 +894,7 @@
       "caveat": "LoRA fine-tune of Qwen3.5-4B in stages, with block attention between the state and the question; one choice question per request with at most 12 options, other shapes are refused and count as wrong. Training includes distillation from an unnamed teacher."
     },
     {
-      "rank": 54,
+      "rank": 56,
       "engine": "rsi-jev-v6.1-vl-27b-auto",
       "name": "RSI-Jev v6.1 VL 27B (effort auto)",
       "org": "Community",
@@ -878,7 +910,7 @@
       "caveat": ""
     },
     {
-      "rank": 55,
+      "rank": 57,
       "engine": "jev-d3-46k",
       "name": "jev-d3-46k",
       "org": "Community",
@@ -894,7 +926,7 @@
       "caveat": ""
     },
     {
-      "rank": 56,
+      "rank": 58,
       "engine": "h2o-lightning-bolt-74b-v1.1",
       "name": "H2O Lightning Bolt 74B v1.1",
       "org": "H2O.ai",
@@ -910,7 +942,7 @@
       "caveat": "Takes at most 4 images per question; larger questions count as failures."
     },
     {
-      "rank": 57,
+      "rank": 59,
       "engine": "onejev1.5-9b",
       "name": "OneJev1.5-9B",
       "org": "OmniJev",
@@ -926,7 +958,7 @@
       "caveat": ""
     },
     {
-      "rank": 58,
+      "rank": 60,
       "engine": "vllm-sr-d3-mini",
       "name": "vLLM-SR d3-mini (4B)",
       "org": "vLLM Semantic Router",
@@ -942,7 +974,7 @@
       "caveat": ""
     },
     {
-      "rank": 59,
+      "rank": 61,
       "engine": "matilda-jev-v1.5",
       "name": "matilda-jev-v1.5 (27B)",
       "org": "Community",
@@ -958,7 +990,7 @@
       "caveat": "Ran through the packaged server.py: the in-process text engine takes no images."
     },
     {
-      "rank": 60,
+      "rank": 62,
       "engine": "vista-4b-a",
       "name": "VISTA-4B-A",
       "org": "Community",
@@ -974,7 +1006,7 @@
       "caveat": ""
     },
     {
-      "rank": 61,
+      "rank": 63,
       "engine": "jpt-9b",
       "name": "JPT-9B",
       "org": "Community",
@@ -994,7 +1026,23 @@
       "caveat": ""
     },
     {
-      "rank": 62,
+      "rank": 64,
+      "engine": "jev-clp-2b-v1.0",
+      "name": "Jev-CLP 2B v1.0",
+      "org": "Community",
+      "full_score": 60.78,
+      "public_score": 70.81,
+      "private_score": 50.75,
+      "ece_pct": 36.45,
+      "ms_row": 224.6,
+      "kind": "LoRA",
+      "base_model": "Undisclosed",
+      "params_label": "2.21B",
+      "url": "https://github.com/Nicholas-WKK/jev-clp-2b/tree/525a9b5d87fd1489a2aa4cde2efd44ce95842c50",
+      "caveat": "Model repository is private; the lab ran the weights shared for evaluation. Merge of three LoRA fine-tunes of an undisclosed 2B backbone, read by comparing candidate and decision embeddings; merge weights chosen on the public suite (author-declared)."
+    },
+    {
+      "rank": 65,
       "engine": "qwen3.8-27b-nvfp4",
       "name": "Qwen3.8-27B NVFP4 (RadixArk)",
       "org": "Community",
@@ -1010,7 +1058,7 @@
       "caveat": "Stock Qwen3.8-27B in a third-party NVFP4 quantization (RadixArk, ModelOpt), submitted by a third party; FP8 KV cache. Run as submitted with the kit decide engine, so R-Bench-M and MMMU-Pro were read without the suite's answer prompt."
     },
     {
-      "rank": 63,
+      "rank": 66,
       "engine": "swift-1.5-nvfp4",
       "name": "Swift 1.5 NVFP4 (27B)",
       "org": "Community",
@@ -1026,7 +1074,7 @@
       "caveat": "UkisAI's Swift 1.5 in a third-party NVFP4 quantization, submitted by a third party; run with an FP8 KV cache, which the model card advises against. Run as submitted with the kit decide engine, so R-Bench-M and MMMU-Pro were read without the suite's answer prompt."
     },
     {
-      "rank": 64,
+      "rank": 67,
       "engine": "valen-1.5-2b",
       "name": "Valen-Decision 1.5 2B",
       "org": "Valen",
@@ -1042,7 +1090,7 @@
       "caveat": ""
     },
     {
-      "rank": 65,
+      "rank": 68,
       "engine": "clef-omni",
       "name": "Cloudflare clef-omni (30B-A3B)",
       "org": "Cloudflare",
@@ -1058,7 +1106,7 @@
       "caveat": ""
     },
     {
-      "rank": 66,
+      "rank": 69,
       "engine": "jpt-4b",
       "name": "JPT-4B",
       "org": "Community",
@@ -1078,7 +1126,7 @@
       "caveat": ""
     },
     {
-      "rank": 67,
+      "rank": 70,
       "engine": "winnow-12b-q8",
       "name": "Winnow-12B",
       "org": "Community",
@@ -1098,7 +1146,7 @@
       "caveat": "Its base answers at chance through the converted projector, so the base comparison is not meaningful."
     },
     {
-      "rank": 68,
+      "rank": 71,
       "engine": "rune-26b-a4b-v3",
       "name": "Surogate Rune 26B-A4B v3",
       "org": "Surogate",
@@ -1118,7 +1166,7 @@
       "caveat": ""
     },
     {
-      "rank": 69,
+      "rank": 72,
       "engine": "sieve-vision-4b",
       "name": "Sieve-Vision-4B",
       "org": "Sthānika AI",
@@ -1134,7 +1182,7 @@
       "caveat": ""
     },
     {
-      "rank": 70,
+      "rank": 73,
       "engine": "xor-26b-a4b-v1.1",
       "name": "xor-26b-a4b-v1.1",
       "org": "Community",
@@ -1150,7 +1198,7 @@
       "caveat": "Non-RGB images are converted to RGB on the client: its SGLang Gemma-4 vision path crashes on them."
     },
     {
-      "rank": 71,
+      "rank": 74,
       "engine": "cerno-vl-2b-v1.0",
       "name": "Cerno-VL 2B v1.0",
       "org": "Community",
@@ -1166,7 +1214,7 @@
       "caveat": "Full fine-tune of Qwen3.5-2B with bidirectional full-attention layers and a 255-way readout; training data not described."
     },
     {
-      "rank": 72,
+      "rank": 75,
       "engine": "d1-2b",
       "name": "LiquidAI d1-2B",
       "org": "Liquid AI",
@@ -1182,7 +1230,7 @@
       "caveat": ""
     },
     {
-      "rank": 73,
+      "rank": 76,
       "engine": "rsi-jev-v6.1-vl-4b",
       "name": "RSI-Jev v6.1 VL 4B",
       "org": "Community",
@@ -1198,7 +1246,7 @@
       "caveat": ""
     },
     {
-      "rank": 74,
+      "rank": 77,
       "engine": "rsi-jev-v5.0-vl-3b",
       "name": "RSI-Jev v5.0 VL 3B",
       "org": "Community",
@@ -1218,7 +1266,7 @@
       "caveat": "Its base was read through the plain vision-language path, where a pretrained base answers letters poorly, so the gain over the base is overstated."
     },
     {
-      "rank": 75,
+      "rank": 78,
       "engine": "aplomb-1",
       "name": "Aplomb 1",
       "org": "EmpirioLabs AI",
@@ -1234,7 +1282,7 @@
       "caveat": ""
     },
     {
-      "rank": 76,
+      "rank": 79,
       "engine": "purplemist-mini-2.0",
       "name": "PurpleMIST-Mini-2.0",
       "org": "Olaverse Lab",
@@ -1250,7 +1298,7 @@
       "caveat": ""
     },
     {
-      "rank": 77,
+      "rank": 80,
       "engine": "intern-decision-4b",
       "name": "Intern-Decision-4B",
       "org": "Intern Large Models",
@@ -1270,7 +1318,7 @@
       "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
     },
     {
-      "rank": 78,
+      "rank": 81,
       "engine": "jev-omni",
       "name": "Jev-Omni (12B)",
       "org": "Community",
@@ -1286,7 +1334,7 @@
       "caveat": "Takes a single image only: multi-image rows (BLINK, Winoground) count as failures."
     },
     {
-      "rank": 79,
+      "rank": 82,
       "engine": "qev-2b",
       "name": "QEV-2B",
       "org": "Community",
@@ -1302,7 +1350,7 @@
       "caveat": "Takes at most 4 images and 8,192 input tokens per question; larger questions count as failures."
     },
     {
-      "rank": 80,
+      "rank": 83,
       "engine": "meta-encoder-v1",
       "name": "MetaEncoder v1",
       "org": "AI at Meta",
@@ -1318,7 +1366,7 @@
       "caveat": "Public vision benchmarks run by the lab; there is no submitted vision run. Embedding model: each option is scored by its similarity to the request, at the shipped temperature. License not stated on the model card."
     },
     {
-      "rank": 81,
+      "rank": 84,
       "engine": "vllm-sr-d3-nano",
       "name": "vLLM-SR d3-nano (2B)",
       "org": "vLLM Semantic Router",
@@ -1334,7 +1382,7 @@
       "caveat": ""
     },
     {
-      "rank": 82,
+      "rank": 85,
       "engine": "nirnaya-flash-1.0",
       "name": "Nirnaya Flash 1.0",
       "org": "Community",
@@ -1350,7 +1398,7 @@
       "caveat": "Requests with more than two images are refused by its server and count as wrong."
     },
     {
-      "rank": 83,
+      "rank": 86,
       "engine": "shisa-de-2-repeat",
       "name": "Shisa DE-2 (repeat)",
       "org": "Shisa.AI",
@@ -1366,7 +1414,7 @@
       "caveat": "Takes a single image per question: 1,696 multi-image rows count as failures. Read with 512 logprobs (README setting); non-RGB images converted to RGB on the client."
     },
     {
-      "rank": 84,
+      "rank": 87,
       "engine": "d1-omni-2b",
       "name": "LiquidAI d1-Omni-2B",
       "org": "Liquid AI",
@@ -1382,7 +1430,7 @@
       "caveat": ""
     },
     {
-      "rank": 85,
+      "rank": 88,
       "engine": "h2o-lightning-e4b-v1.0.1",
       "name": "H2O Lightning E4B v1.0.1",
       "org": "H2O.ai",
@@ -1398,7 +1446,7 @@
       "caveat": "Takes at most 4 images per question; larger questions count as failures."
     },
     {
-      "rank": 86,
+      "rank": 89,
       "engine": "jev-style-2b-v4",
       "name": "Jev-Style 2B v4",
       "org": "Community",
@@ -1414,7 +1462,7 @@
       "caveat": ""
     },
     {
-      "rank": 87,
+      "rank": 90,
       "engine": "neohorse-jev-4b",
       "name": "NeoHorse-Jev-4B",
       "org": "TokenRhythm",
@@ -1430,7 +1478,7 @@
       "caveat": "Takes a single image only: multi-image rows (BLINK, Winoground) count as failures."
     },
     {
-      "rank": 88,
+      "rank": 91,
       "engine": "valen-1.5-0.8b",
       "name": "Valen-Decision 1.5 0.8B",
       "org": "Valen",
@@ -1446,7 +1494,7 @@
       "caveat": ""
     },
     {
-      "rank": 89,
+      "rank": 92,
       "engine": "nischay-1",
       "name": "Nischay-1",
       "org": "Community",
@@ -1462,7 +1510,7 @@
       "caveat": ""
     },
     {
-      "rank": 90,
+      "rank": 93,
       "engine": "intern-decision-2b",
       "name": "Intern-Decision-2B",
       "org": "Intern Large Models",
@@ -1482,7 +1530,7 @@
       "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
     },
     {
-      "rank": 91,
+      "rank": 94,
       "engine": "djev",
       "name": "djev (26B-A4B)",
       "org": "Community",
@@ -1498,7 +1546,7 @@
       "caveat": "Ran with its published canvas 128 and 32K context, since the long-context engine takes no images."
     },
     {
-      "rank": 92,
+      "rank": 95,
       "engine": "razorback-one-read-3e296f08",
       "name": "razorback16 diffgemma (26B-A4B)",
       "org": "Community",
@@ -1514,7 +1562,7 @@
       "caveat": ""
     },
     {
-      "rank": 93,
+      "rank": 96,
       "engine": "ivonnet-0.8b",
       "name": "Ivonnet-0.8B",
       "org": "Illuin Technology",
@@ -1530,7 +1578,7 @@
       "caveat": ""
     },
     {
-      "rank": 94,
+      "rank": 97,
       "engine": "vllm-pr57250",
       "name": "mmastrac diffgemma (26B-A4B)",
       "org": "Community",
@@ -1546,7 +1594,7 @@
       "caveat": ""
     },
     {
-      "rank": 95,
+      "rank": 98,
       "engine": "coco-decision-vision-0.8b",
       "name": "CoCo-Decision-Vision-0.8B",
       "org": "Community",
@@ -1562,7 +1610,7 @@
       "caveat": "Full fine-tune of Qwen3.5-0.8B with a label readout; trained on train splits of index source datasets (author-declared)."
     },
     {
-      "rank": 96,
+      "rank": 99,
       "engine": "qev-0.8b",
       "name": "QEV-0.8B",
       "org": "Community",
@@ -1578,7 +1626,7 @@
       "caveat": "Takes at most 4 images and 8,192 input tokens per question; larger questions count as failures."
     },
     {
-      "rank": 97,
+      "rank": 100,
       "engine": "onejev1.5-0.8b",
       "name": "OneJev1.5-0.8B",
       "org": "OmniJev",
@@ -1594,7 +1642,7 @@
       "caveat": ""
     },
     {
-      "rank": 98,
+      "rank": 101,
       "engine": "vllm-sr-d3-lite",
       "name": "vLLM-SR d3-lite (0.8B)",
       "org": "vLLM Semantic Router",
@@ -1610,7 +1658,7 @@
       "caveat": ""
     },
     {
-      "rank": 99,
+      "rank": 102,
       "engine": "jpt-0.8b",
       "name": "JPT-0.8B",
       "org": "Community",
@@ -1630,7 +1678,7 @@
       "caveat": ""
     },
     {
-      "rank": 100,
+      "rank": 103,
       "engine": "winnow-e4b-q8",
       "name": "Winnow-E4B",
       "org": "Community",
@@ -1650,7 +1698,7 @@
       "caveat": ""
     },
     {
-      "rank": 101,
+      "rank": 104,
       "engine": "saina-helm-2-omni",
       "name": "Saina Helm 2 Omni (0.8B)",
       "org": "Saina",
@@ -1666,7 +1714,7 @@
       "caveat": ""
     },
     {
-      "rank": 102,
+      "rank": 105,
       "engine": "intern-decision-0.8b",
       "name": "Intern-Decision-0.8B",
       "org": "Intern Large Models",
@@ -1686,7 +1734,7 @@
       "caveat": "The vision patch embed was swapped for the identical linear map to run at normal speed; outputs agree to bf16 precision."
     },
     {
-      "rank": 103,
+      "rank": 106,
       "engine": "vllm-sr-d3-edge",
       "name": "vLLM-SR d3-edge (0.6B)",
       "org": "vLLM Semantic Router",
@@ -1702,7 +1750,7 @@
       "caveat": ""
     },
     {
-      "rank": 104,
+      "rank": 107,
       "engine": "embeddinggemma2-system-one",
       "name": "EmbeddingGemma 2 System-One",
       "org": "Community",

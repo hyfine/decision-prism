@@ -1,28 +1,28 @@
 {
   "edition": "Decision Index 0.4.1",
-  "commit": "bc93d1d519daa7151ea620382197a748a0c63481",
-  "snapshot_utc": "2026-12-15T16:03:45Z",
-  "total_models": 383,
+  "commit": "3c7e6c3ed710f9995345da20ad86d1b8a20a3299",
+  "snapshot_utc": "2026-12-21T21:32:54Z",
+  "total_models": 406,
   "requests": 110201,
   "panel_benchmarks": 37,
   "formula": "0.60 × Private Same-Skills + 0.40 × Private New-Domains (equated to public scale via untuned stock models; public benchmarks shown alongside with 0% weight in Full).",
   "hardware": "1 x NVIDIA RTX PRO 6000",
-  "median_score": 47,
-  "top_score": 74.78,
-  "top_model": "REAX 1.4",
+  "median_score": 47.69,
+  "top_score": 74.31,
+  "top_model": "Duumvir Decider (31B)",
   "jev_reference": {
     "rank": null,
     "is_reference": true,
-    "engine": "jev-1.14.0",
-    "name": "Jev 1.14",
+    "engine": "jev-1.16.0",
+    "name": "Jev 1.16",
     "org": "TypeSafe AI",
-    "full_score": 60.24,
-    "public_score": 60.7,
-    "raw_score": 69.98,
-    "ece_pct": 7.99,
-    "brier": 0.3567,
-    "median_ms": 196,
-    "p95_ms": 296.8,
+    "full_score": 66.25,
+    "public_score": 64.57,
+    "raw_score": 73.08,
+    "ece_pct": 8.77,
+    "brier": 0.3431,
+    "median_ms": 189.5,
+    "p95_ms": 322.4,
     "kind": "hosted API",
     "technique": "undisclosed (hosted)",
     "base_model": "Undisclosed",
@@ -34,19 +34,19 @@
   "base_distribution": [
     {
       "base": "Qwen/Qwen3.8-27B",
-      "count": 46
+      "count": 52
     },
     {
       "base": "Qwen/Qwen3.5-4B",
-      "count": 45
+      "count": 47
     },
     {
       "base": "google/gemma-4-31B-it",
-      "count": 40
+      "count": 41
     },
     {
       "base": "Qwen/Qwen3.5-9B",
-      "count": 28
+      "count": 29
     },
     {
       "base": "Qwen/Qwen3.5-0.8B",
@@ -54,19 +54,19 @@
     },
     {
       "base": "Qwen/Qwen3.5-2B",
-      "count": 18
+      "count": 20
+    },
+    {
+      "base": "Other/Multi",
+      "count": 19
     },
     {
       "base": "Qwen/Qwen3.5-4B-Base",
       "count": 15
     },
     {
-      "base": "Other/Multi",
-      "count": 15
-    },
-    {
       "base": "google/gemma-4-26B-A4B-it",
-      "count": 12
+      "count": 13
     },
     {
       "base": "google/gemma-4-E4B-it",
@@ -76,19 +76,19 @@
   "kind_distribution": [
     {
       "kind": "full fine-tune",
-      "count": 231
+      "count": 239
     },
     {
       "kind": "LoRA",
-      "count": 69
+      "count": 73
     },
     {
       "kind": "inference technique",
-      "count": 40
+      "count": 48
     },
     {
       "kind": "LoRA + head",
-      "count": 38
+      "count": 40
     },
     {
       "kind": "head / adapter",
@@ -96,7 +96,7 @@
     },
     {
       "kind": "hosted API",
-      "count": 1
+      "count": 2
     },
     {
       "kind": "unknown",
@@ -106,11 +106,11 @@
   "technique_distribution": [
     {
       "technique": "autoregressive",
-      "count": 325
+      "count": 344
     },
     {
       "technique": "encoder",
-      "count": 49
+      "count": 52
     },
     {
       "technique": "diffusion",
@@ -118,7 +118,7 @@
     },
     {
       "technique": "unknown",
-      "count": 2
+      "count": 3
     },
     {
       "technique": "GLiNER2",
@@ -137,26 +137,6 @@
     {
       "rank": 1,
       "is_reference": false,
-      "engine": "reax-1.4",
-      "name": "REAX 1.4",
-      "org": "Community",
-      "full_score": 74.78,
-      "public_score": 75.63,
-      "raw_score": 81.33,
-      "ece_pct": 1.86,
-      "brier": 0.2299,
-      "median_ms": 155,
-      "p95_ms": 922.4,
-      "kind": "inference technique",
-      "technique": "autoregressive",
-      "base_model": "Multi / Undisclosed",
-      "served_params": 88631507912,
-      "params_label": "88.63B",
-      "url": "https://huggingface.co/decisionmodels/REAX-1.4"
-    },
-    {
-      "rank": 2,
-      "is_reference": false,
       "engine": "duumvir-decider",
       "name": "Duumvir Decider (31B)",
       "org": "Community",
@@ -173,6 +153,26 @@
       "served_params": 35683088876,
       "params_label": "35.68B",
       "url": "https://huggingface.co/tardellirs/duumvir-decider"
+    },
+    {
+      "rank": 2,
+      "is_reference": false,
+      "engine": "reax-1.5",
+      "name": "REAX 1.5",
+      "org": "Community",
+      "full_score": 74.03,
+      "public_score": 75.48,
+      "raw_score": 81.19,
+      "ece_pct": 2.06,
+      "brier": 0.2341,
+      "median_ms": 62,
+      "p95_ms": 612,
+      "kind": "inference technique",
+      "technique": "autoregressive",
+      "base_model": "Multi / Undisclosed",
+      "served_params": 88627460552,
+      "params_label": "88.63B",
+      "url": "https://huggingface.co/decisionmodels/REAX-1.5"
     },
     {
       "rank": 3,
@@ -377,6 +377,26 @@
     {
       "rank": 13,
       "is_reference": false,
+      "engine": "if-yfxj-27b-v4",
+      "name": "IF-YFXJ-27B v4",
+      "org": "Community",
+      "full_score": 71.79,
+      "public_score": 74.33,
+      "raw_score": 80.42,
+      "ece_pct": 2.46,
+      "brier": 0.2259,
+      "median_ms": 77.4,
+      "p95_ms": 842.9,
+      "kind": "inference technique",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 27356728560,
+      "params_label": "27.36B",
+      "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v4"
+    },
+    {
+      "rank": 14,
+      "is_reference": false,
       "engine": "flexdm-lora-2.1-gemma-4-31b",
       "name": "FlexDM-LoRA 2.1 · Gemma-4-31B",
       "org": "Community",
@@ -395,27 +415,27 @@
       "url": "https://huggingface.co/1000luca/FlexDM-LoRA-v2.1"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "is_reference": false,
-      "engine": "apus-reflex2.2-jd400",
-      "name": "APUS Reflex 2.2 (27B)",
+      "engine": "apus-reflex2.2-think",
+      "name": "APUS Reflex 2.2 Think (27B)",
       "org": "Community",
-      "full_score": 71.55,
-      "public_score": 73.91,
-      "raw_score": 80.15,
-      "ece_pct": 4.21,
+      "full_score": 71.61,
+      "public_score": 74.45,
+      "raw_score": 80.55,
+      "ece_pct": 4.3,
       "brier": 0.2425,
-      "median_ms": 114,
-      "p95_ms": 1260.3,
+      "median_ms": 96.4,
+      "p95_ms": 2749.2,
       "kind": "inference technique",
       "technique": "autoregressive",
       "base_model": "Qwen/Qwen3.8-27B",
       "served_params": 26895998464,
       "params_label": "26.90B",
-      "url": "https://huggingface.co/gump2049/APUS_Reflex2.2"
+      "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Think"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "is_reference": false,
       "engine": "sieve-31b-v4",
       "name": "Sieve 31B v4",
@@ -435,7 +455,27 @@
       "url": "https://huggingface.co/sthanika-ai/Sieve-31B-v4"
     },
     {
-      "rank": 16,
+      "rank": 17,
+      "is_reference": false,
+      "engine": "apus-reflex2.2-loop",
+      "name": "APUS Reflex 2.2 Loop (27B)",
+      "org": "Community",
+      "full_score": 71.41,
+      "public_score": 74.01,
+      "raw_score": 80.23,
+      "ece_pct": 4.42,
+      "brier": 0.2428,
+      "median_ms": 111.7,
+      "p95_ms": 1306.2,
+      "kind": "inference technique",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 26968785024,
+      "params_label": "26.97B",
+      "url": "https://huggingface.co/gump2049/APUS-Reflex-2.2-Loop"
+    },
+    {
+      "rank": 18,
       "is_reference": false,
       "engine": "kestrel-27b-v1",
       "name": "Kestrel 27B v1",
@@ -455,7 +495,7 @@
       "url": "https://huggingface.co/xiaodu24/Kestrel-27B-v1"
     },
     {
-      "rank": 17,
+      "rank": 19,
       "is_reference": false,
       "engine": "cerno-31b-v1",
       "name": "Cerno 31B v1",
@@ -475,7 +515,7 @@
       "url": "https://huggingface.co/apertixai/cerno-31b-v1"
     },
     {
-      "rank": 18,
+      "rank": 20,
       "is_reference": false,
       "engine": "munku",
       "name": "munku (Gemma 4 31B)",
@@ -495,27 +535,47 @@
       "url": "https://huggingface.co/plantwaterer/munku"
     },
     {
-      "rank": 19,
+      "rank": 21,
       "is_reference": false,
-      "engine": "onejev1.6g-31b",
-      "name": "OneJev1.6g-31B",
-      "org": "OmniJev",
-      "full_score": 70.86,
-      "public_score": 69.82,
-      "raw_score": 76.93,
-      "ece_pct": 7.26,
-      "brier": 0.2699,
-      "median_ms": 94.5,
-      "p95_ms": 629.3,
+      "engine": "sleabhac",
+      "name": "sleabhac (Qwen3.8 27B)",
+      "org": "Community",
+      "full_score": 71.1,
+      "public_score": 71.97,
+      "raw_score": 78.61,
+      "ece_pct": 5.19,
+      "brier": 0.2668,
+      "median_ms": 372.8,
+      "p95_ms": 3091.9,
       "kind": "full fine-tune",
       "technique": "autoregressive",
-      "base_model": "google/gemma-4-31B-it",
-      "served_params": 31273088876,
-      "params_label": "31.27B",
-      "url": "https://huggingface.co/OmniJev/OneJev1.6g-31B"
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 27356728560,
+      "params_label": "27.36B",
+      "url": "https://huggingface.co/plantwaterer/sleabhac"
     },
     {
-      "rank": 20,
+      "rank": 22,
+      "is_reference": false,
+      "engine": "if-yfxj-32b-v2",
+      "name": "IF-YFXJ-32B v2",
+      "org": "Community",
+      "full_score": 70.95,
+      "public_score": 73.32,
+      "raw_score": 79.61,
+      "ece_pct": 2.65,
+      "brier": 0.2602,
+      "median_ms": 115.5,
+      "p95_ms": 756,
+      "kind": "inference technique",
+      "technique": "autoregressive",
+      "base_model": "google/gemma-4-31B-it",
+      "served_params": 31273086512,
+      "params_label": "31.27B",
+      "url": "https://huggingface.co/peng12345/IF-YFXJ-32B-v2"
+    },
+    {
+      "rank": 23,
       "is_reference": false,
       "engine": "turion-jev-31b",
       "name": "Turion Jev 31B",
@@ -535,7 +595,7 @@
       "url": "https://huggingface.co/turion-ai/turion-jev-31b"
     },
     {
-      "rank": 21,
+      "rank": 24,
       "is_reference": false,
       "engine": "pku-kcl-meteor-27b-v1.5",
       "name": "PKU-KCL-Meteor-27B v1.5",
@@ -555,7 +615,7 @@
       "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-27B"
     },
     {
-      "rank": 22,
+      "rank": 25,
       "is_reference": false,
       "engine": "eshbar-lulilla",
       "name": "eshbar-lulilla (Gemma 4 31B)",
@@ -575,7 +635,7 @@
       "url": "https://huggingface.co/plantwaterer/eshbar-lulilla"
     },
     {
-      "rank": 23,
+      "rank": 26,
       "is_reference": false,
       "engine": "jeffan-27b-1211",
       "name": "Jeffan-27B-1211",
@@ -595,7 +655,27 @@
       "url": "https://huggingface.co/tattrongvu/Jeffan-27B-1211"
     },
     {
-      "rank": 24,
+      "rank": 27,
+      "is_reference": false,
+      "engine": "seligo2-31b",
+      "name": "Seligo2-31B",
+      "org": "OmniJev",
+      "full_score": 70.21,
+      "public_score": 73.58,
+      "raw_score": 79.73,
+      "ece_pct": 1.34,
+      "brier": 0.2354,
+      "median_ms": 78.2,
+      "p95_ms": 549.5,
+      "kind": "full fine-tune",
+      "technique": "autoregressive",
+      "base_model": "google/gemma-4-31B-it",
+      "served_params": 31273086512,
+      "params_label": "31.27B",
+      "url": "https://huggingface.co/OmniJev/Seligo2-31B"
+    },
+    {
+      "rank": 28,
       "is_reference": false,
       "engine": "vllm-sr-d3-ultra",
       "name": "vLLM-SR d3-ultra (Decision 3.0, 27B)",
@@ -615,7 +695,27 @@
       "url": "https://huggingface.co/vllm-sr/d3-ultra"
     },
     {
-      "rank": 25,
+      "rank": 29,
+      "is_reference": false,
+      "engine": "saif-27b-r3",
+      "name": "Saif 27B r3",
+      "org": "Community",
+      "full_score": 70.17,
+      "public_score": 78.25,
+      "raw_score": 83.21,
+      "ece_pct": 4.35,
+      "brier": 0.2101,
+      "median_ms": 126.6,
+      "p95_ms": 1364.2,
+      "kind": "inference technique",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 26895998464,
+      "params_label": "26.90B",
+      "url": "https://huggingface.co/GyrTech/saif-27b-r3"
+    },
+    {
+      "rank": 30,
       "is_reference": false,
       "engine": "stealth-sheep-27b",
       "name": "Stealth Sheep 27B",
@@ -635,7 +735,7 @@
       "url": "https://huggingface.co/yabel/stealth-sheep-27b"
     },
     {
-      "rank": 26,
+      "rank": 31,
       "is_reference": false,
       "engine": "nimble-v4-max-v4.1",
       "name": "Bespoke Nimble v4.1 Max (27B)",
@@ -655,7 +755,27 @@
       "url": "https://huggingface.co/bespokelabs/Nimble-v4-max"
     },
     {
-      "rank": 27,
+      "rank": 32,
+      "is_reference": false,
+      "engine": "h2o-lightning-27b-v2.0",
+      "name": "H2O Lightning 27B v2.0",
+      "org": "H2O.ai",
+      "full_score": 69.96,
+      "public_score": 70.92,
+      "raw_score": 78.25,
+      "ece_pct": 1.34,
+      "brier": 0.255,
+      "median_ms": 107.7,
+      "p95_ms": 735.8,
+      "kind": "full fine-tune",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 27781427952,
+      "params_label": "27.78B",
+      "url": "https://huggingface.co/h2oai/h2o-lightning-27b"
+    },
+    {
+      "rank": 33,
       "is_reference": false,
       "engine": "h2o-lightning-31b-v1.3.0",
       "name": "H2O Lightning 31B v1.3.0",
@@ -675,7 +795,7 @@
       "url": "https://huggingface.co/h2oai/h2o-lightning-31b"
     },
     {
-      "rank": 28,
+      "rank": 34,
       "is_reference": false,
       "engine": "jeffan-31b-1710",
       "name": "Jeffan-31b-1710",
@@ -695,7 +815,7 @@
       "url": "https://huggingface.co/tattrongvu/Jeffan-31b-1710"
     },
     {
-      "rank": 29,
+      "rank": 35,
       "is_reference": false,
       "engine": "logits-sigma-1",
       "name": "Logits Sigma-1",
@@ -715,7 +835,7 @@
       "url": "https://huggingface.co/logitshq/Logits-Sigma-1"
     },
     {
-      "rank": 30,
+      "rank": 36,
       "is_reference": false,
       "engine": "wemm-decision",
       "name": "WeMM-Decision",
@@ -735,7 +855,7 @@
       "url": "https://huggingface.co/Rover00/WeMM-Decision"
     },
     {
-      "rank": 31,
+      "rank": 37,
       "is_reference": false,
       "engine": "liquamen",
       "name": "liquamen (Gemma 4 31B)",
@@ -755,7 +875,7 @@
       "url": "https://huggingface.co/plantwaterer/liquamen"
     },
     {
-      "rank": 32,
+      "rank": 38,
       "is_reference": false,
       "engine": "cerno-27b-v1.1",
       "name": "Cerno 27B v1.1",
@@ -775,7 +895,27 @@
       "url": "https://huggingface.co/apertixai/cerno-27b-v1.1"
     },
     {
-      "rank": 33,
+      "rank": 39,
+      "is_reference": false,
+      "engine": "starlord-27b-v2.2-evod-preview",
+      "name": "Starlord 27B v2.2 EVoD Preview",
+      "org": "Community",
+      "full_score": 68.91,
+      "public_score": 81.06,
+      "raw_score": 85.38,
+      "ece_pct": 2.33,
+      "brier": 0.1879,
+      "median_ms": 78.1,
+      "p95_ms": 506.3,
+      "kind": "full fine-tune",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 27356728560,
+      "params_label": "27.36B",
+      "url": "https://huggingface.co/vincentjinchuan/Starlord-27B-v2.2-EVoD-preview"
+    },
+    {
+      "rank": 40,
       "is_reference": false,
       "engine": "starlord-27b-v2.1-preview",
       "name": "Starlord 27B v2.1 Preview",
@@ -795,7 +935,7 @@
       "url": "https://huggingface.co/xsdfasfgsa/Starlord-27B-v2.1-preview"
     },
     {
-      "rank": 34,
+      "rank": 41,
       "is_reference": false,
       "engine": "mammoth-1",
       "name": "baselabs mammoth-1 (27B)",
@@ -815,7 +955,7 @@
       "url": "https://huggingface.co/baselabs/mammoth-1"
     },
     {
-      "rank": 35,
+      "rank": 42,
       "is_reference": false,
       "engine": "if-yfxj-27b-v1",
       "name": "IF-YFXJ-27B v1",
@@ -835,7 +975,7 @@
       "url": "https://huggingface.co/peng12345/IF-YFXJ-27B-v1"
     },
     {
-      "rank": 36,
+      "rank": 43,
       "is_reference": false,
       "engine": "piccolo-27b",
       "name": "Piccolo 27B",
@@ -855,7 +995,7 @@
       "url": "https://huggingface.co/agentscope-ai/Piccolo-27B"
     },
     {
-      "rank": 37,
+      "rank": 44,
       "is_reference": false,
       "engine": "ainvest-decision-27b-v1.0",
       "name": "Ainvest-Decision-27B v1.0",
@@ -875,7 +1015,7 @@
       "url": "https://huggingface.co/Ainvest-World/Ainvest-Decision-27b-v1.0"
     },
     {
-      "rank": 38,
+      "rank": 45,
       "is_reference": false,
       "engine": "oenogarum",
       "name": "oenogarum (Gemma 4 31B)",
@@ -895,7 +1035,7 @@
       "url": "https://huggingface.co/plantwaterer/oenogarum"
     },
     {
-      "rank": 39,
+      "rank": 46,
       "is_reference": false,
       "engine": "aleria-judge-1.1.2",
       "name": "Aleria Judge 1.1.2 (Gemma 4 31B)",
@@ -915,7 +1055,7 @@
       "url": "https://github.com/ALERIA-ML/aleria-judge/tree/v1.1.2"
     },
     {
-      "rank": 40,
+      "rank": 47,
       "is_reference": false,
       "engine": "pplx-decider-v1.2",
       "name": "Perplexity Decider v1.2 (27B)",
@@ -935,7 +1075,7 @@
       "url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2"
     },
     {
-      "rank": 41,
+      "rank": 48,
       "is_reference": false,
       "engine": "autotrust-jev-27b-v11",
       "name": "AutoTrust-JEV-27B v1.1",
@@ -955,7 +1095,7 @@
       "url": "https://huggingface.co/autotrust/AutoTrust-JEV-27B-v1.1"
     },
     {
-      "rank": 42,
+      "rank": 49,
       "is_reference": false,
       "engine": "startlux-decision-v1.1-27b-instant",
       "name": "StartLux-Decision v1.1 27B",
@@ -975,7 +1115,7 @@
       "url": "https://huggingface.co/startlux-models/StartLux-Decision-v1.1-27B-Instant"
     },
     {
-      "rank": 43,
+      "rank": 50,
       "is_reference": false,
       "engine": "wildcat-d3-ultra-bf16",
       "name": "Wildcat (d3-ultra)",
@@ -995,7 +1135,7 @@
       "url": "https://huggingface.co/BoldingBuilds/Wildcat-d3-ultra-bf16"
     },
     {
-      "rank": 44,
+      "rank": 51,
       "is_reference": false,
       "engine": "pplx-decider-v1.3",
       "name": "Perplexity Decider v1.3 (27B)",
@@ -1015,7 +1155,27 @@
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
-      "rank": 45,
+      "rank": 52,
+      "is_reference": false,
+      "engine": "searchone-27b-v2",
+      "name": "SearchOne-27b v2",
+      "org": "Community",
+      "full_score": 67.67,
+      "public_score": 71.7,
+      "raw_score": 78.23,
+      "ece_pct": 3.14,
+      "brier": 0.2701,
+      "median_ms": 141.1,
+      "p95_ms": 1617.3,
+      "kind": "full fine-tune",
+      "technique": "autoregressive",
+      "base_model": "Qwen/Qwen3.8-27B",
+      "served_params": 27356728560,
+      "params_label": "27.36B",
+      "url": "https://huggingface.co/jun-axi-2024/SearchOne-27b-v2"
+    },
+    {
+      "rank": 53,
       "is_reference": false,
       "engine": "oak-1.1",
       "name": "MISA AI 2.0 Decision Plus · oak 1.1 (31B)",
@@ -1035,7 +1195,7 @@
       "url": "https://huggingface.co/PNPM244/oak1.1"
     },
     {
-      "rank": 46,
+      "rank": 54,
       "is_reference": false,
       "engine": "ajev-lm6q",
       "name": "AJev lm6q (Gemma 4 31B)",
@@ -1055,7 +1215,7 @@
       "url": "https://huggingface.co/andyzhang232/ajev-gemma4-31b-lm6q"
     },
     {
-      "rank": 47,
+      "rank": 55,
       "is_reference": false,
       "engine": "flexdm-gemma-4-31b",
       "name": "FlexDM · Gemma-4-31B",
@@ -1075,7 +1235,7 @@
       "url": "https://github.com/1000luca/FlexDM/tree/v1.0"
     },
     {
-      "rank": 48,
+      "rank": 56,
       "is_reference": false,
       "engine": "chon-1.1-31b",
       "name": "Chon-1.1-31B",
@@ -1095,7 +1255,7 @@
       "url": "https://huggingface.co/ninhnv/chon-1.1-31b"
     },
     {
-      "rank": 49,
+      "rank": 57,
       "is_reference": false,
       "engine": "decy-preview",
       "name": "decy-preview (31B)",
@@ -1115,7 +1275,7 @@
       "url": "https://huggingface.co/PNPM244/decy-preview"
     },
     {
-      "rank": 50,
+      "rank": 58,
       "is_reference": false,
       "engine": "lychee-27b",
       "name": "Lychee-27B",
@@ -1135,7 +1295,7 @@
       "url": "https://huggingface.co/LycheeAI/Lychee-27B"
     },
     {
-      "rank": 51,
+      "rank": 59,
       "is_reference": false,
       "engine": "vllm-sr-d3-turbo-v11",
       "name": "vLLM-SR d3-turbo v1.1 (27B)",
@@ -1155,7 +1315,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-turbo"
     },
     {
-      "rank": 52,
+      "rank": 60,
       "is_reference": false,
       "engine": "vllm-sr-d3-v310",
       "name": "vLLM-SR d3 (27B)",
@@ -1175,7 +1335,7 @@
       "url": "https://huggingface.co/vllm-sr/d3/tree/v3.1.0"
     },
     {
-      "rank": 53,
+      "rank": 61,
       "is_reference": false,
       "engine": "allec-oavg",
       "name": "allec-oavg (Gemma 4 31B)",
@@ -1195,7 +1355,7 @@
       "url": "https://huggingface.co/plantwaterer/allec"
     },
     {
-      "rank": 54,
+      "rank": 62,
       "is_reference": false,
       "engine": "visionjev-1.0.0",
       "name": "VisionJEV 1.0.0 (27B)",
@@ -1215,7 +1375,7 @@
       "url": "https://huggingface.co/taoszhang/VisionJEV"
     },
     {
-      "rank": 55,
+      "rank": 63,
       "is_reference": false,
       "engine": "drex-max-v1",
       "name": "Nace.AI Drex Max v1 (27B)",
@@ -1235,7 +1395,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
-      "rank": 56,
+      "rank": 64,
       "is_reference": false,
       "engine": "strands-decider-v2-26b-a4b",
       "name": "Strands Decider v2 26B-A4B",
@@ -1255,7 +1415,7 @@
       "url": "https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611"
     },
     {
-      "rank": 57,
+      "rank": 65,
       "is_reference": false,
       "engine": "anyjev-tacitus-31b",
       "name": "AnyJev Tacitus 31B",
@@ -1275,7 +1435,7 @@
       "url": "https://huggingface.co/morriszjm/AnyJev-Tacitus-31B"
     },
     {
-      "rank": 58,
+      "rank": 66,
       "is_reference": false,
       "engine": "vera-large-2o",
       "name": "vera-large-2o",
@@ -1295,7 +1455,7 @@
       "url": "https://huggingface.co/scar-ai/vera-large-2o"
     },
     {
-      "rank": 59,
+      "rank": 67,
       "is_reference": false,
       "engine": "sloth-27b-v1",
       "name": "Sloth-27B v1",
@@ -1315,7 +1475,7 @@
       "url": "https://huggingface.co/cjqhhh/Sloth-27B-v1"
     },
     {
-      "rank": 60,
+      "rank": 68,
       "is_reference": false,
       "engine": "decider-31b",
       "name": "Decider 31B (NVFP4)",
@@ -1335,7 +1495,7 @@
       "url": "https://huggingface.co/Mapika/decider-31b"
     },
     {
-      "rank": 61,
+      "rank": 69,
       "is_reference": false,
       "engine": "diorite-g4-31b-v1.0",
       "name": "Diorite G4 31B v1.0",
@@ -1355,7 +1515,7 @@
       "url": "https://huggingface.co/Leucodiorite/Diorite-G4-31B-v1.0"
     },
     {
-      "rank": 62,
+      "rank": 70,
       "is_reference": false,
       "engine": "knowline-35b-a3b-gen1.5",
       "name": "KnowLine 35B-A3B Gen1.5",
@@ -1375,7 +1535,7 @@
       "url": "https://huggingface.co/PelaAI/KnowLine-35B-A3B-Gen1.5"
     },
     {
-      "rank": 63,
+      "rank": 71,
       "is_reference": false,
       "engine": "oneshot-27b",
       "name": "OneShot 27B",
@@ -1395,27 +1555,7 @@
       "url": "https://huggingface.co/OneShotOrg/OneShot"
     },
     {
-      "rank": 64,
-      "is_reference": false,
-      "engine": "celia-27b-v1",
-      "name": "Celia 27B v1",
-      "org": "Community",
-      "full_score": 65.44,
-      "public_score": 70.24,
-      "raw_score": 77.18,
-      "ece_pct": 5.69,
-      "brier": 0.2813,
-      "median_ms": 107.4,
-      "p95_ms": 1187.9,
-      "kind": "full fine-tune",
-      "technique": "autoregressive",
-      "base_model": "Qwen/Qwen3.8-27B",
-      "served_params": 27356728560,
-      "params_label": "27.36B",
-      "url": "https://huggingface.co/jun-axi-2024/Celia-27B-v1"
-    },
-    {
-      "rank": 65,
+      "rank": 72,
       "is_reference": false,
       "engine": "valen-1.5-27b",
       "name": "Valen-Decision 1.5 27B",
@@ -1435,7 +1575,7 @@
       "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B"
     },
     {
-      "rank": 66,
+      "rank": 73,
       "is_reference": false,
       "engine": "searchjev-27b",
       "name": "SearchJev-27B",
@@ -1455,7 +1595,7 @@
       "url": "https://huggingface.co/SearchJev/SearchJev-27B"
     },
     {
-      "rank": 67,
+      "rank": 74,
       "is_reference": false,
       "engine": "bobcat-1.3",
       "name": "Bobcat 1.3 (31B)",
@@ -1475,7 +1615,7 @@
       "url": "https://huggingface.co/sanghwa-na/bobcat-1.3"
     },
     {
-      "rank": 68,
+      "rank": 75,
       "is_reference": false,
       "engine": "amos-1-large",
       "name": "Amos 1 Large (27B)",
@@ -1495,7 +1635,7 @@
       "url": "https://huggingface.co/mukaddamzaid/amos-1-large"
     },
     {
-      "rank": 69,
+      "rank": 76,
       "is_reference": false,
       "engine": "matilda-decision-v1",
       "name": "Matilda Decision v1",
@@ -1515,7 +1655,7 @@
       "url": "https://huggingface.co/Maincode/matilda-decision-v1"
     },
     {
-      "rank": 70,
+      "rank": 77,
       "is_reference": false,
       "engine": "jev-brain-gemma-4-31b",
       "name": "jev-brain · Gemma-4-31B",
@@ -1535,7 +1675,7 @@
       "url": "https://github.com/wcole3/jev-brain/tree/di-0.3-gemma-4-31b-r2"
     },
     {
-      "rank": 71,
+      "rank": 78,
       "is_reference": false,
       "engine": "knowline-26b-a4b-gen2.5",
       "name": "KnowLine 26B-A4B Gen2.5",
@@ -1555,7 +1695,7 @@
       "url": "https://huggingface.co/PelaAI/KnowLine-26B-A4B-Gen2.5"
     },
     {
-      "rank": 72,
+      "rank": 79,
       "is_reference": false,
       "engine": "jebadiah-27b-v2.1-t1e",
       "name": "frontier-infra Jebadiah 27B v2.1 (t1e)",
@@ -1575,7 +1715,7 @@
       "url": "https://huggingface.co/frontier-infra/jebadiah-27b-v2-1"
     },
     {
-      "rank": 73,
+      "rank": 80,
       "is_reference": false,
       "engine": "flyai-decision-27b",
       "name": "FlyAI-Decision-27B",
@@ -1595,7 +1735,7 @@
       "url": "https://huggingface.co/FlyaiLab/FlyAI-Decision-27B"
     },
     {
-      "rank": 74,
+      "rank": 81,
       "is_reference": false,
       "engine": "darwin-27b-rsi-decision",
       "name": "Darwin-27B-RSI-Decision",
@@ -1615,7 +1755,7 @@
       "url": "https://huggingface.co/FINAL-Bench/Darwin-27B-RSI-Decision"
     },
     {
-      "rank": 75,
+      "rank": 82,
       "is_reference": false,
       "engine": "nirnaya-turbo-1.0",
       "name": "Nirnaya Turbo 1.0",
@@ -1635,7 +1775,7 @@
       "url": "https://huggingface.co/Darkrider/nirnaya-turbo-1.0"
     },
     {
-      "rank": 76,
+      "rank": 83,
       "is_reference": false,
       "engine": "anyjev-l0-gemma-4-31b",
       "name": "AnyJev L0 · Gemma-4-31B",
@@ -1655,7 +1795,7 @@
       "url": "https://github.com/MorrisZJ/anyjev-l0-gemma"
     },
     {
-      "rank": 77,
+      "rank": 84,
       "is_reference": false,
       "engine": "kai-decider-31b-gemma4",
       "name": "Kai Decider 31B (Gemma 4)",
@@ -1675,7 +1815,7 @@
       "url": "https://huggingface.co/kroonen-ai/kai-decider-31b-gemma4"
     },
     {
-      "rank": 78,
+      "rank": 85,
       "is_reference": false,
       "engine": "pku-kcl-meteor-9b-v1.5",
       "name": "PKU-KCL-Meteor-9B v1.5",
@@ -1695,127 +1835,7 @@
       "url": "https://huggingface.co/chiranko/PKU-KCL-Meteor-v1.5-9B"
     },
     {
-      "rank": 79,
-      "is_reference": false,
-      "engine": "quyet-1.2-large",
-      "name": "Quyet-1.2-Large",
-      "org": "Community",
-      "full_score": 63.06,
-      "public_score": 62.73,
-      "raw_score": 71.55,
-      "ece_pct": 9.86,
-      "brier": 0.3527,
-      "median_ms": 90.5,
-      "p95_ms": 1369.5,
-      "kind": "full fine-tune",
-      "technique": "autoregressive",
-      "base_model": "google/gemma-4-31B-it",
-      "served_params": 31273088876,
-      "params_label": "31.27B",
-      "url": "https://huggingface.co/chinhnc/Quyet-1.2-Large"
-    },
-    {
-      "rank": 80,
-      "is_reference": false,
-      "engine": "deck31b",
-      "name": "deck31b (Gemma 4 31B)",
-      "org": "Community",
-      "full_score": 63.05,
-      "public_score": 58.19,
-      "raw_score": 68.16,
-      "ece_pct": 20.43,
-      "brier": 0.4691,
-      "median_ms": 218.5,
-      "p95_ms": 2027.3,
-      "kind": "inference technique",
-      "technique": "autoregressive",
-      "base_model": "google/gemma-4-31B-it",
-      "served_params": 32680000000,
-      "params_label": "32.68B",
-      "url": "https://github.com/krishna-gogineni-765/deck31b"
-    },
-    {
-      "rank": 81,
-      "is_reference": false,
-      "engine": "decisio-0.6.0-gemma-4-31b",
-      "name": "decisio 0.6.0 (Gemma 4 31B)",
-      "org": "Community",
-      "full_score": 62.68,
-      "public_score": 58.09,
-      "raw_score": 68.18,
-      "ece_pct": 14.23,
-      "brier": 0.4354,
-      "median_ms": 53.9,
-      "p95_ms": 475.2,
-      "kind": "inference technique",
-      "technique": "autoregressive",
-      "base_model": "google/gemma-4-31B-it",
-      "served_params": 31273088876,
-      "params_label": "31.27B",
-      "url": "https://github.com/aminry/decisio"
-    },
-    {
-      "rank": 82,
-      "is_reference": false,
-      "engine": "glide-9b",
-      "name": "GLiDE 9B",
-      "org": "Fastino",
-      "full_score": 62.48,
-      "public_score": 68.77,
-      "raw_score": 76.59,
-      "ece_pct": 1.69,
-      "brier": 0.2821,
-      "median_ms": 86,
-      "p95_ms": 975.6,
-      "kind": "full fine-tune",
-      "technique": "autoregressive",
-      "base_model": "Qwen/Qwen3.5-9B",
-      "served_params": 7936684544,
-      "params_label": "7.94B",
-      "url": "https://huggingface.co/fastino/GLiDE-9B"
-    },
-    {
-      "rank": 83,
-      "is_reference": false,
-      "engine": "knowline-12b-gen1",
-      "name": "KnowLine 12B Gen1",
-      "org": "PelaAI",
-      "full_score": 62.33,
-      "public_score": 69.37,
-      "raw_score": 76.56,
-      "ece_pct": 1.43,
-      "brier": 0.2628,
-      "median_ms": 84.6,
-      "p95_ms": 767,
-      "kind": "LoRA",
-      "technique": "autoregressive",
-      "base_model": "google/gemma-4-12B-it",
-      "served_params": 11959730224,
-      "params_label": "11.96B",
-      "url": "https://huggingface.co/PelaAI/KnowLine-12B-Gen1"
-    },
-    {
-      "rank": 84,
-      "is_reference": false,
-      "engine": "strands-decider-v2-12b",
-      "name": "Strands Decider v2 12B",
-      "org": "Strands Agents",
-      "full_score": 61.96,
-      "public_score": 64.1,
-      "raw_score": 72.82,
-      "ece_pct": 1.36,
-      "brier": 0.2984,
-      "median_ms": 55.4,
-      "p95_ms": 355.7,
-      "kind": "full fine-tune",
-      "technique": "autoregressive",
-      "base_model": "google/gemma-4-12B-it",
-      "served_params": 11959730224,
-      "params_label": "11.96B",
-      "url": "https://huggingface.co/StrandsAgents/strands-decider-12B-gemma4-v2-2611"
-    },
-    {
-      "rank": 85,
+      "rank": 95,
       "is_reference": false,
       "engine": "clef-2",
       "name": "clef-2",
@@ -1835,7 +1855,7 @@
       "url": "https://huggingface.co/Cloudflare/clef-2/tree/0fe0dd34811ce7402715d7f37ea48ae3147394df"
     },
     {
-      "rank": 95,
+      "rank": 104,
       "is_reference": false,
       "engine": "elephant-1-baselabs",
       "name": "baselabs elephant-1 (9B)",
@@ -1855,7 +1875,27 @@
       "url": "https://huggingface.co/baselabs/elephant-1"
     },
     {
-      "rank": 103,
+      "rank": 105,
+      "is_reference": false,
+      "engine": "jev-1.14.0",
+      "name": "Jev 1.14",
+      "org": "typesafe.ai",
+      "full_score": 60.24,
+      "public_score": 60.7,
+      "raw_score": 69.98,
+      "ece_pct": 7.99,
+      "brier": 0.3567,
+      "median_ms": 196,
+      "p95_ms": 296.8,
+      "kind": "hosted API",
+      "technique": "unknown",
+      "base_model": "Multi / Undisclosed",
+      "served_params": null,
+      "params_label": "Undisclosed",
+      "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+    },
+    {
+      "rank": 113,
       "is_reference": false,
       "engine": "kev-27b",
       "name": "Kev 27B",
@@ -1875,7 +1915,7 @@
       "url": "https://huggingface.co/jaredpalmer/kev-27b"
     },
     {
-      "rank": 107,
+      "rank": 117,
       "is_reference": false,
       "engine": "jev-1.13.0",
       "name": "Jev 1.13",
@@ -1895,7 +1935,7 @@
       "url": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
     },
     {
-      "rank": 115,
+      "rank": 126,
       "is_reference": false,
       "engine": "rsi-jev-v6.1-vl-27b-auto",
       "name": "RSI-Jev v6.1 VL 27B (effort auto)",
@@ -1915,7 +1955,7 @@
       "url": "https://huggingface.co/shgao/rsi-jev-v6.1-vl-27b"
     },
     {
-      "rank": 122,
+      "rank": 135,
       "is_reference": false,
       "engine": "jev-35b",
       "name": "JEV-35B",
@@ -1935,7 +1975,7 @@
       "url": "https://huggingface.co/autotrust/JEV-35B"
     },
     {
-      "rank": 123,
+      "rank": 136,
       "is_reference": false,
       "engine": "jev-27b",
       "name": "JEV-27B",
@@ -1955,7 +1995,7 @@
       "url": "https://huggingface.co/autotrust/JEV-27B"
     },
     {
-      "rank": 128,
+      "rank": 141,
       "is_reference": false,
       "engine": "simple-jev-qwen3.8-27b",
       "name": "simple-jev · Qwen3.8-27B (featherless)",
@@ -1975,11 +2015,11 @@
       "url": "https://github.com/featherless-ai/simple-jev"
     },
     {
-      "rank": 130,
+      "rank": 143,
       "is_reference": false,
       "engine": "lemon-onion",
       "name": "Nemotron-3.5-Decision-8B",
-      "org": "Community",
+      "org": "NVIDIA",
       "full_score": 56.53,
       "public_score": 70.61,
       "raw_score": 77.68,
@@ -1995,7 +2035,7 @@
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
     },
     {
-      "rank": 142,
+      "rank": 156,
       "is_reference": false,
       "engine": "ajev-gemma26-lora1",
       "name": "AJev lora1 (Gemma 4 26B-A4B)",
@@ -2015,7 +2055,7 @@
       "url": "https://huggingface.co/andyzhang232/ajev-gemma4-26b-a4b-lora1"
     },
     {
-      "rank": 143,
+      "rank": 157,
       "is_reference": false,
       "engine": "pplx-decider-flash-v1.3",
       "name": "Perplexity Decider Flash v1.3 (4B)",
@@ -2035,7 +2075,7 @@
       "url": "https://huggingface.co/Qwen/Qwen3.5-4B"
     },
     {
-      "rank": 144,
+      "rank": 158,
       "is_reference": false,
       "engine": "clef",
       "name": "Cloudflare clef",
@@ -2055,7 +2095,7 @@
       "url": "https://huggingface.co/Cloudflare/clef"
     },
     {
-      "rank": 145,
+      "rank": 159,
       "is_reference": false,
       "engine": "gs1-9b",
       "name": "GS1 9B",
@@ -2075,7 +2115,7 @@
       "url": "https://huggingface.co/bigai/GS1-9B"
     },
     {
-      "rank": 149,
+      "rank": 163,
       "is_reference": false,
       "engine": "vllm-sr-d3-flash",
       "name": "vLLM-SR d3-flash (9B)",
@@ -2095,7 +2135,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-flash"
     },
     {
-      "rank": 155,
+      "rank": 170,
       "is_reference": false,
       "engine": "jev-gemma4-26b-a4b",
       "name": "GEV-26B-Decide",
@@ -2115,7 +2155,7 @@
       "url": "https://huggingface.co/autotrust/GEV-26B-Decide"
     },
     {
-      "rank": 173,
+      "rank": 188,
       "is_reference": false,
       "engine": "gs1-4b",
       "name": "GS1 4B",
@@ -2135,7 +2175,7 @@
       "url": "https://huggingface.co/bigai/GS1-4B"
     },
     {
-      "rank": 175,
+      "rank": 189,
       "is_reference": false,
       "engine": "vllm-sr-d3-mini",
       "name": "vLLM-SR d3-mini (4B)",
@@ -2155,7 +2195,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-mini"
     },
     {
-      "rank": 176,
+      "rank": 190,
       "is_reference": false,
       "engine": "rsi-jev-v7.0-vl-4b",
       "name": "RSI-Jev v7.0 VL 4B",
@@ -2175,7 +2215,7 @@
       "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-4b"
     },
     {
-      "rank": 179,
+      "rank": 193,
       "is_reference": false,
       "engine": "rsi-jev-v7.0-vl-3b",
       "name": "RSI-Jev v7.0 VL 3B",
@@ -2195,7 +2235,7 @@
       "url": "https://huggingface.co/shgao/rsi-jev-v7.0-vl-3b"
     },
     {
-      "rank": 183,
+      "rank": 197,
       "is_reference": false,
       "engine": "ajev-lora7",
       "name": "AJev lora7 (Gemma 4 12B)",
@@ -2215,7 +2255,7 @@
       "url": "https://huggingface.co/andyzhang232/ajev-gemma4-12b-lora7"
     },
     {
-      "rank": 187,
+      "rank": 201,
       "is_reference": false,
       "engine": "h2o-lightning-e4b-v1.0.1",
       "name": "H2O Lightning E4B v1.0.1",
@@ -2235,7 +2275,7 @@
       "url": "https://huggingface.co/h2oai/h2o-lightning-e4b"
     },
     {
-      "rank": 208,
+      "rank": 223,
       "is_reference": false,
       "engine": "clef-omni",
       "name": "Cloudflare clef-omni (30B-A3B)",
@@ -2255,7 +2295,7 @@
       "url": "https://huggingface.co/Cloudflare/clef-omni"
     },
     {
-      "rank": 210,
+      "rank": 225,
       "is_reference": false,
       "engine": "vlx-decide-1.0-2b",
       "name": "VLX-Decide 1.0 (2B)",
@@ -2275,7 +2315,7 @@
       "url": "https://huggingface.co/omlab/VLX-Decide-1.0-2B"
     },
     {
-      "rank": 211,
+      "rank": 226,
       "is_reference": false,
       "engine": "clef-flash",
       "name": "Cloudflare clef-flash",
@@ -2295,7 +2335,7 @@
       "url": "https://huggingface.co/Cloudflare/clef-flash"
     },
     {
-      "rank": 216,
+      "rank": 231,
       "is_reference": false,
       "engine": "ezjev-4b-s2",
       "name": "ezjev 4B s2",
@@ -2315,7 +2355,7 @@
       "url": "https://huggingface.co/everettjf/ezjev-4b-s2"
     },
     {
-      "rank": 217,
+      "rank": 232,
       "is_reference": false,
       "engine": "jev-omni",
       "name": "Jev-Omni",
@@ -2335,7 +2375,7 @@
       "url": "https://huggingface.co/akhilaaa3/Jev-Omni"
     },
     {
-      "rank": 225,
+      "rank": 240,
       "is_reference": false,
       "engine": "jev-9b",
       "name": "JEV-9B",
@@ -2355,7 +2395,7 @@
       "url": "https://huggingface.co/autotrust/JEV-9B"
     },
     {
-      "rank": 231,
+      "rank": 246,
       "is_reference": false,
       "engine": "kev-9b-v2",
       "name": "Kev 9B v2",
@@ -2375,7 +2415,7 @@
       "url": "https://huggingface.co/jaredpalmer/kev-9b"
     },
     {
-      "rank": 238,
+      "rank": 253,
       "is_reference": false,
       "engine": "gs1-2b",
       "name": "GS1 2B",
@@ -2395,7 +2435,7 @@
       "url": "https://huggingface.co/bigai/GS1-2B"
     },
     {
-      "rank": 247,
+      "rank": 262,
       "is_reference": false,
       "engine": "neohorse-jev-4b",
       "name": "NeoHorse-Jev-4B",
@@ -2415,7 +2455,7 @@
       "url": "https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B"
     },
     {
-      "rank": 255,
+      "rank": 273,
       "is_reference": false,
       "engine": "jev-style-2b-v4.2",
       "name": "Jev-Style 2B v4.2",
@@ -2435,7 +2475,7 @@
       "url": "https://huggingface.co/chaoliangUNSW/Jev-Style-2B-Decision-v4.2"
     },
     {
-      "rank": 256,
+      "rank": 274,
       "is_reference": false,
       "engine": "kev-4b-r10",
       "name": "Kev 4B r10",
@@ -2455,7 +2495,7 @@
       "url": "https://huggingface.co/jaredpalmer/kev-4b"
     },
     {
-      "rank": 262,
+      "rank": 281,
       "is_reference": false,
       "engine": "vllm-sr-d3-nano",
       "name": "vLLM-SR d3-nano (2B)",
@@ -2475,7 +2515,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-nano"
     },
     {
-      "rank": 274,
+      "rank": 293,
       "is_reference": false,
       "engine": "metask-jev-4b",
       "name": "Metask-Jev-4B",
@@ -2495,7 +2535,7 @@
       "url": "https://huggingface.co/wayfind/metask-jev-4b-policy-mix"
     },
     {
-      "rank": 279,
+      "rank": 298,
       "is_reference": false,
       "engine": "gs1-0.8b",
       "name": "GS1 0.8B",
@@ -2515,7 +2555,7 @@
       "url": "https://huggingface.co/bigai/GS1-0.8B"
     },
     {
-      "rank": 281,
+      "rank": 300,
       "is_reference": false,
       "engine": "searchjev-0.8b",
       "name": "SearchJev-0.8B v2",
@@ -2535,7 +2575,7 @@
       "url": "https://huggingface.co/SearchJev/SearchJev-0.8B-v2"
     },
     {
-      "rank": 305,
+      "rank": 325,
       "is_reference": false,
       "engine": "vllm-sr-d3-lite",
       "name": "vLLM-SR d3-lite (0.8B)",
@@ -2555,7 +2595,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-lite"
     },
     {
-      "rank": 326,
+      "rank": 348,
       "is_reference": false,
       "engine": "exaone-4.0-1.2b-jev-v0.3",
       "name": "EXAONE-4.0-1.2B-JEV v0.3",
@@ -2575,7 +2615,7 @@
       "url": "https://huggingface.co/carrtesy/EXAONE-4.0-1.2B-JEV"
     },
     {
-      "rank": 332,
+      "rank": 354,
       "is_reference": false,
       "engine": "jev-ettin-150m",
       "name": "JEV Ettin 150M",
@@ -2595,7 +2635,7 @@
       "url": "https://huggingface.co/Elfsong/jev-ettin-150m-v16"
     },
     {
-      "rank": 337,
+      "rank": 359,
       "is_reference": false,
       "engine": "vllm-sr-d3-edge",
       "name": "vLLM-SR d3-edge (0.6B)",
@@ -2615,7 +2655,7 @@
       "url": "https://huggingface.co/vllm-sr/d3-edge"
     },
     {
-      "rank": 339,
+      "rank": 361,
       "is_reference": false,
       "engine": "jev-t5-342m-public-v2",
       "name": "JEV FLAN-T5 Large public v2 (342M)",
@@ -2635,7 +2675,7 @@
       "url": "https://huggingface.co/Elfsong/jev-flan-t5-large-20261017-public-v2"
     },
     {
-      "rank": 345,
+      "rank": 367,
       "is_reference": false,
       "engine": "kev-0.8b-r15",
       "name": "Kev 0.8B r15",
@@ -2655,7 +2695,7 @@
       "url": "https://huggingface.co/jaredpalmer/kev-0.8b"
     },
     {
-      "rank": 350,
+      "rank": 373,
       "is_reference": false,
       "engine": "jev-ettin-400m",
       "name": "JEV Ettin 400M",
@@ -2675,7 +2715,7 @@
       "url": "https://huggingface.co/Elfsong/jev-ettin-400m-20261013-v0"
     },
     {
-      "rank": 358,
+      "rank": 381,
       "is_reference": false,
       "engine": "jev-style-0.8b-v3",
       "name": "Jev-Style 0.8B v3",
@@ -2695,7 +2735,7 @@
       "url": "https://huggingface.co/chaoliangUNSW/Jev-Style-0.8B-Decision-v3"
     },
     {
-      "rank": 369,
+      "rank": 392,
       "is_reference": false,
       "engine": "laya-1e28ac20",
       "name": "Laya",
